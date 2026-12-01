@@ -40,7 +40,7 @@
   /* Score */
   .drec__score { display: grid; gap: 28px; align-items: start; }
   @media (min-width: 760px) { .drec__score { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } }
-  .drec__hints { margin-top: 18px; padding: 16px 20px 8px; border-radius: var(--r-well); background: var(--ice-2); }
+  .drec__hints { margin-top: 18px; padding: 16px 0 0; border-top: 1.5px solid var(--fg); }
   .drec__hints[hidden] { display: none; }
   .drec__hints h3 { font-size: .9375rem; }
   .drec__hints .ledger { font-size: .875rem; }

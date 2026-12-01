@@ -6,7 +6,7 @@
   .mhero__grid { display: grid; gap: clamp(28px, 4vw, 56px); align-items: end; }
   @media (min-width: 900px) { .mhero__grid { grid-template-columns: minmax(220px, 360px) minmax(0, 1fr); } }
   .mhero__photo { position: relative; width: min(100%, 360px); margin: 0; }
-  .mhero__photo .portrait { border-radius: 28px; box-shadow: var(--sh-lifted); }
+  .mhero__photo .portrait { border-radius: var(--r-object); box-shadow: var(--sh-lifted); }
   .mhero__photo .portrait--mono span { font-size: 30cqi; }
   .mhero__photo .seal { position: absolute; right: -18px; bottom: -18px; --seal-size: clamp(88px, 9vw, 116px); }
   @media (max-width: 899px) { .mhero__photo { width: min(62vw, 280px); } .mhero__photo .seal { right: -14px; bottom: -14px; --seal-size: 80px; } }
@@ -30,7 +30,7 @@
   .mhero__needs div { display: grid; gap: 2px; }
   .mhero__needs dt { font-size: var(--fs-meta); font-weight: 500; color: var(--fg-soft); }
   .mhero__needs dd { margin: 0; overflow-wrap: anywhere; }
-  .mhero__details { align-self: start; padding: 6px 22px; border-radius: var(--r-card); background: var(--paper); box-shadow: var(--sh-object); }
+  .mhero__details { align-self: start; padding: 6px 0 0; border-top: 1.5px solid var(--fg); }
   .mhero__missing { display: grid; gap: 14px; justify-items: start; max-width: 52ch; }
   .mhero__missing p { color: var(--fg-soft); }
 

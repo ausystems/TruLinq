@@ -8,8 +8,8 @@
   /* the two searches read as one sentence, joined by a disc: they offer, they're looking for */
   .xsearch { position: relative; display: grid; gap: 10px; margin-top: clamp(12px, 2vw, 24px); }
   @media (min-width: 800px) { .xsearch { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; } }
-  .xsearch__field { display: grid; gap: 4px; padding: 16px 22px; border-radius: 18px; background: var(--paper); box-shadow: var(--sh-object); cursor: text; transition: box-shadow var(--t-hover) var(--e-out); }
-  .xsearch__field:hover { box-shadow: var(--sh-object), inset 0 0 0 1px var(--line-2); }
+  .xsearch__field { display: grid; gap: 4px; padding: 16px 22px; border-radius: var(--r-field); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); cursor: text; transition: box-shadow var(--t-hover) var(--e-out); }
+  .xsearch__field:hover { box-shadow: inset 0 0 0 1px var(--line-3); }
   .xsearch__field:focus-within { box-shadow: inset 0 0 0 1.5px #1464DC, 0 0 0 4px rgba(20, 100, 220, .14); }
   .xsearch__label { font-size: var(--fs-meta); font-weight: 500; color: var(--fg-soft); }
   .xsearch__input { width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; font-size: 1.1875rem; font-weight: 450; letter-spacing: -.015em; }
@@ -33,7 +33,7 @@
   @media (min-width: 900px) { .fits__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .fits__oneway[hidden] { display: none; }
   .fits__sub { margin-bottom: 14px; font-size: var(--fs-4); }
-  .fit { display: grid; gap: 16px; padding: clamp(22px, 2.4vw, 28px); border-radius: var(--r-card); background: var(--ice-2); }
+  .fit { display: grid; gap: 16px; padding: clamp(18px, 2vw, 24px) 0 0; border-top: 1px solid var(--line-2); border-radius: 0; background: transparent; }
   .fit__pair { display: flex; flex-wrap: wrap; gap: 8px; }
   .fit__person { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 4px 16px 4px 4px; border-radius: var(--r-pill); background: var(--paper); box-shadow: var(--sh-chip); font-size: .9375rem; font-weight: 500; transition: box-shadow var(--t-hover), transform var(--t-state) var(--e-out); }
   .fit__person:hover { transform: translateY(-1px); box-shadow: 0 1px 1px rgba(10, 22, 51, .05), 0 10px 20px -10px rgba(10, 22, 51, .28); }
@@ -48,7 +48,7 @@
   .people__grid { display: grid; gap: 12px; }
   @media (min-width: 800px) { .people__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .people__empty[hidden], .mcard[hidden] { display: none; }
-  .mcard { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 18px; padding: 20px; border-radius: var(--r-card); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .mcard { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 18px; padding: 22px 0 0; border-top: 1px solid var(--line-2); }
   .mcard__photo { position: relative; display: block; width: 84px; align-self: start; }
   .mcard__photo .seal { position: absolute; right: -9px; bottom: -9px; }
   .mcard__name { font-size: 1.1875rem; font-weight: 500; letter-spacing: -.025em; }

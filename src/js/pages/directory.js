@@ -93,7 +93,10 @@ async function load() {
   ({ members: MEMBERS } = await loadMembers({ all: state.all }));
   MEMBERS = MEMBERS.filter((m) => m.status !== 'revoked');
   paintChips();
-  $('[data-faces]').innerHTML = MEMBERS.filter(isVerified).map((m) => `<span class="face">${portrait(m, { size: 56 })}${seal({ size: 'xs' })}</span>`).join('');
+  const faces = MEMBERS.filter(isVerified);
+  const faceset = $('[data-faces]');
+  faceset.style.setProperty('--n', faces.length); // phones size each face so the whole roster fits one row
+  faceset.innerHTML = faces.map((m) => `<span class="face">${portrait(m, { size: 56 })}${seal({ size: 'xs' })}</span>`).join('');
 }
 
 function wire() {

@@ -1,4 +1,4 @@
-# TruLinq — website
+# TruLinq website
 
 The marketing and product site for Trulinq, the verified entrepreneur network from Hilo, Hawaiʻi.
 "Everyone here is real."
@@ -35,7 +35,7 @@ npm test           # backend test suite
 * **Light and dark.** A switch in the header on every page; the choice is remembered on the device, and until one is
   made the site follows the system. All colour comes from the tokens in `src/styles/tokens.css`, with the night
   values under `:root[data-theme="dark"]`; new styles should use tokens, never literal colours.
-* **Design guide.** `DESIGN.md` documents the visual system (blue ink on a verification desk: Lexend, the navy bezel,
+* **Design guide.** `DESIGN.md` documents the visual system (blue ink on a verification desk, edge to edge: Inter, square full-bleed sections,
   the reviewer's margin notes), components, motion rules and quality bar.
 * **Globe data.** `src/data/land.js` is a small bitmask of land points generated from Natural Earth by
   `scripts/gen-land.mjs`; it only needs regenerating if the grid changes (see the script's header).

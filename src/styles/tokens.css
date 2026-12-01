@@ -1,8 +1,8 @@
 @layer tokens {
   :root {
-    /* ── Surfaces: paper sheets and blue-ink tints on a cool table ── */
-    --bg: #ECF0F6;            /* the table every panel is laid on */
-    --surface: #F7F9FC;       /* a quiet panel */
+    /* ── Surfaces: full-bleed fields, edge to edge, that take turns down the page ── */
+    --bg: #F1F6FE;            /* behind the menu bar: the same tint every page opens on */
+    --surface: #F5F6F8;       /* the grey field */
     --surface-2: #FFFFFF;     /* paper: sheets, cards, fields, records */
     --surface-3: #E9EEF5;     /* recessed wells, tracks, skeletons */
     /* The blue-ink tints, the way a stamp pad bleeds into paper: 8, 14, 22 and 40 percent of the brand blue */
@@ -20,7 +20,7 @@
     --well: #F2F5FA;
     --well-focus: #FFFFFF;
     --autofill: #F3F8FF;
-    --ice-grad: linear-gradient(180deg, #F6F9FF 0%, #E3EDFD 100%);
+    --ice-grad: #F1F6FE;      /* the opening field: flat, never a gradient */
     --hover-tint: rgba(10, 22, 51, .05);
     --scrim: rgba(7, 17, 38, .5);             /* behind a dialog */
     /* Small marks drawn in ink: redaction bars, the sample silhouette, skeleton lines, the gauge's track and ticks */
@@ -59,12 +59,12 @@
     --seal-ring: #36ACFF;
 
     /* ── Type: one voice, one record, one hand ───────────────── */
-    --f-sans: "Lexend", "Lexend Deca", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+    --f-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
     --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
     --f-hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
     --fs-hero: clamp(3rem, 1.35rem + 5.4vw, 7rem);
-    --fs-1: clamp(2.5rem, 1.55rem + 3.1vw, 4.5rem);
-    --fs-2: clamp(2rem, 1.4rem + 2vw, 3.375rem);
+    --fs-1: clamp(2.625rem, 1.45rem + 3.7vw, 5rem);
+    --fs-2: clamp(2.125rem, 1.35rem + 2.5vw, 3.875rem);
     --fs-3: clamp(1.375rem, 1.18rem + .7vw, 1.8125rem);
     --fs-4: 1.1875rem;
     --fs-lead: clamp(1.0625rem, .97rem + .42vw, 1.3125rem);
@@ -78,25 +78,31 @@
     --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-7: 32px;
     --s-8: 40px; --s-9: 48px; --s-10: 64px; --s-11: 80px; --s-12: 96px; --s-13: 128px;
     --gutter: clamp(20px, 4.4vw, 72px);
-    --page-pad: clamp(8px, 1vw, 14px);
-    --panel-gap: clamp(8px, 1vw, 14px);
-    --sect-y: clamp(80px, 4rem + 6vw, 168px);
+    --page-pad: 0px;           /* sections run edge to edge */
+    --panel-gap: 0px;          /* and meet without a seam */
+    --tile-gap: 12px;          /* the hairline of field between tiles in a grid */
+    --sect-y: clamp(88px, 4.5rem + 6vw, 184px);
     --sect-y-sm: clamp(56px, 2.6rem + 3.6vw, 104px);
     --max: 1400px;
     --measure: 60ch;
-    --nav-h: 76px;
+    --nav-h: 64px;
 
     /* ── Radius: by what the object is ───────────────────────── */
-    --r-panel: clamp(20px, 1rem + 1vw, 30px);     /* page sections */
-    --bezel: clamp(8px, .3rem + .8vw, 16px);      /* the navy cover around a sheet */
-    --r-sheet: calc(var(--r-panel) - var(--bezel) * .45);
-    --r-card: 20px;                               /* cards and member cards */
-    --r-well: 14px;                               /* wells inside cards */
-    --r-field: 12px;                              /* fields, buttons, segmented controls */
-    --r-record: 8px;                              /* rows, table cells, small documents */
-    --r-tag: 6px;                                 /* labels */
-    --r-portrait: 14px;                           /* portraits at card size */
-    --r-pill: 999px;                              /* chips, and nothing else */
+    /* Square by default. Sections and content have no corners at all; what you press has a small one; pictures of
+       real paper (an ID, a slip, a registry extract) have the slight round of a printed card; only switches and the
+       round things (seal, avatars, the disc) are round. */
+    --r-panel: 0px;                               /* sections */
+    --bezel: 0px;                                 /* no cover frames */
+    --r-sheet: 0px;
+    --r-card: 0px;                                /* content never sits in a rounded box */
+    --r-object: 8px;                              /* pictures of real paper and cards */
+    --r-well: 4px;                                /* wells and notes */
+    --r-field: 6px;                               /* fields, buttons, segmented controls */
+    --r-record: 3px;                              /* rows, table cells */
+    --r-tag: 4px;                                 /* labels */
+    --r-portrait: 6px;                            /* portraits */
+    --r-pill: 6px;                                /* chips, which are buttons too */
+    --r-round: 999px;                             /* switches */
 
     /* ── Depth: rare, and only for objects on the desk ───────── */
     --sh-chip: 0 1px 1px rgba(10, 22, 51, .04), 0 6px 16px -8px rgba(10, 22, 51, .2);
@@ -107,6 +113,7 @@
 
     /* ── Motion: tuned per interaction ───────────────────────── */
     --e-out: cubic-bezier(.2, .8, .2, 1);
+    --e-expo: cubic-bezier(.16, 1, .3, 1);       /* entrances */
     --e-in-out: cubic-bezier(.6, 0, .2, 1);
     --e-spring: cubic-bezier(.34, 1.36, .64, 1);
     --e-pen: cubic-bezier(.45, .05, .25, 1);
@@ -123,7 +130,7 @@
      is 4.5:1 on the lightest tint. The navy and blue panels are already night-coloured and keep their own tokens below;
      sheets and paper inside them follow the page. */
   :root[data-theme="dark"], :root[data-theme="dark"] :is(.sheet, .paper) {
-    --bg: #05080F;
+    --bg: #0E1A31;
     --surface: #0B1322;
     --surface-2: #111C31;
     --surface-3: #1A263D;
@@ -152,7 +159,7 @@
     --well: #0A1426;
     --well-focus: #0D1830;
     --autofill: #12213D;
-    --ice-grad: linear-gradient(180deg, #0B1629 0%, #08101F 100%);
+    --ice-grad: #0E1A31;
     --hover-tint: rgba(232, 238, 247, .06);
     --scrim: rgba(1, 4, 10, .7);
     --redact: #8D9AB0;

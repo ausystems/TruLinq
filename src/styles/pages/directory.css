@@ -10,7 +10,7 @@
   .dhero h1 { font-size: var(--fs-1); max-width: 12ch; }
   .dhero .lead { max-width: 46ch; }
   .dhero__cta { justify-self: start; }
-  .dhero__ledger { padding: 8px 22px; border-radius: var(--r-card); background: var(--paper); box-shadow: var(--sh-object); }
+  .dhero__ledger { padding: 8px 0 0; border-top: 1.5px solid var(--fg); }
   .dhero__ledger b { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
   .dhero__faces { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) clamp(36px, 4vw, 60px); }
   .dhero__faceset { display: flex; flex-wrap: wrap; padding-left: 10px; }
@@ -18,14 +18,15 @@
   .face .portrait { border-radius: 50%; box-shadow: 0 0 0 3px var(--ice-2), 0 10px 18px -12px rgba(10, 22, 51, .45); }
   .face .seal { --seal-size: 20px; position: absolute; right: -1px; bottom: -1px; }
   .dhero__note { align-items: center; gap: 6px; --tilt: -3deg; }
-  /* on a phone the faces size to the width, so the whole roster stays one row, and overlap just enough that no
-     initials are cut by the face in front */
-  @media (max-width: 560px) { .face { --fw: min(48px, (100vw - 64px) / 8.2); width: var(--fw); margin-left: calc(var(--fw) * -.2); } .face .seal { --seal-size: calc(var(--fw) * .4); } .face .portrait--mono span { font-size: 32cqi; } .dhero__note { display: none; } }
+  /* on a phone the faces size to the width, so the whole roster stays one row however many there are (--n is the
+     count, set by directory.js; each face shows .88 of its width), and overlap so little that the face in front
+     never reaches a pair of initials (they span about the middle 54% of a face) */
+  @media (max-width: 560px) { .face { --fw: min(48px, (100vw - 2 * var(--gutter) - 14px) / (var(--n, 9) * .88)); width: var(--fw); margin-left: calc(var(--fw) * -.12); } .face .portrait { box-shadow: 0 0 0 2px var(--ice-2), 0 8px 14px -10px rgba(10, 22, 51, .45); } .face .seal { --seal-size: calc(var(--fw) * .4); } .face .portrait--mono span { font-size: 32cqi; } .dhero__note { display: none; } }
 
   /* ── Controls ─────────────────────────────────────────────────── */
   .dir__inner { padding-top: clamp(32px, 3.4vw, 52px); }
   .dir__controls { display: grid; gap: 18px; }
-  .dir__search { position: relative; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 16px 0 20px; border-radius: 16px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow var(--t-hover) var(--e-out), background var(--t-hover); }
+  .dir__search { position: relative; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 16px 0 20px; border-radius: var(--r-object); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow var(--t-hover) var(--e-out), background var(--t-hover); }
   .dir__search:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
   .dir__search:focus-within { background: var(--well-focus); box-shadow: inset 0 0 0 1.5px #1464DC, 0 0 0 4px rgba(20, 100, 220, .14); }
   .dir__search svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--fg-soft); stroke-width: 1.8; stroke-linecap: round; }

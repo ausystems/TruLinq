@@ -8,15 +8,16 @@
   /* ── Channels: four people to write to, chosen like radio buttons ── */
   .channels__inner { display: grid; gap: clamp(24px, 3vw, 40px); }
   .channels h2 { font-size: var(--fs-2); }
-  .channels__grid { display: grid; gap: 12px; }
+  .channels__grid { display: grid; gap: 0 clamp(28px, 3vw, 48px); }
   @media (min-width: 760px) { .channels__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .channel { position: relative; display: grid; gap: 8px; align-content: start; padding: clamp(24px, 2.6vw, 32px); text-align: left; background: var(--ice-2); box-shadow: none; transition: box-shadow var(--t-hover) var(--e-out), background var(--t-hover), transform var(--t-state) var(--e-out); }
-  .channel:hover { background: var(--ice); }
-  .channel::after { content: ""; position: absolute; right: 22px; top: 24px; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line-3); transition: box-shadow var(--t-state) var(--e-out), background var(--t-state); }
-  .channel[aria-checked="true"] { background: var(--paper); box-shadow: inset 0 0 0 2px #1464DC, 0 20px 40px -28px rgba(20, 100, 220, .6); }
+  .channel { position: relative; display: grid; gap: 8px; align-content: start; padding: clamp(22px, 2.4vw, 30px) 0 clamp(22px, 2.4vw, 30px); text-align: left; background: transparent; border-top: 1px solid var(--line-2); box-shadow: none; transition: box-shadow var(--t-state) var(--e-out); }
+  .channel:hover { box-shadow: inset 0 1px 0 var(--fg); }
+  .channel::after { content: ""; position: absolute; right: 0; top: 26px; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line-3); transition: box-shadow var(--t-state) var(--e-out), background var(--t-state); }
+  .channel[aria-checked="true"] { box-shadow: inset 0 2px 0 #1464DC; }
+  .channel[aria-checked="true"] .channel__title { color: var(--blue-ink); }
   .channel[aria-checked="true"]::after { background: #1464DC; box-shadow: inset 0 0 0 6px #1464DC, inset 0 0 0 11px var(--paper); }
-  .channel:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 3px; border-radius: var(--r-card); }
-  .channel__title { padding-right: 36px; font-size: var(--fs-3); font-weight: 450; letter-spacing: -.028em; line-height: 1.15; }
+  .channel:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 3px; }
+  .channel__title { padding-right: 36px; font-size: var(--fs-3); font-weight: 600; letter-spacing: -.024em; transition: color var(--t-hover); line-height: 1.15; }
   .channel__desc { color: var(--fg-soft); }
   .channel__mail { margin-top: 6px; font-family: var(--f-mono); font-size: var(--fs-meta); color: var(--blue-ink); }
 
@@ -26,7 +27,7 @@
   .letter { max-width: 860px; margin-inline: auto; }
   .letter__form { display: grid; gap: 20px; }
   .letter__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-  .letter__head h2 { font-size: var(--fs-2); font-weight: 450; letter-spacing: -.04em; }
+  .letter__head h2 { font-size: var(--fs-2); font-weight: 600; letter-spacing: -.034em; }
   .letter__to { font-size: var(--fs-meta); color: var(--fg-soft); }
   .letter__to b { font-family: var(--f-mono); font-weight: 500; color: var(--fg); }
   .letter__grid { display: grid; gap: 20px; }
@@ -39,14 +40,14 @@
   .letter__sealed:focus { outline: none; }
   .letter__sealed h2 { font-size: var(--fs-2); }
   .letter__sealed .seal { --seal-size: 104px; }
-  .letter__sealed .ledger { width: min(100%, 440px); padding: 6px 20px; border-radius: var(--r-well); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); text-align: left; font-size: .875rem; }
+  .letter__sealed .ledger { width: min(100%, 440px); padding: 6px 0; border-top: 1.5px solid var(--fg); text-align: left; font-size: .875rem; }
 
   /* ── Email ────────────────────────────────────────────────────── */
   .cemail__inner { display: grid; gap: clamp(24px, 3vw, 48px); align-items: start; }
   @media (min-width: 900px) { .cemail__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } }
   .cemail h2 { font-size: var(--fs-2); }
   .cemail__note { margin-top: 16px; max-width: 40ch; color: var(--fg-soft); }
-  .cemail__ledger { padding: 6px 24px; border-radius: var(--r-card); background: var(--ice-2); font-size: 1rem; }
+  .cemail__ledger { padding: 6px 0 0; border-top: 1.5px solid var(--fg); font-size: 1rem; }
   .cemail__ledger .ledger__row { padding: 14px 0; }
   @media (max-width: 520px) { .cemail__ledger .ledger__row { flex-direction: column; gap: 2px; } .cemail__ledger .ledger__row > i { display: none; } .cemail__ledger .ledger__row > b { text-align: left; } }
 }

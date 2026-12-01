@@ -2,7 +2,7 @@
 
 Trulinq is a verified entrepreneur network from Hilo, Hawaiʻi. "Everyone here is real." Members prove their identity
 and their business, a person on the review team signs off, and the profile carries the Trulinq Verified stamp and a
-300–850 Trulinq Score. Pages: home, directory, member profiles, match, rooms, feed, verify, pricing, trust centre,
+300 to 850 Trulinq Score. Pages: home, directory, member profiles, match, rooms, feed, verify, pricing, trust centre,
 contact, privacy, terms, auth, dashboard, 404, the blog (`/blog/`) with its guides, and the featured podcast
 (`/podcast/`).
 
@@ -39,13 +39,19 @@ premium product page: few elements per viewport, very large light type, generous
 
 ## The visual world
 
-* **Sheets on a table.** The body is the table (`--bg`). Every section is a `.panel` laid on it, separated by
-  `--panel-gap`. Tones: `.panel--paper` (white), `.panel--mist` (off-white), `.panel--ice` (the blue-ink tint, used
-  for every page's first sheet), `.panel--navy` (passport navy, for dramatic statements) and `.panel--blue` (the
-  brand blue, for closing calls to action). Neighbouring panels change tone, never repeat it.
-* **The bezel.** `.bezel` is a navy cover around a `.sheet` of paper: the homepage members section, the contact
-  letter, the footer and the phone menu. It is the passport motif; keep it for places that are the record or the
-  ending, not for ordinary sections.
+* **Fields, edge to edge (since 2026-11-30, at the owner's request: no rounded sections, no card borders, the polish
+  of apple.com and the finish of a Framer-built site).** Every section is a `.panel` that runs full-bleed with square
+  edges and meets the next one without a seam (`--page-pad` and `--panel-gap` are 0). Tones: `.panel--paper` (white),
+  `.panel--mist` (the grey field), `.panel--ice` (the flat blue-ink tint every page opens on; the menu bar sits on the
+  same tint, `--bg`), `.panel--navy` (passport navy, for statements) and `.panel--blue` (the brand blue, for the
+  closing call). Neighbouring sections change tone. Never a gradient field.
+* **No boxes around content.** Content sits straight on its section: a card (`.card`), a member in a list
+  (`.idcard`), a guide, a plan, an endorsement or a record is opened by one hairline (or the 1.5px navy rule for an
+  editorial list), never outlined, filled or rounded. A coloured card is a flat square field of its own (navy, blue,
+  tint). Features on the homepage are Apple's grid of square tiles with `--tile-gap` of field between them. Notes and
+  short answers hang on a 2px rule at their left. The `.bezel`/`.sheet` classes remain only for their tokens; they
+  draw no frame. Pictures of real things keep their shape: the member card as a printed object (hero, dashboard, sign
+  in, the sample), the ID and registry papers, the slips, the phone, the seal and the disc.
 * **Deep contexts re-tune the tokens.** `.panel--navy`, `.card--navy`, `.panel--blue`, `.card--blue`, `.bezel` and
   `[data-tone="deep"]` override text, line and fill tokens, so components inside them need no special rules.
   `.sheet` and `.paper` restore the light tokens for paper placed inside a deep context. Anything that must keep the
@@ -72,16 +78,18 @@ premium product page: few elements per viewport, very large light type, generous
   desk. Switching changes every colour in one frame (`html.theme-switching`), under a circle that opens from the
   switch where view transitions exist, instantly elsewhere and with reduced motion. Check it with the pixel audit
   described under Responsive and accessibility, in both themes.
-* **Radius by object type.** Panels `--r-panel`, sheets `--r-sheet`, cards `--r-card` (20), wells `--r-well` (14),
-  fields and buttons `--r-field` (12), rows `--r-record` (8), tags `--r-tag` (6), portraits `--r-portrait` (14).
-  `--r-pill` is for chips and the grade badge, never for buttons. Circles are for the seal, avatars, the arrow disc
-  inside buttons, icon buttons and progress rings.
+* **Square by default.** Sections, sheets and cards have no radius at all (`--r-panel`, `--r-sheet`, `--r-card` are
+  0). What you press has a small one: fields, buttons and segmented controls `--r-field` (6), chips `--r-pill` (6),
+  tags and the button's arrow square `--r-tag` (4), wells `--r-well` (4), rows `--r-record` (3), portraits
+  `--r-portrait` (6). Pictures of real paper and cards take `--r-object` (8), the round of a printed card. Only
+  switches (`--r-round`) and the round things (the seal, avatars, the disc, progress rings) are round.
 * **Lines are structure.** `--line` inside records, `--line-2` for the edges of things you can touch, `--line-3` for
   their hover. A 1.5px navy rule opens an editorial list (quotes, the register, the dossier steps, terms in short).
-* **Depth is for objects on the desk.** `--sh-chip` for tabs, `--sh-object` for records and fields that float on a
-  tint, `--sh-lifted` for the member card and documents in scenes. Flat everywhere else.
-* **Type.** Three voices with separate jobs. Lexend is the voice: display sizes are set large and light (400, tight
-  tracking, `h1.display`), titles a step heavier (450), text at 400 and leads at 350. Geist Mono is the record: dates,
+* **Depth is only for objects.** `--sh-lifted` for the member card and documents in scenes, `--sh-chip` for chips
+  and small controls. Sections, content and lists are flat.
+* **Type.** Three voices with separate jobs. Inter is the voice (the face the live trulinqid.com uses), with its
+  optical size for display: headlines and big figures semibold (600) and tight (-.034em, -.042em for the h1), the way
+  Apple sets display type; text at 400, leads at 400. Geist Mono is the record: dates,
   scores, codes, references. Caveat is the reviewer's hand (`--f-hand`), used only for margin notes. Sentence case,
   no tracked uppercase labels (the seal and the disc legends are the only ring text), no eyebrows, no numbered steps.
   One word or phrase in a display line may carry the ink (`.hl`): the thing the sentence is about, not decoration.
@@ -93,7 +101,7 @@ premium product page: few elements per viewport, very large light type, generous
    `data-manual` seals stay hidden until `stamp(el)` issues them.
    The homepage headline writes in as the page is revealed (`pageRevealed` in `src/js/main.js`): each letter rises
    out of its word 18ms after the last, leaning back into place, ending on a plain full stop. Screen readers get one sentence (`.sr-only`); the split letters are `aria-hidden`. Letters set one by one
-   lose the font's kerning, so the pairs that need it carry it back as `--k` (read from Lexend 400). `html.anim`,
+   lose the font's kerning, so the pairs that need it carry it back as `--k` (measured from Inter 600). `html.anim`,
    set before the first paint when motion is welcome, is what lets the letters start hidden.
 2. **The reviewer's notes.** `.scribble`: a few words in blue ink with a hand-drawn pen stroke
    (`.scribble__pen`, two paths with `pathLength="1"`) pointing at what they are about. Rules: one note per section
@@ -257,8 +265,12 @@ Motion is feedback, not decoration. Allowed: the loader on arrival, the ink wash
 the hero title writing itself, the stamp being issued (the 3D press in the
 hero and under "Earn the stamp"), the reviewer's notes writing themselves once, the score being read once when first seen, the how-it-works
 application moving through its three checks once, the feature scenes on hover, state changes (menu, dialogs, toggles,
-chips, filters, busy buttons, the disc turning on hover), the globe turning while dragged, and the completeness ring. Not allowed: fade-ups on every
-section, parallax, scroll-linked movement, pinning, floating or looping elements, cursor-following effects. Every
+chips, filters, busy buttons, the disc turning on hover), the globe turning while dragged, the completeness ring, and the
+entrances of a Framer-built page (`initEntrances` in `src/js/main.js`): each section heading rises into view through a
+mask, the line under it follows a beat later, the film and the guides' pictures open with a wipe, and tiles come up
+one after another, each once, the first time it is seen, on one expo-out curve (`--e-expo`). What is on screen when a
+page opens is left alone. Not allowed: an identical fade on every element, parallax, scroll-linked movement, pinning,
+floating or looping elements, cursor-following effects. Every
 animation has a reduced-motion path (`reduced` in `src/js/main.js`, also forced by `?nomotion`). Pages crossfade with
 the View Transitions API where supported.
 

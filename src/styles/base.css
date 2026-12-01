@@ -55,12 +55,12 @@
   .skip:focus-visible { top: 12px; outline-offset: 3px; }
 
   /* ── Type roles ───────────────────────────────────────────────────
-     Display is set large and light, the way a headline is set on a poster; titles are a step heavier so they hold at
-     smaller sizes. One word in a display line may carry the ink (.hl): the thing the sentence is about. */
-  .display { font-weight: 450; letter-spacing: -.04em; line-height: 1.02; }
-  h1.display { font-weight: 400; letter-spacing: -.05em; line-height: .98; }
+     Inter, set the way Apple sets display type: semibold, tight, large, with the optical size the font carries for big
+     sizes. One word in a display line may carry the ink (.hl): the thing the sentence is about. */
+  .display { font-weight: 600; letter-spacing: -.034em; line-height: 1.04; }
+  h1.display { font-weight: 600; letter-spacing: -.042em; line-height: .98; }
   .hl { color: var(--blue-ink); }
-  .lead { font-size: var(--fs-lead); font-weight: 350; line-height: 1.52; letter-spacing: -.012em; color: var(--fg-soft); max-width: 42ch; }
+  .lead { font-size: var(--fs-lead); font-weight: 400; line-height: 1.48; letter-spacing: -.011em; color: var(--fg-soft); max-width: 42ch; }
   .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums slashed-zero; letter-spacing: -.01em; }
   .meta { font-size: var(--fs-meta); line-height: 1.45; color: var(--fg-soft); }
   .measure { max-width: var(--measure); }

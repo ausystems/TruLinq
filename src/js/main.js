@@ -137,7 +137,7 @@ matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matc
    circle from the switch over the old one; elsewhere, and with reduced motion, it changes in one frame. Either way every
    colour moves together (html.theme-switching holds transitions back). Canvases listen for `themechange` and repaint. */
 const THEME_KEY = 'tq-theme';
-const THEME_COLOR = { light: '#ECF0F6', dark: '#05080F' };
+const THEME_COLOR = { light: '#F1F6FE', dark: '#0E1A31' };
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 const savedTheme = () => { try { const t = localStorage.getItem(THEME_KEY); return t === 'light' || t === 'dark' ? t : null; } catch { return null; } };
 export const theme = () => (html.dataset.theme === 'dark' ? 'dark' : 'light');
@@ -298,6 +298,49 @@ export function initImages(scope = document) {
   });
 }
 
+/* ── Entrances ─────────────────────────────────────────────────────
+   How a page built in Framer arrives, without tying anything to the scroll position: each section heading rises into
+   view through a mask, the line under it follows a beat later, films and pictures open with a wipe, and tiles in a
+   grid come up one after another. Each plays once, the first time it is seen. What is already on screen when the page
+   opens is left alone (unless the loader is covering it), so nothing blinks. Without JavaScript, with reduced motion
+   or ?nomotion, everything is simply there. The waiting state is a class; the motion itself runs on the element's own
+   animation, so it never fights a component's hover transitions. */
+const EXPO = 'cubic-bezier(.16, 1, .3, 1)';
+const ENTER = {
+  rise: { frames: [{ transform: 'translate3d(0, 108%, 0)' }, { transform: 'none' }], duration: 1050 },
+  follow: { frames: [{ opacity: 0, transform: 'translate3d(0, 14px, 0)' }, { opacity: 1, transform: 'none' }], duration: 900, delay: 120 },
+  wipe: { frames: [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], duration: 1200 },
+  item: { frames: [{ opacity: 0, transform: 'translate3d(0, 22px, 0)' }, { opacity: 1, transform: 'none' }], duration: 900 }
+};
+function enter(el, kind, delay = 0) {
+  el.classList.add('rv-wait');
+  el.dataset.rv = kind;
+  whenVisible(el, () => {
+    const k = ENTER[kind];
+    el.classList.remove('rv-wait');
+    if (el.animate) el.animate(k.frames, { duration: k.duration, delay: (k.delay || 0) + delay, easing: EXPO, fill: 'backwards' });
+  }, { rootMargin: '0px 0px -8% 0px' });
+}
+export function initEntrances(scope = document) {
+  if (reduced || !('IntersectionObserver' in window)) return;
+  const covered = html.classList.contains('has-intro');
+  const fresh = (el) => covered || el.getBoundingClientRect().top > innerHeight * .92;
+  scope.querySelectorAll('main h2.display').forEach((h) => {
+    if (h.closest('.hero') || getComputedStyle(h).display !== 'block' || h.querySelector('.rv-in') || !fresh(h)) return;
+    const mask = document.createElement('span'), inner = document.createElement('span');
+    mask.className = 'rv-mask'; inner.className = 'rv-in';
+    while (h.firstChild) inner.appendChild(h.firstChild);
+    mask.appendChild(inner); h.appendChild(mask);
+    enter(inner, 'rise');
+    const next = h.nextElementSibling;
+    if (next && next.matches('p') && fresh(next)) enter(next, 'follow');
+  });
+  scope.querySelectorAll('main :is(.film__frame, .gcard__art)').forEach((el) => { if (fresh(el)) enter(el, 'wipe'); });
+  scope.querySelectorAll('main :is(.bento, .guides__grid, .gmore__grid, .pcast-facts__list, .plans__grid)').forEach((grid) => {
+    [...grid.children].forEach((el, i) => { if (fresh(el)) enter(el, 'item', (i % 3) * 80); });
+  });
+}
+
 /* Session-aware chrome: a signed-in member sees “Dashboard” where a visitor sees “Sign in”. */
 export async function applySession() {
   const s = await loadSession();
@@ -356,6 +399,7 @@ export async function boot(pageInit, heroInit) {
   initScribbles();
   initCTA();
   initReveal();
+  initEntrances();
   html.classList.add('is-ready');
   if (typeof heroInit === 'function') {
     try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]); heroInit(); }

@@ -23,7 +23,7 @@
   @media (max-width: 340px) { .pcast-hero__stage { display: none; } .pcast-hero__pick { border-radius: var(--r-well); align-items: flex-start; } .pcast-hero__pick .seal { margin-top: 1px; } }
 
   /* the podcast's record: a slip of paper, its sound drawn in ink up to where it has played */
-  .pslip { position: absolute; left: 0; top: 0; z-index: 1; display: grid; gap: 12px; width: min(80%, 360px); padding: 20px 22px 18px; border-radius: 20px; background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%); box-shadow: 0 0 0 1px var(--line), var(--sh-lifted); visibility: hidden; transform-origin: 50% 50%; }
+  .pslip { position: absolute; left: 0; top: 0; z-index: 1; display: grid; gap: 12px; width: min(80%, 360px); padding: 20px 22px 18px; border-radius: var(--r-object); background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%); box-shadow: 0 0 0 1px var(--line), var(--sh-lifted); visibility: hidden; transform-origin: 50% 50%; }
   .pslip.is-placed { visibility: visible; }
   .pslip__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--line-2); }
   .pslip__logo { height: 22px; }
@@ -62,7 +62,7 @@
   .pcast-fact__icon--seal { background: none; }
   .pcast-fact__icon--seal .seal { --seal-size: 46px; }
   .pcast-fact dd { display: grid; gap: 10px; margin: 0; }
-  .pcast-fact dd b { font-size: clamp(1.375rem, 1.12rem + .8vw, 1.875rem); font-weight: 450; letter-spacing: -.032em; line-height: 1.12; color: var(--fg); overflow-wrap: anywhere; }
+  .pcast-fact dd b { font-size: clamp(1.375rem, 1.12rem + .8vw, 1.875rem); font-weight: 600; letter-spacing: -.026em; line-height: 1.12; color: var(--fg); overflow-wrap: anywhere; }
   .pcast-fact dd span { max-width: 32ch; color: var(--fg-soft); }
 
   /* ── Why this is here ───────────────────────────────────────────
@@ -83,10 +83,10 @@
   .pcast-follow__copy .btn { margin-top: 30px; }
   @media (max-width: 560px) { .pcast-follow__copy .btn { width: 100%; justify-content: space-between; } }
   .pcast-follow__card { position: relative; }
-  .pcast-follow__sheet { container-type: inline-size; display: grid; gap: 14px; padding: clamp(30px, 4vw, 56px) clamp(24px, 3.6vw, 52px) clamp(28px, 3.6vw, 48px); }
+  .pcast-follow__sheet { container-type: inline-size; display: grid; gap: 14px; padding: clamp(30px, 4vw, 56px) 0 0; background: transparent; border-top: 1.5px solid var(--fg); }
   .pcast-follow__label { font-family: var(--f-mono); font-size: var(--fs-meta); color: var(--fg-soft); }
   @media (max-width: 1023px) { .pcast-follow__label { padding-right: calc(var(--disc, 112px) * .82); } }
-  .pcast-follow__handle { font-size: min(4.5rem, 12.4cqi); font-weight: 400; letter-spacing: -.055em; line-height: 1.04; color: var(--fg); white-space: nowrap; }
+  .pcast-follow__handle { font-size: min(4.5rem, 12.4cqi); font-weight: 600; letter-spacing: -.044em; line-height: 1.04; color: var(--fg); white-space: nowrap; }
   .pcast-follow__where { color: var(--fg-soft); }
   .pcast-follow__wave { display: block; width: min(100%, 420px); height: auto; margin-top: 10px; }
   .pcast-follow__disc { position: absolute; z-index: 4; top: calc(var(--bezel) * -1); right: clamp(18px, 3vw, 44px); transform: translateY(-50%); }
