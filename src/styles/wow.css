@@ -90,6 +90,9 @@
 
   /* ── The menu: a full-screen navy sheet, its links rising one after another ───────────────────────────────── */
   .menu__sheet { background: var(--ink-navy); }
+  .menu__sheet .menu__close { background: rgba(127, 203, 255, .16); }
+  .menu__sheet .menu__close:hover { background: rgba(127, 203, 255, .26); }
+  .menu__sheet .menu__close::before, .menu__sheet .menu__close::after { background: #FFFFFF; }
   .menu__links a { font-size: clamp(2rem, 1.1rem + 3.6vw, 3.25rem); }
   html.anim .menu__links a, html.anim .menu__foot .btn { opacity: 0; translate: 0 26px; }
   html.anim .menu.is-open .menu__links a, html.anim .menu.is-open .menu__foot .btn { opacity: 1; translate: 0 0; transition: opacity .5s var(--ease-x) calc(110ms + var(--i, 0) * 42ms), translate .72s var(--ease-x) calc(110ms + var(--i, 0) * 42ms); }
