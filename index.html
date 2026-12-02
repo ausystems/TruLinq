@@ -30,25 +30,41 @@
             <div class="hero__card" data-hero-card></div>
             <canvas class="hero__stamp" data-hero-stamp></canvas>
           </div>
+          <!-- The checks a reviewer runs, ticked one after another before the stamp comes down (the sample is the CEO's
+               real record). The avatar, the site's guide, inspects the card. All decoration: the copy says it in words. -->
+          <ul class="hero__checks" aria-hidden="true">
+            <li style="--k:0"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l2.9 2.8 5.9-6"/></svg>ID matched to the account holder</li>
+            <li style="--k:1"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l2.9 2.8 5.9-6"/></svg>Business registry: Active</li>
+            <li style="--k:2"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l2.9 2.8 5.9-6"/></svg>Signed off by a reviewer</li>
+          </ul>
+          <span class="stk hero__av" data-sticker aria-hidden="true" style="--r:-5deg;--sd:1100ms"><img data-src="/stickers/av-magnifier.webp" width="419" height="475" alt="" decoding="async"><span class="bubble" style="--bx:58%;--by:-10%;--br:5deg;--tail-x:16%">Looks real to me.</span></span>
+          <span class="stk hero__eyes" data-sticker aria-hidden="true" style="--r:9deg;--sd:1500ms"><img data-src="/stickers/st-eyes.webp" width="297" height="203" alt="" decoding="async"></span>
           <figcaption class="hero__caption" data-hero-caption></figcaption>
         </figure>
       </div>
       <div class="hero__ledger">
         <ul class="hero__stats" aria-label="The network in numbers">
-          <li><b data-stat="people">{{stats.people}}</b><span data-stat-label="people">people on Trulinq</span></li>
-          <li><b data-stat="verified">{{stats.verified}}</b><span data-stat-label="verified">verified profiles</span></li>
-          <li><b data-stat="posts">{{stats.posts}}</b><span data-stat-label="posts">posts shared</span></li>
-          <li><b data-stat="revoked">{{stats.revoked}}</b><span data-stat-label="revoked">stamps revoked</span></li>
+          <li><b data-stat="people" data-countup>{{stats.people}}</b><span data-stat-label="people">people on Trulinq</span></li>
+          <li><b data-stat="verified" data-countup>{{stats.verified}}</b><span data-stat-label="verified">verified profiles</span></li>
+          <li><b data-stat="posts" data-countup>{{stats.posts}}</b><span data-stat-label="posts">posts shared</span></li>
+          <li><b data-stat="revoked" data-countup>{{stats.revoked}}</b><span data-stat-label="revoked">stamps revoked</span></li>
         </ul>
         <p class="hero__motto">We never faked momentum. <em>We built it.</em></p>
       </div>
     </section>
 
+    <!-- The tape across the seam, as on a parcel that has been checked: a blue tape and a navy one crossing behind it,
+         running opposite ways. True lines only; decoration, so hidden from screen readers. -->
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape--deep" data-tape="Invite only|Checked by a person|Reviewed in {{review.businessDays}} business days|Your ID is never public"></div>
+      <div class="tape" data-tape="Real people|Real businesses|Checked by a person|One stamp|Zero doubt"></div>
+    </div>
+
     <!-- ── For founders in: one sentence, every industry a way in ─────────── -->
     <section class="panel panel--paper who" aria-labelledby="who-title">
       <div class="who__inner">
         <h2 id="who-title" class="who__title">For founders in</h2>
-        <p class="who__line" data-who><a href="/directory/?industry=Consulting" data-industry-tag="Consulting">consulting</a>, <a href="/directory/?industry=Direct%20sales%2Fservice" data-industry-tag="Direct sales/service">direct sales &amp; service</a>, <a href="/directory/?industry=Energy" data-industry-tag="Energy">energy</a>, <a href="/directory/?industry=Marketing" data-industry-tag="Marketing">marketing</a>, <a href="/directory/?industry=Real%20Estate" data-industry-tag="Real Estate">real estate</a>, <a href="/directory/?industry=Restaurant" data-industry-tag="Restaurant">restaurants</a> and <a href="/directory/?industry=Technology" data-industry-tag="Technology">technology</a>. <a class="who__any" href="/verify/">And any other real business.</a></p>
+        <p class="who__line" data-who><a href="/directory/?industry=Consulting" data-industry-tag="Consulting">consulting</a>, <a href="/directory/?industry=Direct%20sales%2Fservice" data-industry-tag="Direct sales/service">direct sales &amp; service</a>, <a href="/directory/?industry=Energy" data-industry-tag="Energy">energy</a>, <a href="/directory/?industry=Marketing" data-industry-tag="Marketing">marketing</a>, <a href="/directory/?industry=Real%20Estate" data-industry-tag="Real Estate">real estate</a>, <a href="/directory/?industry=Restaurant" data-industry-tag="Restaurant">restaurants</a> and <a href="/directory/?industry=Technology" data-industry-tag="Technology">technology</a>. <a class="who__any" href="/verify/">And any other real business.</a><span class="stk who__shake" data-sticker aria-hidden="true" style="--sd:1300ms"><img src="/stickers/st-handshake.webp" width="329" height="207" alt="" loading="lazy" decoding="async"></span></p>
       </div>
     </section>
 
@@ -57,6 +73,7 @@
       <div class="film__inner">
         <h2 id="film-title" class="film__title display">The short <span class="hl">version.</span></h2>
         <figure class="film__stage" data-film>
+          <span class="stk film__av" data-sticker aria-hidden="true" style="--r:-8deg;--sd:900ms"><img src="/stickers/av-starstruck.webp" width="308" height="348" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:70%;--by:-14%;--br:6deg;--tail-x:14%">Thirty seconds. Worth it.</span></span>
           <div class="film__frame">
             <video class="film__video" controls playsinline preload="none" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback aria-label="Trulinq in thirty seconds" data-film-video>
               <source src="/src/media/film-4x5.mp4" type="video/mp4" media="(max-width: 767px)">
@@ -76,13 +93,14 @@
     </section>
 
     <!-- ── One stamp. Zero doubt. ─────────────────────────────── -->
-    <section class="panel panel--navy doubt" id="stamp" aria-labelledby="doubt-title">
+    <section class="panel panel--navy doubt" data-inview id="stamp" aria-labelledby="doubt-title">
       <div class="doubt__inner">
         <div class="doubt__type">
-          <h2 id="doubt-title" class="doubt__title display"><span class="doubt__one">One stamp.</span> <span class="doubt__zero">Zero doubt.</span></h2>
+          <h2 id="doubt-title" class="doubt__title display" data-nosplit><span class="doubt__one">One stamp.</span> <span class="doubt__zero">Zero doubt.</span></h2>
           <p class="doubt__lead">Fake buyers, fake suppliers, fake “investors”. Every one of them needs a profile nobody checked. Trulinq removes the profile nobody checked.</p>
         </div>
         <aside class="doubt__card card card--blue" aria-labelledby="doubt-card-title">
+          <span class="stk doubt__av" data-sticker aria-hidden="true" style="--r:-3deg;--sd:1500ms"><img src="/stickers/av-point.webp" width="499" height="467" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:-34%;--bby:94%;--br:-5deg;--tail-x:70%">That one. Every time.</span></span>
           <span class="seal seal--lg" role="img" aria-label="The Trulinq Verified seal"></span>
           <h3 id="doubt-card-title">What the stamp says</h3>
           <p>The Trulinq Verified stamp signals that an identity or business has completed our verification process. One clear standard, so you know who you’re dealing with.</p>
@@ -139,6 +157,7 @@
           <li class="how__step" data-step="0">
             <div class="how__text"><h3>Prove it’s you</h3><p>Government-issued ID and identity verification help confirm that the person behind the profile is real.</p></div>
             <div class="how__scene" aria-hidden="true">
+              <span class="stk how__av1" data-sticker aria-hidden="true" style="--r:4deg;--sd:600ms"><img src="/stickers/av-laptop.webp" width="478" height="442" alt="" loading="lazy" decoding="async"></span>
               <p class="scribble scribble--label how__label"><span class="scribble__text">A sample application, redacted</span><svg class="scribble__pen" style="--pen-w:3.625rem" viewBox="0 0 80 48" aria-hidden="true"><path pathLength="1" d="M6 6c16 2 36 12 52 32"/><path pathLength="1" d="M45 36l13 3 0-13"/></svg></p>
               <div class="iddoc">
                 <div class="iddoc__head"><span class="tag">Government ID</span><span class="redact" style="--w:9ch"></span></div>
@@ -173,6 +192,7 @@
           <li class="how__step" data-step="2">
             <div class="how__text"><h3>Earn the stamp</h3><p>Profiles that complete Trulinq’s requirements receive the Trulinq Verified™ stamp, a clear signal that verification has been completed.</p></div>
             <div class="how__scene" aria-hidden="true">
+              <span class="stk how__av3" aria-hidden="true" style="--r:-6deg"><img src="/stickers/av-thumbs-id.webp" width="448" height="479" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:56%;--by:-6%;--br:5deg;--tail-x:16%">Verified!</span></span>
               <div class="idcard idcard--object idcard--sample" data-how-card>
                 <span class="idcard__photo"><span class="portrait portrait--sample"><span class="silhouette"></span></span><span class="how__ink" data-how-ink></span><span class="seal seal--sm" data-manual data-how-seal></span></span>
                 <span class="idcard__body">
@@ -204,6 +224,7 @@
             <a class="btn btn--ink" href="/directory/"><span>Browse the directory</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></a>
           </div>
           <figure class="world__globe" data-globe>
+            <span class="stk world__av" data-sticker aria-hidden="true" style="--r:-5deg;--sd:500ms"><img src="/stickers/av-wave.webp" width="466" height="480" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:62%;--by:-8%;--br:5deg;--tail-x:14%">Aloha from Hilo!</span></span>
             <div class="world__sphere">
               <canvas class="world__canvas" data-globe-canvas role="img" aria-label="A globe showing where verified members are based"></canvas>
               <div class="world__pins" data-globe-pins aria-hidden="true"></div>
@@ -315,6 +336,7 @@
           <p class="app__fine">Mobile app coming soon. iPhone 18 Pro Max concept visual. Final app appearance may vary.</p>
         </div>
         <figure class="app__stage" data-app>
+          <span class="stk app__badge" data-sticker aria-hidden="true" style="--r:10deg;--sd:800ms"><img src="/stickers/st-badge.webp" width="285" height="266" alt="" loading="lazy" decoding="async"></span>
           <div class="phone" role="img" aria-label="A concept of the Trulinq app on iPhone: a member’s verified profile and trust score, verified members to discover, the rooms, and your own stamp.">
             <span class="phone__key phone__key--action"></span><span class="phone__key phone__key--up"></span><span class="phone__key phone__key--down"></span><span class="phone__key phone__key--side"></span><span class="phone__key phone__key--camera"></span>
             <div class="phone__glass">
@@ -345,6 +367,7 @@
     <section class="panel panel--paper quotes" id="quotes" aria-labelledby="quotes-title">
       <div class="quotes__inner">
         <div class="quotes__head">
+          <span class="stk quotes__stamp" data-sticker aria-hidden="true" style="--r:-12deg;--sd:300ms"><img src="/stickers/st-stamp.webp" width="291" height="270" alt="" loading="lazy" decoding="async"></span>
           <h2 id="quotes-title" class="display">In their <span class="hl">own words.</span></h2>
           <p class="quotes__note">Excerpts from the public profiles of verified members.</p>
         </div>
@@ -358,6 +381,7 @@
         <div class="faq__side">
           <h2 id="faq-title" class="display">Have questions?</h2>
           <p class="faq__sub">Still unsure? <a class="link" href="/contact/">Contact us</a>. A person reads every message.</p>
+          <span class="stk faq__av" data-sticker aria-hidden="true" style="--r:3deg;--sd:300ms"><img src="/stickers/av-shrug.webp" width="502" height="457" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:58%;--by:-4%;--br:5deg;--tail-x:14%">Ask a person.</span></span>
         </div>
         <div class="acc faq__acc" data-single>
           <div class="acc__item is-open">

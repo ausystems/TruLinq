@@ -1,0 +1,153 @@
+/* The shared motion layer's styles (src/js/wow.js): "pressed in ink".
+   Start states live here under html.anim, which partials/head.html sets before the first paint when motion is welcome,
+   so nothing flashes; wow.js only adds classes. Every hidden start state also has a safety timer, so text can never stay
+   hidden if a script fails. With reduced motion html.anim is never set and everything is simply in place. */
+@layer components {
+  :root {
+    --ease-x: cubic-bezier(.22, 1, .36, 1);       /* entrances and hover movement (Grail, Sweet Tape) */
+    --ease-pop: cubic-bezier(.34, 1.56, .64, 1);  /* sticker and button pops, a small overshoot */
+    --ease-io: cubic-bezier(.65, 0, .35, 1);      /* wipes and panel slides */
+    --ink-navy: #071A45;                          /* the passport navy, the same in both themes */
+  }
+
+  /* ── Headlines: words behind masks, a line at a time; blue words fill with ink as they land ───────────────── */
+  html.anim main .display:not(.hero__title):not([data-nosplit]):not(.rv-split),
+  html.anim [data-rise]:not(.rv-split) { visibility: hidden; animation: rv-safety 0s linear 2.6s forwards; }
+  @keyframes rv-safety { to { visibility: visible; } }
+  .rv-split .w { display: inline-block; }
+  html.anim .rv-split .w { clip-path: inset(-.6em -.3em -.24em -.3em); }
+  html.anim .rv-split .wi { display: inline-block; transform: translate3d(0, 118%, 0); }
+  html.anim .rv-split.is-in .wi { transform: none; transition: transform .78s var(--ease-x) var(--d, 0ms); }
+  html.anim .rv-split .hl .wi { color: var(--rv-base, currentColor); }
+  html.anim .rv-split.is-in .hl .wi { color: inherit; transition: transform .78s var(--ease-x) var(--d, 0ms), color .6s var(--ease-x) calc(var(--d, 0ms) + 480ms); }
+
+  /* ── Numbers count up with steady digits ───────────────────────────────────────────────────────────────────── */
+  [data-countup] { font-variant-numeric: tabular-nums; }
+
+  /* ── Buttons roll their label up and the same words roll in from below ─────────────────────────────────────── */
+  .roll { display: inline-grid; overflow: clip; padding-block: .16em; margin-block: -.16em; }
+  .roll__t { position: relative; display: block; white-space: nowrap; transition: translate .5s var(--ease-x); }
+  @supports (content: "a" / "b") {
+    .roll__t::after { content: attr(data-t) / ""; position: absolute; left: 0; top: calc(100% + .32em); white-space: nowrap; }
+    @media (hover: hover) { .btn:hover .roll__t, .btn:focus-visible .roll__t { translate: 0 calc(-100% - .32em); } }
+  }
+
+  /* ── Footer links roll their letters, one after another ───────────────────────────────────────────────────── */
+  .lroll__in { display: inline-flex; overflow: clip; padding-block: .14em; margin-block: -.14em; vertical-align: bottom; }
+  .lroll .ch { position: relative; display: inline-block; white-space: pre; transition: translate .46s var(--ease-x) calc(var(--i) * 16ms); }
+  @supports (content: "a" / "b") {
+    .lroll .ch::after { content: attr(data-c) / ""; position: absolute; left: 0; top: calc(100% + .28em); }
+    @media (hover: hover) { .lroll:hover .ch, .lroll:focus-visible .ch { translate: 0 calc(-100% - .28em); } }
+  }
+
+  /* ── Stickers: the avatar and his props, die-cut, landing with an overshoot and then floating ─────────────── */
+  .stk { position: relative; display: block; width: var(--sw, 220px); rotate: var(--r, 0deg); transition: rotate .45s var(--ease-pop), scale .45s var(--ease-pop); -webkit-tap-highlight-color: transparent; }
+  .stk > img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 12px 14px rgba(4, 16, 46, .2)); }
+  @media (hover: hover) { .stk:hover { rotate: calc(var(--r, 0deg) + 5deg); scale: 1.04; } }
+  html.anim .stk[data-sticker] > img { opacity: 0; scale: 1.28; rotate: -14deg; animation: stk-safety 0s linear 3s forwards; }
+  html.anim .stk.is-in > img { opacity: 1; scale: 1; rotate: 0deg; animation: stk-land .62s var(--ease-pop) var(--sd, 0ms) both, stk-bob 3.6s ease-in-out calc(var(--sd, 0ms) + .62s) infinite; }
+  html.anim .stk.is-in.is-poked > img { animation: stk-poke .62s var(--ease-pop), stk-bob 3.6s ease-in-out .62s infinite; }
+  @keyframes stk-safety { to { opacity: 1; scale: 1; rotate: 0deg; } }
+  @keyframes stk-land { from { opacity: 0; scale: 1.28; rotate: -14deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+  @keyframes stk-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+  @keyframes stk-poke { 30% { rotate: -9deg; scale: 1.08; } 62% { rotate: 6deg; scale: .98; } }
+
+  /* speech bubbles: white paper, navy ink, a flat offset shadow like a printed sticker; they pop after the landing */
+  .bubble { position: absolute; z-index: 2; left: var(--bx, auto); right: var(--brx, auto); top: var(--by, auto); bottom: var(--bby, auto); padding: .5em .85em .56em; border: 2.5px solid #0A1633; border-radius: 16px; background: #FFFFFF; color: #0A1633; box-shadow: 0 4px 0 #0A1633; font: 700 clamp(.875rem, .78rem + .38vw, 1.125rem)/1.15 var(--f-sans); letter-spacing: -.02em; white-space: nowrap; rotate: var(--br, -4deg); pointer-events: none; }
+  .bubble::after { content: ""; position: absolute; left: var(--tail-x, 22%); bottom: -9px; width: 14px; height: 14px; background: #FFFFFF; border-right: 2.5px solid #0A1633; border-bottom: 2.5px solid #0A1633; rotate: 45deg; }
+  .bubble--up::after { bottom: auto; top: -9px; rotate: -135deg; }
+  html.anim .stk[data-sticker]:not(.is-in) .bubble { opacity: 0; scale: .4; }
+  html.anim .stk.is-in .bubble { animation: bub-pop .52s var(--ease-pop) calc(var(--sd, 0ms) + .48s) both; }
+  @keyframes bub-pop { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+
+  /* ── Tape banners: a stamped tape across a seam, a second in navy crossing behind it ───────────────────────── */
+  .tapes { position: relative; z-index: 6; height: 0; overflow-x: clip; overflow-y: visible; pointer-events: none; }
+  .tape { position: absolute; left: -6vw; right: -6vw; top: 0; translate: 0 -50%; rotate: var(--tr, -2.2deg); display: flex; align-items: center; height: clamp(46px, 4.4vw, 70px); overflow: clip; background: var(--blue-desk, #1766E6); color: #FFFFFF; pointer-events: auto; box-shadow: 0 14px 28px -18px rgba(4, 16, 46, .55); }
+  .tape::before, .tape::after { content: ""; position: absolute; left: 0; right: 0; border-top: 2px dashed rgba(255, 255, 255, .42); }
+  .tape::before { top: 6px; } .tape::after { bottom: 6px; }
+  .tape--deep { --tr: 1.6deg; background: var(--ink-navy); z-index: -1; }
+  .tape__track { display: flex; flex: none; }
+  .tape__run { display: flex; flex: none; align-items: center; gap: clamp(16px, 1.8vw, 30px); padding-right: clamp(16px, 1.8vw, 30px); animation: tape-run var(--tt, 46s) linear infinite; }
+  .tape--deep .tape__run { animation-direction: reverse; --tt: 58s; }
+  .tape__item { font: 700 clamp(.95rem, .72rem + .85vw, 1.5rem)/1 var(--f-sans); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  .tape__dot { flex: none; width: .9em; height: .9em; font-size: clamp(.95rem, .72rem + .85vw, 1.5rem); background: currentColor; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); opacity: .85; }
+  @keyframes tape-run { to { translate: -100% 0; } }
+  @media (hover: hover) { .tape:hover .tape__run { animation-play-state: paused; } }
+  html:not(.anim) .tape__run { animation: none; }
+
+  /* ── The hand-over between pages: a navy sheet with the seal ───────────────────────────────────────────────── */
+  .wipe { position: fixed; inset: 0; z-index: 900; pointer-events: none; }
+  .wipe__sheet { position: absolute; inset: 0; display: grid; place-items: center; background: var(--ink-navy); clip-path: inset(100% 0 0 0); }
+  .wipe .seal { --seal-size: clamp(96px, 11vw, 156px); opacity: 0; scale: .7; rotate: -22deg; }
+  html.is-leaving .wipe { pointer-events: auto; }
+  html.is-leaving .wipe__sheet { clip-path: inset(0); transition: clip-path .52s var(--ease-io); }
+  html.is-leaving .wipe .seal { opacity: 1; scale: 1; rotate: 0deg; transition: opacity .25s .22s, scale .5s var(--ease-pop) .22s, rotate .5s var(--ease-pop) .22s; }
+  html.wipe-in .wipe__sheet { clip-path: inset(0); animation: wipe-safety 0s linear 3s forwards; }
+  html.wipe-in .wipe .seal { opacity: 1; scale: 1; rotate: 0deg; }
+  html.wipe-out .wipe__sheet { clip-path: inset(0 0 100% 0); transition: clip-path .74s var(--ease-io) .05s; }
+  html.wipe-out .wipe .seal { opacity: 0; scale: .9; transition: opacity .22s, scale .3s; }
+  @keyframes wipe-safety { to { clip-path: inset(0 0 100% 0); } }
+
+  /* ── The menu: a full-screen navy sheet, its links rising one after another ───────────────────────────────── */
+  .menu__sheet { background: var(--ink-navy); }
+  .menu__links a { font-size: clamp(2rem, 1.1rem + 3.6vw, 3.25rem); }
+  html.anim .menu__links a, html.anim .menu__foot .btn { opacity: 0; translate: 0 26px; }
+  html.anim .menu.is-open .menu__links a, html.anim .menu.is-open .menu__foot .btn { opacity: 1; translate: 0 0; transition: opacity .5s var(--ease-x) calc(110ms + var(--i, 0) * 42ms), translate .72s var(--ease-x) calc(110ms + var(--i, 0) * 42ms); }
+  .menu__av { position: absolute; right: clamp(12px, 4vw, 28px); bottom: calc(clamp(96px, 16vh, 140px) + env(safe-area-inset-bottom, 0px)); --sw: clamp(92px, 26vw, 150px); --r: 6deg; pointer-events: none; }
+  html.anim .menu:not(.is-open) .menu__av > img { opacity: 0; scale: .6; rotate: -16deg; }
+  html.anim .menu.is-open .menu__av > img { opacity: 1; scale: 1; rotate: 0deg; transition: opacity .3s .38s, scale .6s var(--ease-pop) .38s, rotate .6s var(--ease-pop) .38s; }
+  @media (max-height: 640px) { .menu__av { display: none; } }
+
+  /* ── The closing call on every page: the seal comes down, presses, and its ink rings spread across the blue ──── */
+  .cta__ring { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); border: 1.5px solid rgba(255, 255, 255, .5); border-radius: 50%; translate: -50% -50%; scale: var(--rs); opacity: var(--ro); pointer-events: none; }
+  .cta__ring:nth-child(1) { --rs: 1.16; --ro: .5; --k: 0; }
+  .cta__ring:nth-child(2) { --rs: 1.4; --ro: .24; --k: 1; }
+  .cta__ring:nth-child(3) { --rs: 1.66; --ro: .1; --k: 2; }
+  html.anim .cta:not(.is-in) .cta__seal .seal { opacity: 0; scale: 1.45; rotate: -26deg; }
+  html.anim .cta:not(.is-in) .cta__ring { opacity: 0; scale: .9; }
+  html.anim .cta.is-in .cta__seal .seal { animation: cta-press .82s var(--ease-x) both; }
+  html.anim .cta.is-in .cta__ring { animation: cta-ring 1.7s cubic-bezier(.2, .7, .2, 1) calc(.44s + var(--k) * .15s) both; }
+  @keyframes cta-press { 0% { opacity: 0; scale: 1.45; rotate: -26deg; } 55% { opacity: 1; scale: .94; rotate: 0deg; } 100% { opacity: 1; scale: 1; rotate: 0deg; } }
+  @keyframes cta-ring { 0% { opacity: .95; scale: .94; } 100% { opacity: var(--ro); scale: var(--rs); } }
+  .cta__av { position: absolute; z-index: 2; right: clamp(180px, 25vw, 410px); bottom: clamp(22px, 4vw, 70px); --sw: clamp(150px, 14vw, 232px); }
+  @media (min-width: 901px) and (max-width: 1180px) { .cta__av { --sw: 128px; right: 23vw; bottom: 18px; } .cta__av .bubble { display: none; } }
+  @media (max-width: 900px) { .cta__av { right: auto; left: var(--gutter); bottom: 14px; --sw: clamp(112px, 30vw, 150px); } }
+
+  /* ── The footer signs off: the wordmark set across the full width rises letter by letter, the avatar peeks over
+        it and the seal is pressed on its corner ──────────────────────────────────────────────────────────────── */
+  .footer__giant { position: relative; margin: clamp(40px, 6vw, 96px) 0 clamp(14px, 2vw, 28px); }
+  .footer__word { display: block; width: 100%; height: auto; overflow: hidden; fill: var(--blue-ink); }
+  .footer__word use { transform-box: fill-box; transition: transform 1s var(--ease-x) calc(var(--i) * 65ms); }
+  html.anim .footer__giant:not(.is-in) .footer__word use { transform: translateY(112%); }
+  .footer__peek { position: absolute; z-index: 2; left: 64.6%; bottom: 72.5%; }
+  html.anim .footer__giant .footer__peek > img { transition: translate .7s var(--ease-pop) .62s, opacity .3s .62s; }
+  html.anim .footer__giant:not(.is-in) .footer__peek > img { translate: 0 55%; opacity: 0; }
+  .footer__seal { position: absolute; right: -.5%; top: -18%; --seal-size: clamp(60px, 10vw, 184px); rotate: -12deg; }
+  html.anim .footer__giant .footer__seal { transition: opacity .25s .95s, scale .6s var(--ease-pop) .95s, rotate .6s var(--ease-pop) .95s; }
+  html.anim .footer__giant:not(.is-in) .footer__seal { opacity: 0; scale: 1.5; rotate: -34deg; }
+
+  /* ── The guide in each page's head: on the right on wide screens, under the words on phones ─────────────────── */
+  .page-stk { --sw: clamp(150px, 15vw, 236px); }
+  @media (min-width: 900px) { .page-stk { position: absolute; z-index: 2; right: var(--gutter); bottom: clamp(16px, 3vw, 56px); } }
+  @media (max-width: 899px) { .page-stk { margin: 26px 0 -6px auto; --sw: clamp(112px, 32vw, 140px); } }
+  .page-stk--peek { --sw: clamp(118px, 12vw, 186px); }
+  @media (min-width: 900px) { .page-stk--peek { bottom: -2px; } }
+  @media (max-width: 899px) { .page-stk--peek { margin-bottom: calc(-1 * clamp(44px, 6vw, 80px)); } .page-stk--peek .bubble { display: none; } }
+  .plan__badge { position: absolute; z-index: 3; left: -24px; top: -26px; --sw: clamp(60px, 5.6vw, 92px); }
+  .pcast-follow__copy { position: relative; }
+  .pcast-follow__av { position: absolute; right: 2%; top: -14%; --sw: clamp(96px, 9vw, 150px); }
+  @media (max-width: 1023px) { .pcast-follow__av { right: 0; top: -40px; --sw: 92px; } .pcast-follow__av .bubble { display: none; } }
+  .auth__main-inner { position: relative; }
+  .auth__av { position: absolute; z-index: 2; left: clamp(12px, 4vw, 80px); bottom: clamp(12px, 3vw, 56px); --sw: clamp(118px, 11vw, 180px); }
+  @media (max-width: 1100px) { .auth__av { display: none; } }
+
+  /* where a head has something on its right, the guide moves to the empty corner instead */
+  @media (min-width: 900px) {
+    .xhero .page-stk, .bhero .page-stk { top: clamp(28px, 3.4vw, 60px); bottom: auto; --sw: clamp(130px, 12vw, 196px); }
+    .dhero__faces { position: relative; }
+    .dhero__av { right: var(--gutter); bottom: 6px; --sw: clamp(120px, 10.5vw, 172px); }
+  }
+
+  /* a head followed by tapes keeps clear room at its foot, so the tapes never sit on its controls */
+  main > section:not(.hero):has(+ .tapes) { padding-bottom: clamp(40px, 4.6vw, 68px); }
+}

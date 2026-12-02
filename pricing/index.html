@@ -48,6 +48,11 @@
         </div>
       </div>
     </section>
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape--deep" data-tape="Invite only|From {{price.yearlyPerMonth}} a month|Your ID is never public"></div>
+      <div class="tape" data-tape="One plan|One stamp|Checked by a person"></div>
+    </div>
+
 
     <section class="panel panel--mist plans" id="plans" aria-label="Plans">
       <div class="plans__inner">
@@ -69,6 +74,7 @@
           </article>
 
           <article class="plan plan--hero card card--blue" aria-labelledby="plan-verified">
+            <span class="stk plan__badge" data-sticker aria-hidden="true" style="--r:-10deg;--sd:600ms"><img src="/stickers/st-badge.webp" width="285" height="266" alt="" loading="lazy" decoding="async"></span>
             <span class="seal seal--md plan__seal" role="img" aria-label="Trulinq Verified"></span>
             <div class="plan__head">
               <h2 id="plan-verified">Verified Business</h2>

@@ -22,10 +22,15 @@
   .hero__split .w { display: inline-block; overflow: clip; vertical-align: top; padding: 0 .07em .16em; margin: 0 -.07em -.16em; }
   /* letters set one by one lose the font's kerning, so the pairs that need it in Inter (ve, ry, yo, re, ea) carry it back as --k */
   .hero__split .c { display: inline-block; margin-right: var(--k, 0); transform-origin: 0 100%; }
-  html.anim .hero__split .c { animation: hero-rise-late .82s cubic-bezier(.16, 1, .3, 1) calc(3.2s + var(--i) * 18ms) both; }
-  html.anim .hero__split.is-go .c { animation-name: hero-rise; animation-delay: calc(var(--i) * 18ms); }
-  @keyframes hero-rise { from { transform: translateY(112%) rotate(8deg); } }
-  @keyframes hero-rise-late { from { transform: translateY(112%) rotate(8deg); } }
+  /* Each letter is set in ink: it lands sharp out of a soft blur, a breath after the one before, and once the line is
+     down "real" fills with the brand blue from its first letter to its last. If the script never comes they land
+     anyway, late. */
+  html.anim .hero__split .c { animation: hero-ink .95s cubic-bezier(.22, 1, .36, 1) calc(3.2s + var(--i) * 26ms) both; }
+  html.anim .hero__split.is-go .c { animation-name: hero-ink; animation-delay: calc(var(--i) * 26ms); }
+  html.anim .hero__split .hl .c { animation: hero-ink .95s cubic-bezier(.22, 1, .36, 1) calc(3.2s + var(--i) * 26ms) both, hero-hl .5s cubic-bezier(.22, 1, .36, 1) calc(3.9s + var(--i) * 26ms) both; }
+  html.anim .hero__split.is-go .hl .c { animation-name: hero-ink, hero-hl; animation-delay: calc(var(--i) * 26ms), calc(.62s + var(--i) * 70ms); }
+  @keyframes hero-ink { from { opacity: 0; transform: translateY(46%) scale(1.06); filter: blur(12px); } 62% { filter: blur(0); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes hero-hl { from { color: var(--fg); } }
   /* a phone on its side: the title is sized to the height it has, so the buttons stay in the first view */
   @media (max-height: 520px) and (min-aspect-ratio: 3 / 2) { .hero__title { font-size: min(clamp(3rem, 1.1rem + 6.4vw, 7.75rem), 12.5vh); } .hero__inner { padding-top: 20px; gap: 16px 40px; } .hero__lead { font-size: 1rem; } }
   .hero__copy { grid-area: copy; display: grid; gap: clamp(22px, 2.6vw, 34px); justify-items: start; }
@@ -83,6 +88,14 @@
   .who__line a { color: var(--fg); white-space: nowrap; text-decoration: underline; text-decoration-thickness: max(1px, .025em); text-underline-offset: .16em; text-decoration-color: var(--line-3); border-radius: 4px; transition: color var(--t-hover) var(--e-out), text-decoration-color var(--t-hover); }
   .who__line a:hover { color: var(--blue-ink); text-decoration-color: currentColor; }
   .who__line .who__any { color: var(--blue-ink); text-decoration: none; white-space: nowrap; }
+  /* each industry is underlined in ink by hand, the strokes written one after another as the line comes into view */
+  .who__line a .who__ul { position: absolute; left: -2%; bottom: -.17em; width: 104%; height: .3em; overflow: visible; pointer-events: none; }
+  .who__line a .who__ul path { fill: none; stroke: var(--blue-ink); stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .who__line a:has(.who__ul) { position: relative; text-decoration: none; }
+  /* the stroke is written left to right by uncovering it (a dash pattern breaks up under a non-scaling stroke) */
+  html.anim .who__line a .who__ul { clip-path: inset(-50% 100% -50% 0); transition: clip-path .6s cubic-bezier(.65, 0, .35, 1) calc(.25s + var(--u, 0) * 130ms); }
+  html.anim .who__line.is-in a .who__ul { clip-path: inset(-50% -2% -50% 0); }
+  .who__shake { display: inline-block; vertical-align: middle; margin: -.4em 0 -.3em .12em; --sw: clamp(64px, 7vw, 116px); --r: -8deg; }
   .who__line .who__any:hover { text-decoration: underline; text-decoration-thickness: .06em; }
   .who__inner { max-width: min(var(--max), 1240px); margin-inline: auto; }
   @media (min-width: 1024px) { .who__inner { text-wrap: balance; } }
@@ -607,4 +620,118 @@
   @media (min-width: 1024px) { .faq__inner { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; } }
   .faq__side h2 { font-size: var(--fs-2); max-width: 9ch; }
   .faq__sub { margin-top: 18px; max-width: 32ch; color: var(--fg-soft); }
+
+  /* ── The hero's story: the checks tick in, the stamp comes down, the guide has a look ─────────────────────────── */
+  .hero__checks { position: absolute; inset: 0; z-index: 3; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+  .hero__checks li { position: absolute; display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px 9px 9px; border-radius: var(--r-object); background: var(--paper); color: var(--fg); box-shadow: 0 0 0 1px var(--line), 0 16px 30px -18px rgba(10, 22, 51, .45); font: 600 .8125rem/1 var(--f-sans); letter-spacing: -.01em; white-space: nowrap; }
+  .hero__checks svg { flex: none; width: 20px; height: 20px; }
+  .hero__checks circle { fill: #1464DC; }
+  .hero__checks path { fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hero__checks li:nth-child(1) { top: 3%; left: 2%; rotate: -3deg; }
+  .hero__checks li:nth-child(2) { top: 17%; right: -1%; rotate: 2.5deg; }
+  .hero__checks li:nth-child(3) { bottom: 30%; right: 3%; rotate: -2deg; }
+  html.anim .hero__checks li { opacity: 0; scale: .6; translate: 0 14px; transition: opacity .3s calc(.2s + var(--k) * .24s), scale .56s var(--ease-pop) calc(.2s + var(--k) * .24s), translate .56s var(--ease-pop) calc(.2s + var(--k) * .24s); }
+  html.anim .hero.is-go .hero__checks li { opacity: 1; scale: 1; translate: 0 0; }
+  .hero__av { position: absolute; z-index: 4; left: -15%; top: 34%; --sw: clamp(112px, 11.5vw, 172px); }
+  .hero__eyes { position: absolute; z-index: 4; right: 2%; top: -6%; --sw: clamp(64px, 6.4vw, 104px); }
+  @media (max-width: 1023px) { .hero__av { left: 0; top: auto; bottom: 16%; } .hero__checks li:nth-child(2) { right: 0; } }
+  /* room under the numbers for the tapes that cross the seam below */
+  .hero__ledger { padding-bottom: clamp(52px, 5.6vw, 84px); }
+  @media (max-width: 560px) { .hero__checks li { font-size: .75rem; padding: 7px 11px 7px 7px; } .hero__checks svg { width: 17px; height: 17px; } .hero__checks li:nth-child(3) { display: none; } .hero__av { --sw: 104px; } .hero__av .bubble { display: none; } .hero__eyes { --sw: 56px; } }
+
+  /* ── "One stamp. Zero doubt.": the first line rises, the second arrives as an outline and fills with ink from the
+        left, the seal is pressed into the blue card, and the documents are read ─────────────────────────────────── */
+  html.anim .doubt__one { display: inline-block; opacity: 0; translate: 0 40%; transition: opacity .5s var(--ease-x), translate .8s var(--ease-x); }
+  html.anim .doubt.is-in .doubt__one { opacity: 1; translate: 0 0; }
+  html.anim .doubt__zero { color: transparent; -webkit-text-stroke: 1.5px var(--sky); background: linear-gradient(90deg, var(--sky) 50%, transparent 50%) 100% 0 / 200% 100% no-repeat; -webkit-background-clip: text; background-clip: text; transition: background-position 1.25s var(--ease-io) .5s; animation: zero-safety 0s linear 3.4s forwards; }
+  html.anim .doubt.is-in .doubt__zero { background-position: 0 0; }
+  @keyframes zero-safety { to { background-position: 0 0; } }
+  html.anim .doubt .doubt__card .seal { transition: opacity .3s 1.05s, scale .62s var(--ease-pop) 1.05s, rotate .62s var(--ease-pop) 1.05s; }
+  html.anim .doubt:not(.is-in) .doubt__card .seal { opacity: 0; scale: 1.6; rotate: -28deg; }
+  .doubt .passport, .doubt .extract { position: relative; }
+  .doubt .passport::after, .doubt .extract::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #2981FB; opacity: 0; pointer-events: none; }
+  .doubt .extract::after { --scan: .8s; }
+  html.anim .doubt.is-in .passport::after, html.anim .doubt.is-in .extract::after { animation: doc-scan 1.3s var(--ease-io) var(--scan, .5s) both; }
+  @keyframes doc-scan { 0% { top: 0; opacity: 1; } 92% { top: calc(100% - 2px); opacity: 1; } 100% { top: calc(100% - 2px); opacity: 0; } }
+  html.anim .doubt .redact { transform-origin: 0 50%; scale: 0 1; transition: scale .5s var(--ease-x) calc(.6s + var(--ri, 0) * 85ms); }
+  html.anim .doubt.is-in .redact { scale: 1 1; }
+  html.anim .doubt .artifact__cap { opacity: 0; translate: 0 8px; transition: opacity .4s 1.8s, translate .6s var(--ease-pop) 1.8s; }
+  html.anim .doubt.is-in .artifact__cap { opacity: 1; translate: 0 0; }
+  .doubt__card { position: relative; }
+  .doubt__av { position: absolute; z-index: 3; left: clamp(-130px, -9vw, -84px); bottom: -14%; --sw: clamp(112px, 10vw, 164px); }
+  @media (max-width: 1023px) { .doubt__av { display: none; } }
+
+  /* ── The guide appears through the page ─────────────────────────────────────────────────────────────────────── */
+  .film__stage { position: relative; }
+  .film__av { position: absolute; z-index: 4; left: -2.5%; bottom: -9%; --sw: clamp(92px, 9.5vw, 156px); }
+  .how__scene { position: relative; }
+  .how__av1 { position: absolute; z-index: 3; right: -4%; bottom: -10%; --sw: clamp(104px, 10.5vw, 168px); }
+  .how__av3 { position: absolute; z-index: 5; left: -5%; bottom: -8%; --sw: clamp(104px, 10.5vw, 168px); }
+  html.anim .how__av3 > img { opacity: 0; scale: .5; rotate: -16deg; transition: opacity .3s .35s, scale .62s var(--ease-pop) .35s, rotate .62s var(--ease-pop) .35s; }
+  html.anim .how__av3 .bubble { opacity: 0; scale: .4; transition: opacity .3s .8s, scale .52s var(--ease-pop) .8s; }
+  html.anim .how.is-played .how__av3 > img { opacity: 1; scale: 1; rotate: 0deg; animation: stk-bob 3.6s ease-in-out 1s infinite; }
+  html.anim .how.is-played .how__av3 .bubble { opacity: 1; scale: 1; }
+  .world__globe { position: relative; }
+  .world__av { position: absolute; z-index: 5; left: 0; bottom: 10%; --sw: clamp(104px, 11vw, 172px); }
+  .app__stage { position: relative; }
+  .app__badge { position: absolute; z-index: 4; right: 12%; top: 8%; --sw: clamp(64px, 6.6vw, 108px); }
+  .quotes__head { position: relative; }
+  .quotes__stamp { position: absolute; right: 0; top: -14%; --sw: clamp(64px, 6.6vw, 112px); }
+  .faq__av { margin-top: clamp(22px, 3vw, 40px); --sw: clamp(128px, 13vw, 200px); }
+  @media (max-width: 760px) { .film__av { bottom: -14%; } .how__av1, .how__av3 { --sw: 96px; } .how__av1 { right: -2%; } .world__av { bottom: 4%; } .faq__av .bubble { --bx: 62%; } }
+
+  /* ── The feature index: six names beside one stage ──────────────────────────────────────────────────────────── */
+  .findex { display: grid; gap: clamp(26px, 4vw, 72px); margin-top: clamp(40px, 5vw, 88px); text-align: left; }
+  @media (min-width: 900px) { .findex { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: stretch; } }
+  .findex__list { display: grid; align-content: start; border-top: 1.5px solid var(--fg); }
+  .findex__tab { position: relative; display: grid; gap: 12px; width: 100%; padding: clamp(14px, 1.5vw, 20px) 0; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background: none; color: var(--fg-mute); font: inherit; text-align: left; cursor: pointer; }
+  .findex__name { font-size: clamp(1.5rem, .85rem + 1.8vw, 2.625rem); font-weight: 600; letter-spacing: -.036em; line-height: 1.05; transition: color .3s var(--ease-x), translate .45s var(--ease-x); }
+  @media (hover: hover) { .findex__tab:hover .findex__name { color: var(--fg); translate: 8px 0; } }
+  .findex__tab[aria-selected="true"] .findex__name { color: var(--fg); }
+  .findex__tab:focus-visible { outline: none; box-shadow: var(--focus); }
+  .findex__bar { display: block; height: 2px; background: var(--line-2); overflow: hidden; }
+  .findex__tab:not([aria-selected="true"]) .findex__bar { display: none; }
+  .findex__bar i { display: block; height: 100%; background: var(--blue-ink); transform-origin: 0 50%; scale: 1 1; }
+  .findex.is-running .findex__tab[aria-selected="true"] .findex__bar i { animation: fx-progress 5.6s linear both; }
+  @keyframes fx-progress { from { scale: 0 1; } }
+  /* the panels share one grid cell, so the stage is always as tall as the tallest and nothing spills */
+  .findex__stage { position: relative; display: grid; min-height: clamp(400px, 40vw, 600px); overflow: clip; }
+  .findex__panel { grid-area: 1 / 1; position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; min-height: 0; padding: clamp(22px, 2.6vw, 40px); background: var(--surface-2); opacity: 0; visibility: hidden; transition: opacity .5s var(--ease-x), visibility 0s linear .5s; }
+  .findex__panel.card--navy { background: var(--deep); }
+  .findex__panel.card--blue { background: var(--blue-desk); }
+  .findex__panel.is-on { opacity: 1; visibility: visible; transition: opacity .5s var(--ease-x); }
+  .findex__panel .bento__ui { min-height: 0; overflow: visible; }
+  @media (min-width: 900px) { .findex__panel .bento__ui > * { scale: 1.32; } }
+  .findex__foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 22px; padding-right: 96px; }
+  .findex__foot p { max-width: 42ch; color: var(--fg-soft); }
+  .findex__pause { position: absolute; right: 14px; bottom: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 0; border-radius: var(--r-tag); background: var(--surface-3); color: var(--fg-2); font: 500 .8125rem var(--f-sans); cursor: pointer; }
+  .findex__pause i { width: 8px; height: 10px; border-left: 2.5px solid currentColor; border-right: 2.5px solid currentColor; }
+  .findex__pause[aria-pressed="true"] i { width: 0; height: 0; border: 0; border-left: 9px solid currentColor; border-top: 5.5px solid transparent; border-bottom: 5.5px solid transparent; }
+  .findex__stage:has(.findex__panel.is-on.card--navy, .findex__panel.is-on.card--blue) .findex__pause { background: rgba(255, 255, 255, .14); color: #FFFFFF; }
+  @media (max-width: 899px) { .findex__stage { order: -1; min-height: 0; } .findex__panel .bento__ui { min-height: 250px; } .findex__foot { padding-right: 0; padding-bottom: 44px; } }
+
+  /* ── "Try it": switches for the five factors ────────────────────────────────────────────────────────────────── */
+  .sim { position: relative; margin-top: clamp(22px, 2.6vw, 34px); padding-top: 18px; border-top: 1px solid var(--line-2); }
+  .sim__title { color: var(--fg-soft); }
+  .sim__title b { color: var(--fg); }
+  .sim__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .sim__chip { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px 0 14px; border: 0; border-radius: var(--r-pill); background: var(--surface-3); color: var(--fg-soft); font: 500 .875rem var(--f-sans); letter-spacing: -.01em; cursor: pointer; transition: background .25s var(--ease-x), color .25s, scale .3s var(--ease-pop); }
+  .sim__chip b { font-family: var(--f-mono); font-size: .75rem; font-weight: 500; }
+  .sim__chip[aria-pressed="true"] { background: #1464DC; color: #FFFFFF; }
+  .sim__chip:active { scale: .96; }
+  .sim__note { margin-top: 12px; font-size: .875rem; color: var(--fg-soft); }
+  .sim__reset { margin-left: 6px; font-size: .875rem; }
+  .factors.is-example .factor p { visibility: hidden; }
+  .factor__bar i { transition: width .9s var(--ease-x); }
+  .score__gauge { position: relative; }
+  @media (max-width: 760px) { .sim__av { display: none; } }
+  .sim__av { position: absolute; right: -14%; bottom: -16%; --sw: clamp(84px, 8vw, 128px); --r: 8deg; pointer-events: none; }  /* clear of the 850 label and the caption */
+  html.anim .sim__av > img, html.anim .sim__av .bubble { opacity: 0; scale: .4; transition: opacity .25s, scale .5s var(--ease-pop); }
+  html.anim .score.is-aa .sim__av > img, html.anim .score.is-aa .sim__av .bubble { opacity: 1; scale: 1; }
+  html:not(.anim) .score:not(.is-aa) .sim__av { display: none; }
+
+  /* ── Quotes read themselves, a word at a time ───────────────────────────────────────────────────────────────── */
+  /* waiting words are in the muted ink, which passes 4.5:1 on its own, and darken to full ink as they are read */
+  html.anim .quote p .qw { color: var(--fg-mute); transition: color .5s var(--ease-x) calc(var(--q) * 42ms); }
+  html.anim .quote p.is-read .qw { color: inherit; }
 }

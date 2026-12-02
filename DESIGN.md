@@ -188,7 +188,7 @@ premium product page: few elements per viewport, very large light type, generous
     `partials/cta-actions.html` inside a `section.panel.panel--blue.cta`; the style is `.cta` in `components.css`. Pages
     that are themselves the sign-up (auth, verify, the dashboard) and the 404 do not have one; on the contact page it
     steps aside when someone has come to request an invitation.
-16. **No mascot, no animal, no cartoon character**, anywhere.
+16. **One guide, no animals.** The only character is the guide (see "The guide and his stickers" under Motion), a sticker-style person, never a member and never an animal.
 17. **The guides' objects.** Each guide has the thing it is about lying on the desk, drawn in HTML from the same
     vocabulary as the scenes (paper, redaction bars, ticks, silhouettes, the seal): a registry extract, a browser with
     its address read from the right, a profile under a lens, an invoice whose bank details changed, a company and the
@@ -261,18 +261,39 @@ session storage until it is submitted (never the ID document itself).
 
 ## Motion
 
-Motion is feedback, not decoration. Allowed: the loader on arrival, the ink wash under the homepage hero (the one continuous motion, and only there),
-the hero title writing itself, the stamp being issued (the 3D press in the
-hero and under "Earn the stamp"), the reviewer's notes writing themselves once, the score being read once when first seen, the how-it-works
-application moving through its three checks once, the feature scenes on hover, state changes (menu, dialogs, toggles,
-chips, filters, busy buttons, the disc turning on hover), the globe turning while dragged, the completeness ring, and the
-entrances of a Framer-built page (`initEntrances` in `src/js/main.js`): each section heading rises into view through a
-mask, the line under it follows a beat later, the film and the guides' pictures open with a wipe, and tiles come up
-one after another, each once, the first time it is seen, on one expo-out curve (`--e-expo`). What is on screen when a
-page opens is left alone. Not allowed: an identical fade on every element, parallax, scroll-linked movement, pinning,
-floating or looping elements, cursor-following effects. Every
-animation has a reduced-motion path (`reduced` in `src/js/main.js`, also forced by `?nomotion`). Pages crossfade with
-the View Transitions API where supported.
+Since 2026-12-02 the site moves like an Awwwards Site of the Day, inside the owner's rules: nothing is pinned, scrubbed
+or tied to the scroll position, nothing follows the pointer, the header scrolls away, and every moment plays once, on
+view, on one family of curves taken from recent winners (`--ease-x` .22/1/.36/1 for entrances and hovers, `--ease-pop`
+for stickers and buttons, `--ease-io` for wipes). Start states live in CSS under `html.anim` (set before the first
+paint) with safety timers, and scripts only add classes, so nothing flashes and nothing can stay hidden. With reduced
+motion (or `?nomotion`) `html.anim` is never set and everything is simply in place.
+
+The shared layer, `src/js/wow.js` and `src/styles/wow.css`, gives every page:
+- **Headlines** rise word by word behind masks, a line at a time (.78s, 90ms between lines); blue words then fill
+  with ink. The observer watches the headline, never the moving words.
+- **Numbers** marked `data-countup` count up as they arrive.
+- **Buttons** roll their label up and the same words in from below; footer links roll their letters.
+- **The hand-over**: a navy sheet with the seal covers the page when an internal link is followed and lifts on the next
+  page straight away (it never waits for data or images).
+- **The menu** is a full-screen navy sheet whose links rise one after another, with the guide waving.
+- **The closing call** on every page: the seal comes down, its ink rings spread, the guide cheers.
+- **The footer** signs off with the wordmark across the full width, rising letter by letter, the guide peeking over it
+  and the seal pressed on its corner.
+- **Tape banners** (from the Promote.fun board): a blue tape and a navy one crossing at a seam, running opposite ways,
+  pausing on hover, with true lines only, hidden from screen readers.
+
+The guide and his stickers: an original sticker-style character (curly hair, round gold glasses, the brand-blue hoodie,
+an ID lanyard) made with Figma AI on 2026-12-02 and cut out by `~/Skybound Clients/Trulinq/avatar-art/cutout.cjs` into
+`public/stickers/`. Each pose lands with an overshoot and then floats (the one kind of loop allowed besides the hero
+wash and the tapes); a tap gives it a wiggle; speech bubbles are decoration. He never covers text or controls
+(`covered.py` checks it) and is never presented as a member.
+
+Page moments include the hero's checks ticking in before the 3D stamp presses and sends a ripple through the ink wash,
+hand-drawn underlines writing themselves under each industry, the film opening from a slit, "Zero doubt." filling from
+an outline while the documents are scanned and their redactions drawn on, the feature index (six names beside one stage
+that moves on by itself, with a pause button), the score's "Try it" switches, quotes reading themselves in, the
+directory's faces being dealt, the trust seal turning in, and the 404's digits dropping with the guide peeking over the
+zero.
 
 ## Responsive and accessibility
 

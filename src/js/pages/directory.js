@@ -96,7 +96,7 @@ async function load() {
   const faces = MEMBERS.filter(isVerified);
   const faceset = $('[data-faces]');
   faceset.style.setProperty('--n', faces.length); // phones size each face so the whole roster fits one row
-  faceset.innerHTML = faces.map((m) => `<span class="face">${portrait(m, { size: 56 })}${seal({ size: 'xs' })}</span>`).join('');
+  faceset.innerHTML = faces.map((m, i) => `<span class="face" style="--fi:${i}">${portrait(m, { size: 56 })}${seal({ size: 'xs' })}</span>`).join('');
 }
 
 function wire() {

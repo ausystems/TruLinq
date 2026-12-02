@@ -17,6 +17,9 @@
   .face { position: relative; width: 60px; flex: none; margin-left: -10px; }
   .face .portrait { border-radius: 50%; box-shadow: 0 0 0 3px var(--ice-2), 0 10px 18px -12px rgba(10, 22, 51, .45); }
   .face .seal { --seal-size: 20px; position: absolute; right: -1px; bottom: -1px; }
+  /* the roster is dealt onto the desk, one face after another */
+  html.anim .dhero__faceset .face { animation: face-deal .6s cubic-bezier(.34, 1.56, .64, 1) calc(.35s + var(--fi, 0) * 60ms) both; }
+  @keyframes face-deal { from { opacity: 0; translate: 0 -36px; rotate: -14deg; scale: 1.25; } }
   .dhero__note { align-items: center; gap: 6px; --tilt: -3deg; }
   /* on a phone the faces size to the width, so the whole roster stays one row however many there are (--n is the
      count, set by directory.js; each face shows .88 of its width), and overlap so little that the face in front

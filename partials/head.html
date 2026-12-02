@@ -26,6 +26,7 @@
       var d = document.documentElement, q = location.search;
       if (/[?&]nomotion(=|&|$)/.test(q) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       d.classList.add('anim');
+      try { if (sessionStorage.getItem('tq-wipe') && sessionStorage.getItem('tq-intro')) d.classList.add('wipe-in'); } catch (e) {}
       if (/[?&]nointro(=|&|$)/.test(q)) return;
       try { if (sessionStorage.getItem('tq-intro')) return; sessionStorage.setItem('tq-intro', '1'); } catch (e) {}
       d.classList.add('has-intro');

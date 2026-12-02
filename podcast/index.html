@@ -43,6 +43,11 @@
         </div>
       </div>
     </section>
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape--deep" data-tape="Handpicked by the Trulinq team|Conversations, clips and updates"></div>
+      <div class="tape" data-tape="The PEMF Podcast|{{podcast.handle}}|Featured on Trulinq"></div>
+    </div>
+
 
     <!-- ── Where it lives, what it is, who picked it ── -->
     <section class="panel panel--paper pcast-facts" aria-label="About the podcast">
@@ -79,6 +84,7 @@
     <section class="panel panel--mist pcast-follow" aria-labelledby="follow-title">
       <div class="pcast-follow__inner">
         <div class="pcast-follow__copy">
+          <span class="stk pcast-follow__av" data-sticker aria-hidden="true" style="--r:-6deg;--sd:500ms"><img src="/stickers/av-starstruck.webp" width="308" height="348" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:70%;--by:-10%;--br:5deg;--tail-x:14%">Hit follow.</span></span>
           <h2 id="follow-title" class="display">Follow the <span class="hl">conversation.</span></h2>
           <p class="lead">{{podcast.handle}} on Instagram, the podcast’s official channel.</p>
           <a class="btn btn--ink btn--lg" href="{{podcast.url}}" target="_blank" rel="noopener"><span>View on Instagram</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6.2 5H11v4.8"/></svg></span></a>

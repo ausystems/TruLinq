@@ -1,7 +1,7 @@
 import '../../styles/main.css';
 import '../../styles/pages/home.css';
 import { boot, gsap, stamp, reduced, isTouch, whenVisible, whileVisible, pageRevealed, theme } from '../main.js';
-import { idCard, portrait, seal, esc, href, fmtDate, relTime, scoreOf, gradeOf, roleLine, placeLine } from '../ui.js';
+import { idCard, portrait, seal, esc, href, fmtDate, relTime, scoreOf, gradeOf, roleLine, placeLine, FACTORS } from '../ui.js';
 import { loadMembers, loadStats, loadRooms } from '../data.js';
 import { FEATURED, QUOTES } from '../../data/editorial.js';
 import { gaugeHTML, factorsHTML, runGauge } from '../gauge.js';
@@ -47,7 +47,8 @@ async function build() {
   if (scored) {
     document.querySelector('[data-gauge-mount]').innerHTML = gaugeHTML({ caption: [scored.name, scored.company].filter(Boolean).join(' · '), href: href(`/members/${scored.id}/`) });
     document.querySelector('[data-factors-mount]').innerHTML = factorsHTML(scored);
-    runGauge(document.querySelector('[data-gauge-root]'), scored.factors, { trigger: document.querySelector('[data-gauge-mount]') });
+    const gauge = runGauge(document.querySelector('[data-gauge-root]'), scored.factors, { trigger: document.querySelector('[data-gauge-mount]') });
+    simulator(scored, gauge);
   }
 
   const quotes = QUOTES.map((q) => ({ ...q, m: byId[q.member] })).filter((q) => q.m);
@@ -56,6 +57,7 @@ async function build() {
       <figcaption><a href="${href(`/members/${m.id}/`)}">${portrait(m, { size: 40, cls: 'avatar' })}<span><b>${esc(m.name)}</b>${esc(job(m))}</span></a>${seal({ size: 'sm' })}</figcaption>
     </figure>`).join('');
   if (!quotes.length) document.querySelector('.quotes').hidden = true;
+  readIn();
 
   const views = document.querySelector('[data-phone-views]');
   if (views) views.innerHTML = appViews(rooms);
@@ -149,6 +151,8 @@ function app() {
    foot. Stacked, the card sits under the copy, so the tints move with it. Everything drifts on loops of fifteen seconds
    to over a minute; it holds still for reduced motion and off screen, and steps aside for forced colours and more
    contrast. */
+/* the hero's ink wash, kept so the stamp's impact can send a ripple through it */
+let heroInk = null;
 function heroWash() {
   const hero = document.querySelector('.hero'), canvas = hero && hero.querySelector('[data-hero-wash]');
   if (!canvas) return;
@@ -200,7 +204,7 @@ function heroWash() {
   const wide = matchMedia('(min-width: 1024px)');
   const pick = () => layouts()[wide.matches ? 'WIDE' : 'STACKED'];
   let wash;
-  try { wash = createWash(canvas, { layout: pick(), warp: .06, waves: 2.4, speed: 1.6 }); }
+  try { wash = createWash(canvas, { layout: pick(), warp: .06, waves: 2.4, speed: 1.6 }); heroInk = { wash, canvas }; }
   catch (e) { console.info('[trulinq] ink wash unavailable', e); canvas.remove(); return; }
   window.__wash = wash; // lets automated checks draw any moment
   /* Small blue text keeps AA contrast (4.5:1) whatever drifts under it: the link beside the button, the line under the
@@ -237,7 +241,7 @@ function heroWash() {
 /* ── Hero: the stamp presses the seal onto a real member's card ── */
 async function hero() {
   /* the title writes itself as the page arrives */
-  pageRevealed.then(() => { const split = document.querySelector('.hero__split'); if (split) split.classList.add('is-go'); });
+  pageRevealed.then(() => { const split = document.querySelector('.hero__split'); if (split) split.classList.add('is-go'); document.querySelector('.hero').classList.add('is-go'); });
   const stage = document.querySelector('[data-hero-stage]');
   const desk = stage.querySelector('.hero__desk');
   const cardWrap = stage.querySelector('[data-hero-card]');
@@ -298,6 +302,7 @@ async function hero() {
 
   /* the impact: the seal lands, the card takes the hit */
   const thud = () => {
+    if (heroInk) { const c = heroInk.canvas.getBoundingClientRect(), r = sealEl.getBoundingClientRect(); heroInk.wash.ripple(r.left + r.width / 2 - c.left, r.top + r.height / 2 - c.top); }
     if (!sealEl.classList.contains('is-stamped')) stamp(sealEl, { rotate: -7 });
     else gsap.fromTo(sealEl, { scale: .88 }, { scale: 1, duration: .8, ease: 'elastic.out(1, .45)' });
     gsap.timeline().to(card, { y: 8, duration: .1, ease: 'power2.out' }).to(card, { y: 0, duration: .8, ease: 'elastic.out(1, .45)' });
@@ -639,14 +644,162 @@ function globe() {
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('lostpointercapture', up);
 }
 
+/* ── "Try it": the score's own arithmetic, played with ───────────────────────────────────────────────────────────
+   After the real reading, each factor can be switched on or off and the gauge moves to the score that mix would
+   give (300 plus 5.5 a point, the formula every profile uses). It starts on, and returns to, the member's real
+   record; anything else is labelled an example. The guide is star-struck at the top grade. */
+function simulator(m, gauge) {
+  const mount = document.querySelector('[data-factors-mount]');
+  const list = mount && mount.querySelector('[data-factors]');
+  if (!list || !gauge) return;
+  const real = [...m.factors], now = [...m.factors];
+  const first = esc((m.name || '').split(' ')[0]);
+  const box = document.createElement('div');
+  box.className = 'sim';
+  box.innerHTML = `<p class="sim__title" id="sim-title"><b>Try it.</b> Switch a factor on or off and watch the score move.</p>
+    <div class="sim__chips" role="group" aria-labelledby="sim-title">${FACTORS.map((f, i) => `<button type="button" class="sim__chip" aria-pressed="${now[i] > 0}" data-f="${i}"><span>${esc(f.label)}</span><b>+${f.max}</b></button>`).join('')}</div>
+    <p class="sim__note"><span data-sim-say>${first}’s real record.</span> <button type="button" class="link sim__reset" data-sim-reset hidden>Back to ${first}’s record</button></p>
+    <p class="sr-only" aria-live="polite" data-sim-live></p>`;
+  mount.appendChild(box);
+  const section = mount.closest('.score'), dial = document.querySelector('[data-gauge-mount]');
+  if (dial) dial.insertAdjacentHTML('beforeend', `<span class="stk sim__av" aria-hidden="true"><img src="${import.meta.env.BASE_URL}stickers/av-starstruck.webp" width="308" height="348" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:-4%;--by:-40%;--br:5deg;--tail-x:32%">Top grade!</span></span>`);
+  const chips = [...box.querySelectorAll('[data-f]')], say = box.querySelector('[data-sim-say]'), reset = box.querySelector('[data-sim-reset]');
+  const live = box.querySelector('[data-sim-live]'), caption = document.querySelector('.score__caption');
+  const rows = [...list.querySelectorAll('.factor')];
+  const paint = () => {
+    const isReal = now.every((v, i) => v === real[i]);
+    rows.forEach((row, i) => {
+      const f = FACTORS[i];
+      row.querySelector('.factor__row b').innerHTML = `${now[i]}<small>/${f.max}</small>`;
+      const bar = row.querySelector('.factor__bar i'); if (bar) { bar.style.setProperty('--pct', (now[i] / f.max) * 100); bar.style.transform = 'none'; }
+    });
+    chips.forEach((c, i) => c.setAttribute('aria-pressed', String(now[i] > 0)));
+    list.classList.toggle('is-example', !isReal);
+    if (caption) caption.hidden = !isReal;
+    say.textContent = isReal ? `${(m.name || '').split(' ')[0]}’s real record.` : 'An example. A real score is set by the record.';
+    reset.hidden = isReal;
+    const score = scoreOf(now), g = gradeOf(score);
+    section.classList.toggle('is-aa', g.grade === 'AA');
+    live.textContent = `${isReal ? 'Real record' : 'Example'}: ${score}, grade ${g.grade}.`;
+    gauge.to(now);
+  };
+  chips.forEach((c, i) => c.addEventListener('click', () => { now[i] = now[i] > 0 ? 0 : FACTORS[i].max; paint(); }));
+  reset.addEventListener('click', () => { real.forEach((v, i) => (now[i] = v)); paint(); chips[0].focus(); });
+  section.classList.toggle('is-aa', gradeOf(scoreOf(now)).grade === 'AA');
+}
+
+/* ── Quotes read themselves: each word inks in after the one before, once ─────────────────────────────────────── */
+function readIn() {
+  document.querySelectorAll('.quote blockquote p').forEach((p) => {
+    if (p.dataset.read) return;
+    p.dataset.read = '1';
+    let k = 0;
+    p.innerHTML = p.textContent.split(/(\s+)/).map((w) => (/^\s+$/.test(w) || !w ? w : `<span class="qw" style="--q:${k++}">${esc(w)}</span>`)).join('');
+    if (reduced) { p.classList.add('is-read'); return; }
+    whenVisible(p, () => p.classList.add('is-read'), { rootMargin: '0px 0px -14% 0px' });
+  });
+}
+
+/* ── The feature index: six names, one stage ──────────────────────────────────────────────────────────────────────
+   The tile grid becomes a list of the six features beside a large stage where the chosen one's scene plays. It moves
+   on by itself every few seconds while the section is on screen, with a line under the name filling as it waits; a
+   hover, keyboard focus or the pause button stops it, and with reduced motion it never moves by itself. Tabs work
+   with the arrow keys. Each feature still links to its page. */
+function features() {
+  const bento = document.querySelector('.feats .bento');
+  if (!bento) return;
+  const cards = [...bento.querySelectorAll('.bento__card')];
+  const idx = document.createElement('div'); idx.className = 'findex';
+  const list = document.createElement('div'); list.className = 'findex__list'; list.setAttribute('role', 'tablist'); list.setAttribute('aria-label', 'Trulinq features');
+  const stage = document.createElement('div'); stage.className = 'findex__stage';
+  const DUR = 5600;
+  const tabs = [], panels = [];
+  cards.forEach((c, i) => {
+    const key = (c.id || `f${i}`).replace('feat-', '');
+    const name = c.querySelector('h3').textContent.trim(), text = c.querySelector('.bento__text p').textContent.trim();
+    const tab = document.createElement('button');
+    Object.assign(tab, { type: 'button', id: `fxt-${key}`, className: 'findex__tab' });
+    tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', `fx-${key}`); tab.setAttribute('aria-selected', 'false'); tab.tabIndex = -1;
+    tab.innerHTML = `<span class="findex__name">${esc(name)}</span><span class="findex__bar" aria-hidden="true"><i></i></span>`;
+    const panel = document.createElement('div');
+    /* the card's own classes carry its tone and its scene; not its entrance state (the index has its own) */
+    panel.className = ['findex__panel', ...[...c.classList].filter((k) => !['card', 'is-live', 'rv-wait'].includes(k))].join(' ');
+    panel.id = `fx-${key}`; panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', tab.id);
+    const ui = c.querySelector('.bento__ui');
+    panel.appendChild(ui);
+    panel.insertAdjacentHTML('beforeend', `<div class="findex__foot"><p>${esc(text)}</p><a class="arrow-link" href="${c.getAttribute('href')}"><span>Open ${esc(name.replace(/^The /, '').toLowerCase())}</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></i></a></div>`);
+    tabs.push(tab); panels.push(panel); list.appendChild(tab); stage.appendChild(panel);
+  });
+  stage.insertAdjacentHTML('beforeend', `<button type="button" class="findex__pause" data-fx-pause aria-pressed="false"><i aria-hidden="true"></i><span>Pause</span></button>`);
+  idx.append(list, stage);
+  bento.replaceWith(idx);
+  const pauseBtn = stage.querySelector('[data-fx-pause]');
+  let cur = -1, timer = 0, paused = reduced, held = false, seen = false;
+  const select = (i, { focus = false } = {}) => {
+    i = (i + tabs.length) % tabs.length;
+    tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; panels[k].classList.toggle('is-on', on); panels[k].classList.toggle('is-live', false); });
+    void panels[i].offsetWidth; // restart the chosen scene from rest
+    panels[i].classList.add('is-live');
+    if (focus) tabs[i].focus();
+    cur = i; schedule();
+  };
+  const running = () => !paused && !held && seen;
+  const schedule = () => {
+    clearTimeout(timer);
+    idx.classList.toggle('is-running', running());
+    const bar = tabs[cur] && tabs[cur].querySelector('.findex__bar i');
+    if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+    if (running()) timer = setTimeout(() => select(cur + 1), DUR);
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i));
+    t.addEventListener('keydown', (e) => {
+      const go = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (go) { e.preventDefault(); select(i + go, { focus: true }); }
+      else if (e.key === 'Home') { e.preventDefault(); select(0, { focus: true }); }
+      else if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1, { focus: true }); }
+    });
+  });
+  const setPaused = (p) => { paused = p; pauseBtn.setAttribute('aria-pressed', String(p)); pauseBtn.querySelector('span').textContent = p ? 'Play' : 'Pause'; idx.classList.toggle('is-paused', p); schedule(); };
+  pauseBtn.addEventListener('click', () => setPaused(!paused));
+  if (reduced) { pauseBtn.hidden = true; }
+  idx.addEventListener('pointerenter', () => { held = true; schedule(); });
+  idx.addEventListener('pointerleave', () => { held = false; schedule(); });
+  idx.addEventListener('focusin', () => { held = true; schedule(); });
+  idx.addEventListener('focusout', (e) => { if (!idx.contains(e.relatedTarget)) { held = false; schedule(); } });
+  whileVisible(idx, (v) => { seen = v; schedule(); });
+  /* the chips above the index choose a feature instead of jumping to a card */
+  document.querySelectorAll('.feats__index a[href^="#feat-"]').forEach((a) => a.addEventListener('click', (e) => {
+    const k = panels.findIndex((p) => p.id === `fx-${a.getAttribute('href').slice(6)}`);
+    if (k < 0) return;
+    e.preventDefault(); select(k); idx.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); tabs[k].focus({ preventScroll: true });
+  }));
+  select(0);
+}
+
+/* The audience line: every industry is underlined in ink by hand, the strokes written one after another as the line
+   arrives, then a handshake lands at its end. With reduced motion the strokes are simply there. */
+function who() {
+  const line = document.querySelector('[data-who]');
+  if (!line) return;
+  const strokes = ['M2 6 C 22 2.5, 46 8.5, 70 4.6 S 92 4, 98 6.2', 'M2 5 C 26 8, 50 2.6, 72 5.8 S 94 6.4, 98 4.6', 'M2 6.4 C 20 4, 44 6.8, 66 4.2 S 90 6.6, 98 5'];
+  line.querySelectorAll('a').forEach((a, i) => {
+    a.style.setProperty('--u', i);
+    a.insertAdjacentHTML('beforeend', `<svg class="who__ul" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="${strokes[i % 3]}"/></svg>`);
+  });
+  whenVisible(line, () => line.classList.add('is-in'), { rootMargin: '0px 0px -18% 0px' });
+}
+
 /* the wash and the film need no data, so they start with the page */
+who();
 heroWash();
 film();
 boot(build, () => {
   hero();
   how();
   app();
-  /* touch screens have no hover: each feature card plays its scene once, as it comes into view */
-  if (isTouch) document.querySelectorAll('.bento__card').forEach((card) => whenVisible(card, () => card.classList.add('is-live'), { rootMargin: '0px 0px -30% 0px' }));
+  features();
+  /* the documents' redactions are drawn on in reading order */
+  document.querySelectorAll('.doubt .redact').forEach((r, i) => r.style.setProperty('--ri', i % 7));
   whenVisible(document.querySelector('[data-globe]'), globe, { rootMargin: '400px 0px' });
 });

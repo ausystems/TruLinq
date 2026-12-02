@@ -79,8 +79,7 @@
   html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
   html.theme-vt::view-transition-old(root) { z-index: 1; }
   html.theme-vt::view-transition-new(root) { z-index: 2; }
-  @view-transition { navigation: auto; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; animation-timing-function: var(--e-out); }
+  /* moving between pages is handled by the hand-over sheet in src/js/wow.js, not by the browser's cross-page fade */
   @media (prefers-reduced-motion: reduce) {
     ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
     *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }

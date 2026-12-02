@@ -107,11 +107,24 @@ export function runGauge(root, factors, { trigger = root, delay = 0 } = {}) {
   const bars = scope.querySelectorAll('.factor__bar i');
   const wrap = root.closest('.gauge-wrap') || root;
   const finish = () => { state.p = (target - 300) / 550; apply(); bars.forEach((b) => (b.style.transform = 'none')); wrap.classList.add('is-done'); };
-  if (reduced) { finish(); return; }
+  /* a controller, so a page can move the reading later (the homepage's "try it" switches) */
+  let played = false;
+  const control = {
+    to(next) {
+      const p = (scoreOf(next) - 300) / 550;
+      if (reduced) { state.p = p; apply(); return; }
+      if (!played) { played = true; gsap.set(readout, { opacity: 1 }); }
+      gsap.to(state, { p, duration: 1.15, ease: 'expo.out', overwrite: true, onUpdate: () => apply(true), onComplete: () => reels.forEach((r) => (r.style.filter = '')) });
+      gsap.fromTo(pulse, { attr: { r: 9 }, opacity: .8 }, { attr: { r: 30 }, opacity: 0, duration: 1, ease: 'power2.out', delay: .9 });
+    }
+  };
+  if (reduced) { finish(); return control; }
   apply();
   /* nothing is read out before the reading starts: a score of 300 would be a false statement about the member */
   gsap.set(readout, { opacity: 0 });
   const run = () => {
+    if (played) return;
+    played = true;
     gsap.timeline({ delay })
       .to(readout, { opacity: 1, duration: .5, ease: 'power2.out' }, 0)
       .to(state, { p: (target - 300) / 550, duration: 2.6, ease: 'expo.out', onUpdate: () => apply(true) }, 0)
@@ -122,4 +135,5 @@ export function runGauge(root, factors, { trigger = root, delay = 0 } = {}) {
   };
   const el = typeof trigger === 'string' ? document.querySelector(trigger) || root : trigger;
   whenVisible(el, run, { rootMargin: '0px 0px -30% 0px' });
+  return control;
 }

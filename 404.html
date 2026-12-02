@@ -12,10 +12,13 @@
     <section class="panel panel--ice nf" aria-labelledby="nf-title">
       <div class="nf__inner">
         <div class="nf__stage" aria-hidden="true">
-          <div class="nf__code"><span>4</span><span>0</span><span>4</span></div>
+          <div class="nf__code"><span style="--y:-.04em;--rr:-6deg;--k:0">4</span><span style="--y:.05em;--rr:4deg;--k:1">0</span><span style="--y:-.02em;--rr:7deg;--k:2">4</span></div>
+          <!-- the guide, peeking over the zero to see what went wrong -->
+          <span class="stk nf__peek" aria-hidden="true"><img src="/stickers/av-peek.webp" width="335" height="214" alt="" decoding="async"></span>
           <div class="nf__stamp">Not verified</div>
         </div>
         <div class="nf__copy">
+          <span class="stk nf__shrug" data-sticker aria-hidden="true" style="--r:4deg;--sd:1400ms"><img src="/stickers/av-shrug.webp" width="502" height="457" alt="" decoding="async"><span class="bubble" style="--bx:62%;--by:-6%;--br:5deg;--tail-x:14%">Not this one.</span></span>
           <h1 id="nf-title" class="display">This page isn’t real.</h1>
           <p class="lead">Which is sort of the point of Trulinq. The page you asked for doesn’t exist, was moved, or never passed verification.</p>
           <ul class="ledger nf__ledger" aria-label="What we checked">
@@ -35,6 +38,11 @@
             <li><a class="chip" href="/contact/">Contact</a></li>
           </ul>
         </div>
+      </div>
+      <!-- the tape a rejected parcel gets -->
+      <div class="tapes nf__tapes" aria-hidden="true">
+        <div class="tape tape--deep" data-tape="Check the address|Try the directory|A person can help"></div>
+        <div class="tape nf__tape" data-tape="Page not found|Not verified|404"></div>
       </div>
     </section>
   </main>

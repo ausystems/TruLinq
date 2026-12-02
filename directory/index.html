@@ -17,17 +17,23 @@
         <p class="lead">Every profile below belongs to a real person and a real business. Check the stamp before you send money, sign, or partner.</p>
         <a class="arrow-link arrow-link--lg dhero__cta" href="/verify/"><span>Get your own stamp</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></i></a>
         <ul class="dhero__ledger ledger" aria-label="The directory in numbers">
-          <li class="ledger__row"><span>Verified members</span><i></i><b data-stat="verified">{{stats.verified}}</b></li>
-          <li class="ledger__row"><span>Industries</span><i></i><b data-stat="industries">{{stats.industries}}</b></li>
-          <li class="ledger__row"><span>Cities</span><i></i><b data-stat="cities">{{stats.cities}}</b></li>
+          <li class="ledger__row"><span>Verified members</span><i></i><b data-stat="verified" data-countup>{{stats.verified}}</b></li>
+          <li class="ledger__row"><span>Industries</span><i></i><b data-stat="industries" data-countup>{{stats.industries}}</b></li>
+          <li class="ledger__row"><span>Cities</span><i></i><b data-stat="cities" data-countup>{{stats.cities}}</b></li>
           <li class="ledger__row"><span>Stamps revoked</span><i></i><b data-stat="revoked">{{stats.revoked}}</b></li>
         </ul>
       </div>
       <div class="dhero__faces" aria-hidden="true">
         <span class="dhero__faceset" data-faces></span>
+        <span class="stk page-stk dhero__av" data-sticker aria-hidden="true" style="--r:-4deg;--sd:500ms"><img src="/stickers/av-magnifier.webp" width="419" height="475" alt="" decoding="async"><span class="bubble" style="--bx:-70%;--by:-2%;--br:-5deg;--tail-x:86%">Every one checked.</span></span>
         <span class="scribble scribble--inline dhero__note"><svg class="scribble__pen" style="--pen-w:2.875rem" viewBox="0 0 80 48"><path pathLength="1" d="M76 22c-20-10-44-10-66 2"/><path pathLength="1" d="M20 12l-10 12 13 4"/></svg><span class="scribble__text">each one reviewed by a person</span></span>
       </div>
     </section>
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape--deep" data-tape="Every profile checked by a person|Stamps can be revoked|Invite only"></div>
+      <div class="tape" data-tape="Real people|Real businesses|Check the stamp before you pay"></div>
+    </div>
+
 
     <section class="panel panel--paper dir" id="list" aria-labelledby="list-title">
       <div class="dir__inner">
