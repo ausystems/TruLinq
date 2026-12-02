@@ -312,10 +312,13 @@ const ENTER = {
   wipe: { frames: [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], duration: 1200 },
   item: { frames: [{ opacity: 0, transform: 'translate3d(0, 22px, 0)' }, { opacity: 1, transform: 'none' }], duration: 900 }
 };
-function enter(el, kind, delay = 0) {
+/* `watch` is what the observer looks at. While a headline waits it sits wholly below its mask, and a picture waits
+   clipped to nothing, so neither has any visible area to report: a tall headline would never rise. They are watched
+   through the box that holds them, which never moves. */
+function enter(el, kind, delay = 0, watch = el) {
   el.classList.add('rv-wait');
   el.dataset.rv = kind;
-  whenVisible(el, () => {
+  whenVisible(watch, () => {
     const k = ENTER[kind];
     el.classList.remove('rv-wait');
     if (el.animate) el.animate(k.frames, { duration: k.duration, delay: (k.delay || 0) + delay, easing: EXPO, fill: 'backwards' });
@@ -331,11 +334,11 @@ export function initEntrances(scope = document) {
     mask.className = 'rv-mask'; inner.className = 'rv-in';
     while (h.firstChild) inner.appendChild(h.firstChild);
     mask.appendChild(inner); h.appendChild(mask);
-    enter(inner, 'rise');
+    enter(inner, 'rise', 0, mask);
     const next = h.nextElementSibling;
     if (next && next.matches('p') && fresh(next)) enter(next, 'follow');
   });
-  scope.querySelectorAll('main :is(.film__frame, .gcard__art)').forEach((el) => { if (fresh(el)) enter(el, 'wipe'); });
+  scope.querySelectorAll('main :is(.film__frame, .gcard__art)').forEach((el) => { if (fresh(el)) enter(el, 'wipe', 0, el.parentElement || el); });
   scope.querySelectorAll('main :is(.bento, .guides__grid, .gmore__grid, .pcast-facts__list, .plans__grid)').forEach((grid) => {
     [...grid.children].forEach((el, i) => { if (fresh(el)) enter(el, 'item', (i % 3) * 80); });
   });
