@@ -9,6 +9,9 @@
   .panel--ice { background: var(--ice-grad); }
   .panel--navy { background: var(--deep); color: var(--fg); }
   .panel--blue { background: var(--blue-desk); color: var(--fg); }
+  .panel--cream { background: var(--cream); }
+  .panel--gold { background: var(--gold); color: var(--fg); }
+  .sheet[data-tone="gold"] { background: var(--gold); }
   .panel__inner { max-width: var(--max); margin: 0 auto; padding: var(--sect-y) var(--gutter); }
   [class*="__inner"] > *, .panel > * { min-width: 0; }
   main :is(.grid, [class*="__grid"], [class*="__main"], [class*="__rail"], [class*="__list"], [class*="__cols"], [class*="__copy"]) > * { min-width: 0; }

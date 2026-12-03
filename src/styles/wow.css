@@ -42,9 +42,11 @@
   @keyframes stk-poke { 30% { rotate: -9deg; scale: 1.08; } 62% { rotate: 6deg; scale: .98; } }
 
   /* speech bubbles: white paper, navy ink, a flat offset shadow like a printed sticker; they pop after the landing */
-  .bubble { position: absolute; z-index: 2; left: var(--bx, auto); right: var(--brx, auto); top: var(--by, auto); bottom: var(--bby, auto); padding: .5em .85em .56em; border: 2.5px solid #0A1633; border-radius: 16px; background: #FFFFFF; color: #0A1633; box-shadow: 0 4px 0 #0A1633; font: 600 clamp(.875rem, .78rem + .38vw, 1.125rem)/1.15 var(--f-sans); letter-spacing: -.02em; white-space: nowrap; rotate: var(--br, -4deg); pointer-events: none; }
-  .bubble::after { content: ""; position: absolute; left: var(--tail-x, 22%); bottom: -9px; width: 14px; height: 14px; background: #FFFFFF; border-right: 2.5px solid #0A1633; border-bottom: 2.5px solid #0A1633; rotate: 45deg; }
+  .bubble { position: absolute; z-index: 2; left: var(--bx, auto); right: var(--brx, auto); top: var(--by, auto); bottom: var(--bby, auto); padding: .5em .85em .56em; border: 2.5px solid #0A1633; border-radius: 16px; background: var(--gold); color: #0A1633; box-shadow: 0 4px 0 #0A1633; font: 600 clamp(.875rem, .78rem + .38vw, 1.125rem)/1.15 var(--f-sans); letter-spacing: -.02em; white-space: nowrap; rotate: var(--br, -4deg); pointer-events: none; }
+  .bubble::after { content: ""; position: absolute; left: var(--tail-x, 22%); bottom: -9px; width: 14px; height: 14px; background: var(--gold); border-right: 2.5px solid #0A1633; border-bottom: 2.5px solid #0A1633; rotate: 45deg; }
   .bubble--up::after { bottom: auto; top: -9px; rotate: -135deg; }
+  /* on a gold field the guide speaks on white paper, so the bubble never melts into the foil */
+  :is(.panel--gold, [data-tone="gold"]) .bubble, :is(.panel--gold, [data-tone="gold"]) .bubble::after { background: #FFFFFF; }
   html.anim .stk[data-sticker]:not(.is-in) .bubble { opacity: 0; scale: .4; }
   html.anim .stk.is-in .bubble { animation: bub-pop .52s var(--ease-pop) calc(var(--sd, 0ms) + .48s) both; }
   @keyframes bub-pop { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
@@ -54,7 +56,8 @@
   .tape { position: absolute; left: -6vw; right: -6vw; top: 0; translate: 0 -50%; rotate: var(--tr, -2.2deg); display: flex; align-items: center; height: clamp(46px, 4.4vw, 70px); overflow: clip; background: var(--blue-desk, #1766E6); color: #FFFFFF; pointer-events: auto; box-shadow: 0 14px 28px -18px rgba(4, 16, 46, .55); }
   .tape::before, .tape::after { content: ""; position: absolute; left: 0; right: 0; border-top: 2px dashed rgba(255, 255, 255, .42); }
   .tape::before { top: 6px; } .tape::after { bottom: 6px; }
-  .tape--deep { --tr: 1.6deg; background: var(--ink-navy); z-index: -1; }
+  .tape--deep { --tr: 1.6deg; background: var(--gold); color: #0A1633; z-index: -1; }
+  .tape--deep::before, .tape--deep::after { border-top-color: rgba(10, 22, 51, .32); }
   .tape__track { display: flex; flex: none; }
   .tape__run { display: flex; flex: none; align-items: center; gap: clamp(16px, 1.8vw, 30px); padding-right: clamp(16px, 1.8vw, 30px); animation: tape-run var(--tt, 46s) linear infinite; }
   .tape--deep .tape__run { animation-direction: reverse; --tt: 58s; }

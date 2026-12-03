@@ -21,6 +21,13 @@
     --well-focus: #FFFFFF;
     --autofill: #F3F8FF;
     --ice-grad: #F1F6FE;      /* the opening field: flat, never a gradient */
+    /* Two warm notes from the passport office, used sparingly: registry cream under documents and letters, and the
+       foil gold of a seal for the evidence tape, the guide's voice and one bold field on a page at most */
+    --cream: #FBF4E6;
+    --cream-2: #F2E6CC;
+    --gold: #F4B740;
+    --gold-2: #E3A225;
+    --gold-ink: #7A5200;      /* gold as type on paper: 6.3:1 on cream */
     --hover-tint: rgba(10, 22, 51, .05);
     --scrim: rgba(7, 17, 38, .5);             /* behind a dialog */
     /* Small marks drawn in ink: redaction bars, the sample silhouette, skeleton lines, the gauge's track and ticks */
@@ -160,6 +167,9 @@
     --well-focus: #0D1830;
     --autofill: #12213D;
     --ice-grad: #0E1A31;
+    --cream: #17140F;         /* the warm night desk */
+    --cream-2: #262016;
+    --gold-ink: #F4C766;
     --hover-tint: rgba(232, 238, 247, .06);
     --scrim: rgba(1, 4, 10, .7);
     --redact: #8D9AB0;
@@ -191,6 +201,20 @@
     --focus: 0 0 0 2px var(--deep), 0 0 0 4px var(--sky);
   }
   .panel--blue, .card--blue { --fg-soft: #EEF4FF; --fg-mute: #DCE8FF; --line: rgba(255, 255, 255, .18); --line-2: rgba(255, 255, 255, .32); --line-3: rgba(255, 255, 255, .6); --blue-ink: #FFFFFF; --focus: 0 0 0 2px #1464DC, 0 0 0 4px #FFFFFF; }
+  /* Gold fields keep navy ink in both themes: gold is the same foil by day and by night */
+  .panel--gold, [data-tone="gold"], .sheet[data-tone="gold"], .panel--gold :is(.sheet, .paper),
+  :root[data-theme="dark"] :is(.panel--gold, [data-tone="gold"], .sheet[data-tone="gold"]), :root[data-theme="dark"] .panel--gold :is(.sheet, .paper) {
+    --fg: #0A1633; --fg-2: #000814; --fg-soft: #3B3424; --fg-mute: #4A4130; --on-fg: #FFFFFF;
+    --line: rgba(10, 22, 51, .14); --line-2: rgba(10, 22, 51, .24); --line-3: rgba(10, 22, 51, .42);
+    --surface-2: #FFFFFF; --surface-3: rgba(255, 255, 255, .45); --ice: rgba(255, 255, 255, .5); --ice-3: rgba(255, 255, 255, .7);
+    --blue-ink: #0A1633; --blue-soft: rgba(10, 22, 51, .08); --hover-tint: rgba(10, 22, 51, .06);
+    /* the objects on a gold field are day paper in both themes: white slips, white fields, navy marks */
+    --paper: #FFFFFF; --paper-2: #FBFCFE; --well: #FFFFFF; --well-focus: #FFFFFF; --autofill: #F3F8FF; --surface: #F5F6F8;
+    --redact: #1B2740; --redact-2: #2A3650; --sil-bg: #DCE5F1; --sil-fg: #AFC0D6; --skel: #C9D5E6;
+    --gauge-track: rgba(10, 22, 51, .12); --mark-t-1: #1B2740; --mark-t-2: #0C1526;
+    --focus: 0 0 0 2px var(--gold), 0 0 0 4px #0A1633;
+    color: var(--fg);
+  }
   .sheet, .paper {
     --fg: #0A1633; --fg-2: #1C2944; --fg-soft: #48566F; --fg-mute: #5C6980; --on-fg: #FFFFFF;
     --line: rgba(10, 22, 51, .08); --line-2: rgba(10, 22, 51, .14); --line-3: rgba(10, 22, 51, .28);

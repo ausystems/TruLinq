@@ -372,6 +372,19 @@ Each page stylesheet wraps its rules in `@layer pages { … }` and gives every s
 are written root-relative in HTML; the build rewrites them for the base path. QA in a hidden browser pane can drive
 GSAP with `window.__gsap.globalTimeline` and `ticker.tick()`.
 
+## Colour (since 2026-12-02)
+
+The owner asked for "a little bit, some colours" and found the pale backgrounds bland, so two warm notes from the
+passport office joined the blues, each with a job:
+- **Registry cream** (`--cream` #FBF4E6, `.panel--cream`): sections about documents and letters (the audience line,
+  how it works, the quotes, legal pages, guides, the pricing slip). At night it becomes a warm desk (#17140F).
+- **Foil gold** (`--gold` #F4B740, `.panel--gold` or `data-tone="gold"`): the evidence tape crossing the blue one, the
+  guide's speech bubbles (white paper on gold fields), and one bold field on a page at most (the homepage map, the
+  Match and Contact heads, the trust "in short", the podcast's follow card). Gold fields keep navy ink and day-paper
+  objects in both themes.
+Sections take turns in colour down every page (tint, cream, navy, gold, white, blue) so no two neighbours match, and
+the film stands across the change from the tint to passport navy, running on into "One stamp. Zero doubt.".
+
 ## Checklist decisions (final-audit, 2026-12-02)
 
 - Type: Inter for display and text (the faces trulinqid.com uses), Caveat only for the reviewer's handwritten notes,

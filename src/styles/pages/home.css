@@ -100,7 +100,10 @@
      A frame the shape of the film (16:9, and a 4:5 cut on phones), its first frame as the poster, and the disc pressed
      on its top edge, beside the title, so it is in view as soon as the film is. Nothing loads until it is asked for;
      the poster then gives way to the film itself, which starts on that same frame. */
-  .film__inner { display: grid; gap: clamp(36px, 4.4vw, 64px); justify-items: center; text-align: center; }
+  /* the film stands across a change of colour: the opening tint above, passport navy below, running on into "One
+     stamp. Zero doubt.", so the two read as one scene */
+  .film::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 36%; background: var(--deep); }
+  .film__inner { position: relative; z-index: 1; display: grid; gap: clamp(36px, 4.4vw, 64px); justify-items: center; text-align: center; }
   .film__title { font-size: var(--fs-2); }
   .film__stage, .film__play { --disc: clamp(116px, 9vw + 40px, 150px); }
   .film__stage { position: relative; width: 100%; margin: 0; text-align: left; }
@@ -240,7 +243,9 @@
   /* ── Real people, real places: the members, listed, beside the globe ── */
   .world__inner { position: relative; max-width: var(--max); margin: 0 auto; display: grid; gap: clamp(40px, 5vw, 72px); align-items: center; padding: clamp(64px, 7vw, 124px) var(--gutter) clamp(112px, 10vw, 150px); }
   @media (min-width: 1024px) { .world__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+  /* the members on the map sit on the one foil-gold field of the homepage */
   .world__sheet { overflow: visible; background: var(--surface); }
+  .world__sheet[data-tone="gold"] { background: var(--gold); }
   .world__title { font-size: var(--fs-1); }
   .world__copy .lead { margin-top: 24px; }
   .world__list { display: grid; gap: 18px; margin: clamp(28px, 3vw, 40px) 0 34px; }
