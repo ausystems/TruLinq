@@ -372,6 +372,15 @@ Each page stylesheet wraps its rules in `@layer pages { … }` and gives every s
 are written root-relative in HTML; the build rewrites them for the base path. QA in a hidden browser pane can drive
 GSAP with `window.__gsap.globalTimeline` and `ticker.tick()`.
 
+Section signatures added on 2026-12-03, so no section is only a heading and a list: Match ties an offer and a need
+with a thread and presses the seal on the knot, and numbers its three steps in foil gold; Rooms and Feed say they are
+empty honestly, with the guide shrugging in the room and pointing at the spot the first post will take; Get verified
+lays a redacted passport on the reviewer's navy desk under the magnifier; Pricing prints what the price pays for as a
+paper receipt with a torn foot and the seal; Contact's letter carries a perforated postage stamp printed with the
+seal, and the guide points at the email addresses; the podcast's "why" ends on a full-width sound wave in sky and gold
+that rises left to right; the blog's "how we write these" has the guide stamping a page; the trust report and the
+pricing questions each get a guide pose of their own. Poses never repeat on a page.
+
 ## Colour (since 2026-12-02)
 
 The owner asked for "a little bit, some colours" and found the pale backgrounds bland, so two warm notes from the

@@ -35,7 +35,8 @@ function messageHTML(m, cont, mine) {
 
 function paint(messages) {
   if (!messages.length) {
-    msgs.innerHTML = `<div class="room__empty"><b>No one has posted here yet.</b><p>${session.member && session.member.status === 'verified' ? 'Start the conversation. Everyone who reads this room sees your name and your stamp.' : 'Verified members can start the conversation. Everyone can read it.'}</p></div>`;
+    /* an empty room says so honestly, with the guide shrugging in the middle of it */
+    msgs.innerHTML = `<div class="room__empty"><span class="stk room__guide" aria-hidden="true" style="--r:-4deg"><img src="${import.meta.env.BASE_URL}stickers/av-shrug.webp" width="502" height="457" alt="" decoding="async"><span class="bubble" style="--brx:74%;--by:-4%;--br:-5deg;--tail-x:80%">Quiet in here. For now.</span></span><b>No one has posted here yet.</b><p>${session.member && session.member.status === 'verified' ? 'Start the conversation. Everyone who reads this room sees your name and your stamp.' : 'Verified members can start the conversation. Everyone can read it.'}</p></div>`;
     return;
   }
   const mineId = session.member && session.member.id;

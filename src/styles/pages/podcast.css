@@ -67,6 +67,11 @@
   .pcast-why h2 { font-size: var(--fs-1); max-width: 7ch; }
   .pcast-why__copy { display: grid; gap: 1.1em; max-width: 46ch; font-size: var(--fs-lead); font-weight: 400; line-height: 1.6; letter-spacing: -.01em; color: var(--fg-soft); }
   .pcast-why__copy p:first-child { color: var(--fg); }
+  .pcast-why__wave { grid-column: 1 / -1; display: flex; align-items: center; gap: clamp(2px, .35vw, 5px); height: clamp(88px, 10vw, 150px); margin-top: clamp(8px, 2vw, 24px); }
+  .pcast-why__wave i { flex: 1; height: calc(var(--h) * 1%); border-radius: 99px; background: var(--sky); }
+  .pcast-why__wave i:nth-child(5n + 2), .pcast-why__wave i:nth-child(7n) { background: var(--gold); }
+  html.anim .pcast-why__wave:not(.is-in) i { scale: 1 .06; }
+  html.anim .pcast-why__wave.is-in i { transition: scale .9s var(--ease-pop) calc(var(--k) * 14ms); }
 
   /* ── Follow the conversation ────────────────────────────────────
      The official channel as a record under a navy cover, its handle set at display size, with the disc pressed on the

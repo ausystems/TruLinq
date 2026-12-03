@@ -35,7 +35,11 @@
   .room__scroll { overflow-y: auto; overscroll-behavior: contain; padding: 22px 24px; }
   .room__scroll:focus-visible { outline-offset: -3px; }
   .room__messages { display: grid; gap: 18px; }
-  .room__empty { display: grid; gap: 8px; justify-items: start; max-width: 44ch; padding: 8px 0; }
+  .room__empty { display: grid; gap: 8px; justify-items: center; max-width: 46ch; margin: auto; padding: clamp(28px, 4vw, 56px) 0; text-align: center; }
+  .room__guide { position: relative; --sw: clamp(124px, 12vw, 172px); margin-bottom: 14px; }
+  html.anim .room__guide > img { animation: stk-land .62s var(--ease-pop) .1s both; }
+  html.anim .room__guide .bubble { animation: bub-pop .52s var(--ease-pop) .6s both; }
+  @media (max-width: 560px) { .room__guide .bubble { --brx: auto !important; --bx: -4% !important; --by: -44% !important; --tail-x: 30% !important; } }
   .room__empty b { font-size: var(--fs-4); font-weight: 500; letter-spacing: -.02em; }
   .room__empty p { font-size: .9375rem; color: var(--fg-soft); }
   .msg { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }

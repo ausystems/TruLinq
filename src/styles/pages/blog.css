@@ -29,6 +29,8 @@
   .gstd__inner { display: grid; gap: clamp(28px, 4vw, 56px); }
   @media (min-width: 1024px) { .gstd__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
   .gstd h2 { font-size: var(--fs-2); max-width: 12ch; }
+  .gstd__head { display: grid; gap: 22px; justify-items: start; }
+  .gstd__guide { --sw: clamp(120px, 11vw, 168px); margin-top: clamp(14px, 2vw, 28px); }
   .gstd__list { display: grid; border-top: 1.5px solid var(--fg); }
   .gstd__list li { display: grid; gap: 6px; padding: 20px 0; border-bottom: 1px solid var(--line); }
   @media (min-width: 640px) { .gstd__list li { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 24px; } }

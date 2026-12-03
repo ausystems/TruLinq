@@ -162,7 +162,21 @@
 
     <section class="panel panel--navy vwhy" aria-labelledby="vwhy-title">
       <div class="vwhy__inner">
-        <h2 id="vwhy-title" class="display">A person reads it. Not a model.</h2>
+        <div class="vwhy__desk">
+          <h2 id="vwhy-title" class="display">A person reads it. Not a model.</h2>
+          <!-- the reviewer's desk: a passport data page, redacted as it would be, and the magnifier the reviewer reads it with -->
+          <figure class="artifact vwhy__doc" aria-hidden="true" data-inview>
+            <div class="passport">
+              <div class="passport__top"><span>Passport</span><span>Data page</span></div>
+              <div class="passport__body">
+                <span class="silhouette"></span>
+                <span class="passport__lines"><span class="redact" style="--w:78%"></span><span class="redact" style="--w:52%"></span><span class="redact" style="--w:64%"></span><span class="redact" style="--w:40%"></span></span>
+              </div>
+              <div class="passport__mrz"><span>P&lt;USA<span class="redact redact--mrz" style="--w:9ch"></span>&lt;&lt;<span class="redact redact--mrz" style="--w:6ch"></span>&lt;&lt;&lt;&lt;&lt;</span><span><span class="redact redact--mrz" style="--w:9ch"></span>&lt;4USA<span class="redact redact--mrz" style="--w:7ch"></span>&lt;&lt;&lt;&lt;</span></div>
+            </div>
+            <span class="stk vwhy__lens" data-sticker style="--r:-14deg;--sd:900ms"><img src="/stickers/st-magnifier.webp" width="295" height="267" alt="" loading="lazy" decoding="async"></span>
+          </figure>
+        </div>
         <ul class="vwhy__list">
           <li><b>Documents land with a reviewer</b><p>Readable, complete applications move fastest.</p></li>
           <li><b>Registry and domain are checked</b><p>Public business registries, DNS and your live site are confirmed active.</p></li>

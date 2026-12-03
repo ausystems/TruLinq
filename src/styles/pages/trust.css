@@ -60,6 +60,7 @@
   .report__inner { display: grid; gap: clamp(32px, 4vw, 64px); align-items: center; }
   @media (min-width: 1024px) { .report__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
   .report__copy h2 { font-size: var(--fs-2); max-width: 14ch; }
+  .report__guide { --sw: clamp(112px, 10vw, 156px); margin-top: clamp(20px, 3vw, 40px); }
   .report__lead { margin-top: 20px; max-width: 40ch; font-size: var(--fs-lead); color: var(--fg-soft); }
   .report__mail { margin-top: 16px; color: var(--fg-soft); }
   /* the form is paper on the navy desk */
