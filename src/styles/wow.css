@@ -130,8 +130,9 @@
   .pcast-follow__av { position: absolute; right: 2%; top: -14%; --sw: clamp(96px, 9vw, 150px); }
   @media (max-width: 1023px) { .pcast-follow__av { right: 0; top: -40px; --sw: 92px; } .pcast-follow__av .bubble { display: none; } }
   .auth__main-inner { position: relative; }
-  .auth__av { position: absolute; z-index: 2; left: clamp(12px, 4vw, 80px); bottom: clamp(12px, 3vw, 56px); --sw: clamp(118px, 11vw, 180px); }
-  @media (max-width: 1100px) { .auth__av { display: none; } }
+  /* in the empty top corner of the panel, above the mode switch, never over a field, a button or a line of text */
+  .auth__av { position: absolute; z-index: 2; right: clamp(8px, 1.4vw, 28px); top: 14px; --sw: clamp(86px, 6.8vw, 118px); }
+  @media (max-width: 1259px) { .auth__av { display: none; } }
 
   /* where a head has something on its right, the guide moves to the empty corner instead */
   @media (min-width: 900px) {
@@ -158,7 +159,8 @@
 
   /* scan: the document passes under the scanner, revealed top to bottom behind a sky-blue line */
   html.anim .mv[data-move~="scan"]:not(.is-in) { clip-path: inset(0 0 100% 0); }
-  html.anim .mv[data-move~="scan"].is-in:not(.mv-done) { transition: clip-path 1.4s var(--ease-io) .1s; }
+  /* clip-path cannot blend into "none", so each clipping move names its open shape while it plays */
+  html.anim .mv[data-move~="scan"].is-in:not(.mv-done) { clip-path: inset(0 -48px -48px -48px); transition: clip-path 1.4s var(--ease-io) .1s; }
   .mv-line { position: absolute; inset: 0; z-index: 6; border-bottom: 2px solid #7FCBFF; pointer-events: none; transform: translateY(-100%); opacity: 0; }
   html.anim .mv.is-in > .mv-line { animation: mv-scan 1.4s var(--ease-io) .1s both; }
   @keyframes mv-scan { 0% { transform: translateY(-100%); opacity: 1; } 86% { opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
@@ -171,13 +173,13 @@
 
   /* ledger: each row written in from the left, as a pen would, one line after the next */
   html.anim .mv[data-move~="ledger"]:not(.is-in) > :not(tr), html.anim .mv[data-move~="ledger"]:not(.is-in) > tr > * { clip-path: inset(-12% 100% -12% 0); }
-  html.anim .mv[data-move~="ledger"].is-in:not(.mv-done) > :not(tr), html.anim .mv[data-move~="ledger"].is-in:not(.mv-done) > tr > * { transition: clip-path 1s var(--ease-io) calc(var(--i, 0) * 70ms); }
+  html.anim .mv[data-move~="ledger"].is-in:not(.mv-done) > :not(tr), html.anim .mv[data-move~="ledger"].is-in:not(.mv-done) > tr > * { clip-path: inset(-12% -2% -12% 0); transition: clip-path 1s var(--ease-io) calc(var(--i, 0) * 70ms); }
 
   /* print-rows and print: lines come out of the printer in steps, a receipt feeding down */
   html.anim .mv[data-move~="print-rows"]:not(.is-in) > * { opacity: 0; translate: 0 -10px; }
   html.anim .mv[data-move~="print-rows"].is-in:not(.mv-done) > * { transition: opacity .01s linear calc(var(--i, 0) * 120ms), translate .5s steps(3, jump-end) calc(var(--i, 0) * 120ms); }
   html.anim .mv[data-move~="print"]:not(.is-in) { clip-path: inset(0 0 100% 0); translate: 0 -18px; }
-  html.anim .mv[data-move~="print"].is-in:not(.mv-done) { transition: clip-path 1.4s steps(var(--rows, 6), jump-end) .1s, translate 1.4s steps(var(--rows, 6), jump-end) .1s; }
+  html.anim .mv[data-move~="print"].is-in:not(.mv-done) { clip-path: inset(0 -8px -8px -8px); transition: clip-path 1.4s steps(var(--rows, 6), jump-end) .1s, translate 1.4s steps(var(--rows, 6), jump-end) .1s; }
 
   /* fold and unfold: letters opening toward you, top edge first */
   html.anim .mv[data-move~="fold"]:not(.is-in) > *, html.anim .mv[data-move~="unfold"]:not(.is-in) { opacity: 0; transform: perspective(1100px) rotateX(-58deg); transform-origin: 50% 0; }
@@ -197,7 +199,7 @@
 
   /* pillars: columns stand up one after another, out of the floor of the section */
   html.anim .mv[data-move~="pillars"]:not(.is-in) > * { opacity: 0; translate: 0 34px; clip-path: inset(100% 0 0 0); }
-  html.anim .mv[data-move~="pillars"].is-in:not(.mv-done) > * { transition: opacity .5s var(--ease-x) calc(var(--i, 0) * 140ms), translate 1s var(--ease-x) calc(var(--i, 0) * 140ms), clip-path 1s var(--ease-io) calc(var(--i, 0) * 140ms); }
+  html.anim .mv[data-move~="pillars"].is-in:not(.mv-done) > * { clip-path: inset(-8px -8px -8px -8px); transition: opacity .5s var(--ease-x) calc(var(--i, 0) * 140ms), translate 1s var(--ease-x) calc(var(--i, 0) * 140ms), clip-path 1s var(--ease-io) calc(var(--i, 0) * 140ms); }
 
   /* flip: two cards turned over on the desk to show their faces, from opposite edges */
   html.anim .mv[data-move~="flip"]:not(.is-in) > * { opacity: 0; transform: perspective(1200px) rotateY(72deg); transform-origin: 0 50%; }
