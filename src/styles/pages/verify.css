@@ -16,24 +16,23 @@
   .dossier__progress-num b { display: block; font-size: 2.5rem; font-weight: 600; letter-spacing: -.04em; line-height: 1; color: var(--fg); }
   .dossier__steps { display: grid; width: 100%; border-top: 1.5px solid var(--fg); }
   .dossier__steps li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 4px; border-bottom: 1px solid var(--line); color: var(--fg-mute); }
-  .dossier__steps li b { font-weight: 450; }
+  .dossier__steps li b { font-weight: 400; }
   .dossier__steps li span { font-size: var(--fs-meta); }
   .dossier__steps li[aria-current] { color: var(--fg); }
-  .dossier__steps li[aria-current] b { font-weight: 550; color: var(--blue-ink); }
+  .dossier__steps li[aria-current] b { font-weight: 600; color: var(--blue-ink); }
   .dossier__steps li.is-done { color: var(--fg-soft); }
-  .dossier__steps li.is-done b::after { content: ""; display: inline-block; width: 9px; height: 5px; margin: 0 0 3px 10px; border-left: 1.75px solid var(--blue-ink); border-bottom: 1.75px solid var(--blue-ink); transform: rotate(-45deg); }
+  .dossier__steps li.is-done b::after { content: "Done"; margin-left: 10px; font-family: var(--f-mono); font-size: var(--fs-micro); font-weight: 500; letter-spacing: .02em; color: var(--blue-ink); }
   .dossier__eta { font-size: var(--fs-meta); color: var(--fg-soft); }
   /* what to have ready, so no one stops halfway to go and look for a document */
   .dossier__need { display: grid; gap: 10px; width: 100%; padding: 16px 0 0; border-top: 1.5px solid var(--fg); }
-  .dossier__need h2 { font-size: .9375rem; font-weight: 550; letter-spacing: -.01em; }
-  .dossier__need ul { display: grid; gap: 8px; }
-  .dossier__need li { position: relative; padding-left: 22px; font-size: var(--fs-meta); line-height: 1.45; color: var(--fg-soft); }
-  .dossier__need li::before { content: ""; position: absolute; left: 2px; top: 5px; width: 9px; height: 5px; border-left: 1.6px solid var(--blue-ink); border-bottom: 1.6px solid var(--blue-ink); transform: rotate(-45deg); }
+  .dossier__need h2 { font-size: .9375rem; font-weight: 600; letter-spacing: -.01em; }
+  .dossier__need ul { display: grid; }
+  .dossier__need li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-meta); line-height: 1.45; color: var(--fg-soft); }
   .dossier__why { font-size: var(--fs-meta); line-height: 1.45; color: var(--fg-soft); }
   /* the door for anyone without a code */
   .dossier__invite { display: grid; gap: 12px; justify-items: start; padding: 2px 0 2px 18px; border-left: 2px solid var(--blue); }
   .dossier__invite p { font-size: var(--fs-sm); line-height: 1.5; color: var(--fg-soft); }
-  .dossier__invite b { font-weight: 550; color: var(--fg); }
+  .dossier__invite b { font-weight: 600; color: var(--fg); }
   @media (max-width: 1023px) {
     .dossier__side { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 20px; }
     .dossier__progress { width: 96px; grid-row: 1 / 3; }
@@ -72,8 +71,8 @@
 
   .dossier__summary { padding: 4px 0 0; border-top: 1.5px solid var(--fg); font-size: .875rem; }
   .dossier__summary .ledger__row > b { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 12px; max-width: 64%; }
-  .dossier__summary .is-missing { color: var(--danger); font-weight: 550; }
-  .dossier__edit { font-size: var(--fs-micro); font-weight: 550; color: var(--blue-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; border-radius: 3px; }
+  .dossier__summary .is-missing { color: var(--danger); font-weight: 600; }
+  .dossier__edit { font-size: var(--fs-micro); font-weight: 600; color: var(--blue-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; border-radius: 3px; }
   .dossier__plan { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; padding: 16px 18px; border-radius: var(--r-well); background: var(--deep); color: #F3F7FC; }
   .dossier__plan b { display: block; font-weight: 600; }
   .dossier__plan span { font-size: var(--fs-meta); color: #B3C1D3; }
@@ -91,6 +90,6 @@
   .vwhy h2 { font-size: var(--fs-2); max-width: 11ch; }
   .vwhy__list { display: grid; border-top: 1px solid var(--line-2); }
   .vwhy__list li { padding: 22px 0; border-bottom: 1px solid var(--line); }
-  .vwhy__list b { display: block; font-size: var(--fs-4); font-weight: 450; letter-spacing: -.02em; }
+  .vwhy__list b { display: block; font-size: var(--fs-4); font-weight: 400; letter-spacing: -.02em; }
   .vwhy__list p { margin-top: 6px; color: var(--fg-soft); }
 }

@@ -72,16 +72,15 @@
   .rail__ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
   .rail__ring b { font-family: var(--f-mono); font-size: .8125rem; font-weight: 600; }
   .checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; width: 100%; }
-  .checklist li { position: relative; padding-left: 24px; font-size: .9375rem; color: var(--fg-soft); }
-  .checklist li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 10px; height: 1.5px; background: var(--line-3); }
+  .checklist li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: .9375rem; color: var(--fg-soft); }
   .checklist li.is-done { color: var(--fg); }
-  .checklist li.is-done::before { top: 6px; width: 10px; height: 5px; background: none; border-left: 1.75px solid var(--blue-ink); border-bottom: 1.75px solid var(--blue-ink); transform: rotate(-45deg); }
+  .checklist li.is-done::after { content: "Done"; font-family: var(--f-mono); font-size: var(--fs-micro); font-weight: 500; letter-spacing: .02em; color: var(--blue-ink); }
   .invite { display: grid; gap: 10px; width: 100%; }
   .invite[hidden] { display: none; }
   .invite__code { font-family: var(--f-mono); font-size: 1.375rem; font-weight: 500; letter-spacing: .08em; color: var(--blue-ink); }
   .invite .btn { justify-self: start; }
   .rail__ledger { width: 100%; font-size: .875rem; }
-  .rail__link { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 46px; padding: 0 16px; border-radius: var(--r-field); background: rgba(243, 247, 252, .07); color: var(--fg); font-size: .9375rem; font-weight: 450; text-align: left; transition: background var(--t-hover); }
+  .rail__link { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 46px; padding: 0 16px; border-radius: var(--r-field); background: rgba(243, 247, 252, .07); color: var(--fg); font-size: .9375rem; font-weight: 400; text-align: left; transition: background var(--t-hover); }
   .rail__link:hover { background: rgba(243, 247, 252, .13); }
   .rail__link svg { width: 16px; height: 16px; fill: none; stroke: var(--sky); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .rail__link[hidden] { display: none; }

@@ -16,7 +16,7 @@
   .anatomy__pillars { display: grid; gap: 12px; }
   @media (min-width: 640px) { .anatomy__pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .pillar { display: grid; gap: 8px; align-content: start; padding: clamp(18px, 2vw, 24px) 0 0; }
-  .pillar h3 { font-size: var(--fs-3); font-weight: 450; }
+  .pillar h3 { font-size: var(--fs-3); font-weight: 400; }
   .pillar p { color: var(--fg-soft); }
   @media (min-width: 1024px) {
     /* the checks sit at the four corners of the seal, all in the document's flow */
@@ -35,13 +35,10 @@
   .means__lead { max-width: 52ch; }
   .means__cols { display: grid; gap: 12px; margin-top: clamp(12px, 2vw, 24px); }
   @media (min-width: 800px) { .means__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .means__col h3 { margin-bottom: 18px; font-size: var(--fs-3); font-weight: 450; }
-  .means__list { display: grid; gap: 12px; }
-  .means__list li { position: relative; padding-left: 30px; }
-  .means__list--yes li::before { content: ""; position: absolute; left: 3px; top: 7px; width: 11px; height: 6px; border-left: 1.75px solid var(--blue-ink); border-bottom: 1.75px solid var(--blue-ink); transform: rotate(-45deg); }
+  .means__col h3 { margin-bottom: 18px; font-size: var(--fs-3); font-weight: 400; }
+  .means__list { display: grid; border-top: 1px solid var(--line); }
+  .means__list li { padding: 11px 0; border-bottom: 1px solid var(--line); }
   .means__list--no li { color: var(--fg-soft); }
-  .means__list--no li::before, .means__list--no li::after { content: ""; position: absolute; left: 3px; top: 12px; width: 13px; height: 1.5px; border-radius: 1px; background: var(--sky); transform: rotate(45deg); }
-  .means__list--no li::after { transform: rotate(-45deg); }
   .means__rule { margin-top: clamp(32px, 4vw, 56px); max-width: 20ch; font-size: var(--fs-2); font-weight: 600; letter-spacing: -.034em; line-height: 1.06; }
 
   /* ── Data ─────────────────────────────────────────────────────── */
@@ -57,8 +54,6 @@
   .matrix thead th { font-size: var(--fs-meta); font-weight: 500; color: var(--fg-mute); border-bottom-color: var(--line-2); }
   .matrix tbody th { font-weight: 400; }
   .matrix tbody tr:last-child > * { border-bottom: 0; }
-  .matrix .yes { display: inline-block; width: 11px; height: 6px; margin-top: -4px; vertical-align: middle; border-left: 1.75px solid var(--blue-ink); border-bottom: 1.75px solid var(--blue-ink); transform: rotate(-45deg); }
-  .matrix .no { display: inline-block; width: 12px; height: 1.5px; vertical-align: middle; background: var(--line-3); }
   @media (max-width: 640px) { .matrix th, .matrix td { padding: 12px 8px; } .matrix th:first-child { padding-left: 14px; } .matrix tbody th { font-size: .8125rem; } .matrix thead th { font-size: .6875rem; } }
 
   /* ── Report ───────────────────────────────────────────────────── */
@@ -84,9 +79,9 @@
   .tshort__grid { display: grid; width: 100%; margin-top: clamp(8px, 2vw, 24px); border-top: 1.5px solid var(--fg); }
   .tshort__grid > .card { display: grid; gap: 8px 40px; padding: 24px 0; border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid var(--line-2); }
   @media (min-width: 800px) { .tshort__grid > .card { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; } }
-  .tshort__grid h3 { font-size: var(--fs-3); font-weight: 450; }
+  .tshort__grid h3 { font-size: var(--fs-3); font-weight: 400; }
   .tshort__grid p { margin-top: 0; max-width: 52ch; color: var(--fg-soft); }
-  .tshort__consequence { margin-top: 12px; font-size: var(--fs-3); font-weight: 450; letter-spacing: -.025em; }
+  .tshort__consequence { margin-top: 12px; font-size: var(--fs-3); font-weight: 400; letter-spacing: -.025em; }
   /* the seal turns in and lands at the centre, then the four checks fan out from it in the order a reviewer runs them */
   html.anim .anatomy__seal .seal { transition: opacity .4s, rotate 1.1s cubic-bezier(.22, 1, .36, 1), scale 1.1s cubic-bezier(.34, 1.56, .64, 1); }
   html.anim .anatomy:not(.is-in) .anatomy__seal .seal { opacity: 0; rotate: -200deg; scale: .55; }

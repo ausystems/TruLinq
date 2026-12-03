@@ -10,7 +10,7 @@
   .auth__modes button.is-active { background: #1464DC; color: #FFFFFF; box-shadow: none; }
   .auth__card[hidden] { display: none; }
   .auth__head { display: grid; gap: 8px; }
-  .auth__card h1 { font-size: var(--fs-2); }
+  .auth__card :is(h1, h2).display { font-size: var(--fs-2); }
   .auth__lead { color: var(--fg-soft); }
   .auth__inline { font-size: var(--fs-meta); font-weight: 500; color: var(--blue-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; border-radius: 3px; }
   .auth__reset { display: grid; gap: 10px; justify-items: start; }

@@ -6,7 +6,7 @@ import { sealSVG, href, portrait, esc, isVerified } from './ui.js';
 import { api } from './api.js';
 import { loadSession, loadMembers } from './data.js';
 import { FEATURED } from '../data/editorial.js';
-import { initWow } from './wow.js';
+import { initWow, MOVE_TARGETS } from './wow.js';
 
 const html = document.documentElement;
 html.classList.remove('no-js');
@@ -313,7 +313,6 @@ const ENTER = {
   follow: { frames: [{ opacity: 0, transform: 'translate3d(0, 14px, 0)' }, { opacity: 1, transform: 'none' }], duration: 900, delay: 120 },
   wipe: { frames: [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], duration: 1200 },
   /* the film opens like a shutter, from a slit across its middle */
-  slit: { frames: [{ clipPath: 'inset(47% 0 47% 0)' }, { clipPath: 'inset(0 0 0 0)' }], duration: 1300 },
   item: { frames: [{ opacity: 0, transform: 'translate3d(0, 22px, 0)' }, { opacity: 1, transform: 'none' }], duration: 900 }
 };
 /* `watch` is what the observer looks at. While a headline waits it sits wholly below its mask, and a picture waits
@@ -339,8 +338,9 @@ export function initEntrances(scope = document) {
     if (next && next.matches('p') && fresh(next)) enter(next, 'follow');
   });
   scope.querySelectorAll('main .gcard__art').forEach((el) => { if (fresh(el)) enter(el, 'wipe', 0, el.parentElement || el); });
-  scope.querySelectorAll('main .film__frame').forEach((el) => { if (fresh(el)) enter(el, 'slit', 0, el.parentElement || el); });
+  /* lists that have their own signature move in src/js/wow.js arrive that way instead */
   scope.querySelectorAll('main :is(.bento, .guides__grid, .gmore__grid, .pcast-facts__list, .plans__grid, .register tbody, .ledger)').forEach((grid) => {
+    if (grid.matches(MOVE_TARGETS)) return;
     [...grid.children].forEach((el, i) => { if (fresh(el)) enter(el, 'item', (i % 3) * 80); });
   });
 }

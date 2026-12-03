@@ -101,7 +101,7 @@
     --r-record: 3px;                              /* rows, table cells */
     --r-tag: 4px;                                 /* labels */
     --r-portrait: 6px;                            /* portraits */
-    --r-pill: 6px;                                /* chips, which are buttons too */
+    --r-chip: 6px;                                /* chips, which are buttons too */
     --r-round: 999px;                             /* switches */
 
     /* ── Depth: rare, and only for objects on the desk ───────── */

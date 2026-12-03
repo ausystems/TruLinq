@@ -56,7 +56,6 @@ function lineDelays(el) {
 function rise(el) {
   if (el.classList.contains('rv-split')) return;
   splitWords(el);
-  el.style.setProperty('--rv-base', getComputedStyle(el).color);
   el.classList.add('rv-split');
   onView(el, () => { lineDelays(el); requestAnimationFrame(() => el.classList.add('is-in')); });
 }
@@ -101,12 +100,87 @@ function tapes(scope) {
     if (t.dataset.built) return;
     t.dataset.built = '1';
     const items = t.dataset.tape.split('|').map((s) => s.trim()).filter(Boolean);
-    const run = () => items.map((s) => `<span class="tape__item">${s}</span><span class="tape__dot" aria-hidden="true"></span>`).join('');
+    const run = () => items.map((s) => `<span class="tape__item">${s}</span><span class="tape__sep" aria-hidden="true">/</span>`).join('');
     const track = document.createElement('div'); track.className = 'tape__track';
     track.innerHTML = `<div class="tape__run">${run()}${run()}</div><div class="tape__run" aria-hidden="true">${run()}${run()}</div>`;
     t.appendChild(track);
     onView(t, () => t.classList.add('is-in'), '0px');
   });
+}
+
+/* ── Signature moves: every section arrives its own way ───────────────────────────────────────────────────────────
+   One desk, many gestures. A document passes under the scanner; papers are dealt onto the desk; a ledger is written
+   line by line; letters unfold; a receipt prints; redaction lifts off a file; a phone turns to face you; digits roll
+   like the wheels of a date stamp; chips drop onto the board; cards are turned over; a form is handed across. Each
+   plays once, as its section arrives, and no move repeats within a page. The start states apply only once this
+   script has marked an element (.mv), so without the script everything is simply there. */
+const CHOREO = [
+  /* home */
+  ['.film__frame', 'scan'], ['.doubt__pillars', 'pillars'], ['.score__factors .factors', 'ledger'], ['.feats__index', 'drop'],
+  ['.app .phone', 'turn'], ['.quotes__grid', 'fold'], ['.faq__acc', 'print-rows'],
+  /* directory */
+  ['.dhero__ledger', 'ledger'], ['.dhero__ledger .ledger__row > :last-child', 'roll'], ['.dir__grid', 'deal'], ['.reg', 'print-rows'],
+  /* match */
+  ['.fits__grid', 'deal'], ['.people__grid', 'stack'], ['.xhow__ledger', 'ledger'],
+  /* rooms and feed */
+  ['.rooms__index', 'ledger'], ['.rooms .room', 'drawer'], ['.feed__list', 'drop'], ['.feed__rail', 'deal'],
+  /* pricing */
+  ['.plans__grid', 'deal'], ['.plan__amount', 'roll'], ['.pays__ledger', 'print'], ['.compare .register tbody', 'ledger'], ['.pfaq .acc', 'fold'],
+  /* trust */
+  ['.means__cols', 'flip'], ['.tdata__promises', 'redact'], ['.matrix tbody', 'ledger'], ['.report__box', 'drawer'], ['.tshort__grid', 'stack'],
+  /* verify, contact */
+  ['.vwhy__list', 'redact'], ['.channels__grid', 'deal'], ['.letter', 'unfold'], ['.cemail__ledger', 'print'],
+  /* blog and guides */
+  ['.guides__grid', 'deal'], ['.gstd__list', 'ledger'], ['.guide__checks', 'ledger'], ['.guide__callout', 'drawer'], ['.gmore__grid', 'stack'],
+  /* podcast, legal, member */
+  ['.pcast-facts__list', 'pillars'], ['.legal__index', 'ledger'], ['.mhero__photo', 'scan'], ['.mhero__details', 'ledger'],
+];
+export const MOVE_TARGETS = CHOREO.map(([s]) => s).join(', ');
+const real = (el) => [...el.children].filter((c) => !c.matches('.skeleton-card, .skeleton, .mv-line, .mv-bar, template, script'));
+function rollDigits(el) {
+  if (el.dataset.rolled || !/\d/.test(el.textContent)) return false;
+  el.dataset.rolled = '1';
+  const text = el.textContent.trim(), esc = (c) => c.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let j = 0;
+  el.innerHTML = `<span class="sr-only">${esc(text)}</span><span class="roll-w" aria-hidden="true">${[...text].map((c) => (/\d/.test(c)
+    ? `<span class="dw" style="--v:${c};--j:${j++}"><span class="dw__s">${'0123456789'.split('').map((d) => `<span>${d}</span>`).join('')}</span></span>`
+    : `<span class="dw__c">${esc(c)}</span>`)).join('')}</span>`;
+  return true;
+}
+function prepare(el, kinds) {
+  if (kinds.includes('scan') && !el.querySelector(':scope > .mv-line')) el.insertAdjacentHTML('beforeend', '<i class="mv-line" aria-hidden="true"></i>');
+  const kids = real(el);
+  kids.forEach((c, i) => c.style.setProperty('--i', i));
+  if (kinds.includes('print') || kinds.includes('print-rows')) el.style.setProperty('--rows', Math.max(2, kids.length));
+  if (kinds.includes('redact')) kids.forEach((c) => { if (!c.querySelector(':scope > .mv-bar')) c.insertAdjacentHTML('beforeend', '<span class="mv-bar" aria-hidden="true"></span>'); });
+}
+let movesOn = false;
+/* pages that draw a list after the data arrives call this, so the list still arrives its own way */
+export function refreshMoves(scope = document) { if (movesOn) moves(scope); }
+function moves(scope) {
+  movesOn = true;
+  CHOREO.forEach(([sel, move]) => scope.querySelectorAll(sel).forEach((el) => {
+    if (el.dataset.move) return;
+    el.dataset.move = move;
+    const kinds = move.split(' ');
+    if (kinds.includes('roll')) el.removeAttribute('data-countup');
+    el.classList.add('mv');
+    if (kinds.includes('scan')) prepare(el, kinds);
+    /* lists drawn by script wait for their real rows; numbers wait for their figures */
+    const go = () => {
+      if (kinds.includes('roll') && !rollDigits(el)) return false;
+      if (!kinds.includes('roll') && !kinds.includes('scan') && !kinds.includes('turn') && !kinds.includes('drawer') && !kinds.includes('unfold') && !real(el).length) return false;
+      prepare(el, kinds);
+      requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('is-in'); setTimeout(() => el.classList.add('mv-done'), 3200); }));
+      return true;
+    };
+    onView(el, () => {
+      if (go()) return;
+      const mo = new MutationObserver(() => { if (go()) mo.disconnect(); });
+      mo.observe(el, { childList: true, subtree: true, characterData: true });
+      setTimeout(() => { mo.disconnect(); if (!el.classList.contains('is-in')) { prepare(el, kinds); el.classList.add('is-in'); setTimeout(() => el.classList.add('mv-done'), 3200); } }, 4000);
+    }, '0px 0px -12% 0px');
+  }));
 }
 
 /* ── Loops rest when they are off screen ──────────────────────────────────────────────────────────────────────── */
@@ -192,6 +266,7 @@ export function initWow({ reduced = false, shown = Promise.resolve(), scope = do
   tapes(scope); // built either way: with reduced motion they simply stand still
   if (reduced) { html.classList.add('wow-still'); return; }
   restOffscreen(scope);
+  moves(scope); // before the counters, so a number that rolls is not also counted
   scope.querySelectorAll('main .display:not(.hero__title):not([data-nosplit]), main [data-rise], .footer [data-rise]').forEach(rise);
   scope.querySelectorAll('[data-countup]').forEach((el) => onView(el, () => countUp(el)));
   scope.querySelectorAll('[data-inview], .cta').forEach((el) => onView(el, () => el.classList.add('is-in'), '0px 0px -12% 0px'));

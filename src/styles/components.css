@@ -136,10 +136,10 @@
 
   /* Chips: labels you can pick up. White tabs on the desk; pressed means applied, and applied is blue. */
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: var(--r-pill); background: var(--surface-2); box-shadow: var(--sh-chip), inset 0 0 0 1px var(--line); font-size: .875rem; font-weight: 450; letter-spacing: -.01em; color: var(--fg); white-space: nowrap; transition: background var(--t-hover), box-shadow var(--t-hover), color var(--t-hover), transform var(--t-state) var(--e-out); }
+  .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: var(--r-chip); background: var(--surface-2); box-shadow: var(--sh-chip), inset 0 0 0 1px var(--line); font-size: .875rem; font-weight: 400; letter-spacing: -.01em; color: var(--fg); white-space: nowrap; transition: background var(--t-hover), box-shadow var(--t-hover), color var(--t-hover), transform var(--t-state) var(--e-out); }
   .chip:hover { box-shadow: var(--sh-chip), inset 0 0 0 1px var(--line-3); }
-  .chip[aria-pressed="true"], .chip--blue { background: #1464DC; color: #FFFFFF; box-shadow: 0 10px 22px -12px rgba(20, 100, 220, .8); }
-  .chip--blue:hover { background: #0F55C0; box-shadow: 0 14px 26px -12px rgba(20, 100, 220, .85); }
+  .chip[aria-pressed="true"], .chip--blue { background: #1464DC; color: #FFFFFF; box-shadow: none; }
+  .chip--blue:hover { background: #0F55C0; }
   .chip small { font-family: var(--f-mono); font-size: .75rem; font-weight: 500; color: var(--fg-mute); }
   .chip[aria-pressed="true"] small { color: inherit; }
 
@@ -158,7 +158,7 @@
   .scribble { position: absolute; z-index: 3; display: flex; align-items: flex-start; gap: 4px; font-family: var(--f-hand); font-size: var(--fs-hand); font-weight: 600; line-height: 1.02; letter-spacing: 0; color: var(--blue-ink); pointer-events: none; white-space: nowrap; }
   .scribble__text { display: block; transform: rotate(var(--tilt, -4deg)); transform-origin: left center; }
   .scribble__pen { display: block; flex: none; width: var(--pen-w, 56px); height: auto; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .scribble--label .scribble__text { padding: 6px 14px 8px; border-radius: var(--r-well); background: #FFFFFF; box-shadow: 0 0 0 2px var(--deep), 0 14px 28px -14px rgba(7, 26, 69, .45); color: var(--deep); font-weight: 700; }
+  .scribble--label .scribble__text { padding: 6px 14px 8px; border-radius: var(--r-well); background: #FFFFFF; box-shadow: 0 0 0 2px var(--deep), 0 14px 28px -14px rgba(7, 26, 69, .45); color: var(--deep); font-weight: 600; }
   .scribble--inline { position: static; white-space: normal; }
   html.js:not(.reduced-motion) .scribble:not(.is-written) .scribble__text { clip-path: inset(-30% 100% -30% -6%); }
   html.js:not(.reduced-motion) .scribble:not(.is-written) .scribble__pen path { stroke-dashoffset: 1; }
@@ -199,8 +199,11 @@
 
   /* ── Small shared marks ──────────────────────────────────────── */
   /* A check in a blue disc: a check that passed. */
-  .tick { display: inline-grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--blue); }
-  .tick::after { content: ""; width: 8px; height: 4px; margin-top: -2px; border-left: 1.75px solid #FFFFFF; border-bottom: 1.75px solid #FFFFFF; transform: rotate(-45deg); }
+  /* a confirmed line carries the Trulinq seal in miniature, never a borrowed check mark */
+  .tick { display: inline-block; flex: none; width: 18px; height: 18px; border-radius: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%230A1633'/%3E%3Ccircle cx='50' cy='50' r='45.5' fill='none' stroke='%231464DC' stroke-width='5'/%3E%3Cg transform='translate(21 21) scale(.0537)'%3E%3Cpath fill='%23fff' d='M28 139H775L654 289H406V938H271V289H28Z'/%3E%3Cpath fill='%235AA2FF' fill-rule='evenodd' d='M473 362H600V487H668V362H763A288 288 0 0 1 763 938H473ZM600 487H763A163 163 0 0 1 763 813H600Z'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  .yes, .no { font-family: var(--f-mono); font-size: var(--fs-micro); font-weight: 500; letter-spacing: .02em; }
+  .yes { color: var(--blue-ink); }
+  .no { color: var(--fg-mute); }
   /* A redaction bar: private data that exists but is never shown. */
   .redact { display: inline-block; vertical-align: -.12em; width: var(--w, 8ch); max-width: 100%; height: .95em; border-radius: 2px; background: var(--redact); }
   .redact--mrz { height: .9em; background: var(--redact-2); }
@@ -261,15 +264,13 @@
   /* ── Accordion: questions ruled like a document, answered in place ── */
   .acc { border-top: 1px solid var(--line-2); }
   .acc__item { border-bottom: 1px solid var(--line-2); }
-  .acc__btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); padding: 24px 0; text-align: left; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); font-weight: 450; letter-spacing: -.02em; line-height: 1.3; border-radius: 4px; }
+  .acc__btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); padding: 24px 0; text-align: left; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.3; border-radius: 4px; }
   .acc__btn > span:first-child { transition: color var(--t-hover); }
   .acc__btn:hover > span:first-child { color: var(--blue-ink); }
-  .acc__plus { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--ice); transition: background var(--t-state) var(--e-out), transform var(--t-state) var(--e-out); }
-  .acc__plus::before, .acc__plus::after { content: ""; position: absolute; left: 10px; top: 15.25px; width: 12px; height: 1.5px; border-radius: 1px; background: var(--blue-ink); transition: transform var(--t-state) var(--e-out), background var(--t-state); }
-  .acc__plus::after { transform: rotate(90deg); }
-  .acc__item.is-open .acc__plus { background: #1464DC; transform: rotate(180deg); }
-  .acc__item.is-open .acc__plus::before, .acc__item.is-open .acc__plus::after { background: #FFFFFF; }
-  .acc__item.is-open .acc__plus::after { transform: rotate(0deg); }
+  /* the row says what a tap will do, in words */
+  .acc__plus { flex: none; min-width: 3.4em; font-family: var(--f-mono); font-size: var(--fs-micro); font-weight: 500; letter-spacing: .02em; color: var(--blue-ink); text-align: right; }
+  .acc__plus::after { content: "Open"; }
+  .acc__item.is-open .acc__plus::after { content: "Close"; }
   .acc__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-reveal) var(--e-out); }
   .acc__item.is-open .acc__panel { grid-template-rows: 1fr; }
   /* a closed answer is hidden, not just squeezed, so its links leave the Tab order and screen readers skip it;
@@ -287,8 +288,7 @@
   .field__label small { font-size: var(--fs-meta); font-weight: 400; color: var(--fg-soft); }
   .field__hint { font-size: var(--fs-meta); color: var(--fg-soft); line-height: 1.5; }
   .field__hint a { color: var(--blue-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-  .field__err { display: none; align-items: flex-start; gap: 6px; font-size: var(--fs-meta); font-weight: 450; line-height: 1.45; color: var(--danger); }
-  .field__err::before { content: "!"; flex: none; display: grid; place-items: center; width: 15px; height: 15px; margin-top: 1px; border-radius: 50%; background: var(--danger); color: var(--paper); font-size: 10px; font-weight: 700; }
+  .field__err { display: none; align-items: flex-start; gap: 6px; font-size: var(--fs-meta); font-weight: 400; line-height: 1.45; color: var(--danger); }
   .field.is-invalid .field__err { display: flex; }
   .input { width: 100%; height: 50px; padding: 0 16px; border: 0; border-radius: var(--r-field); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); font-size: 1rem; line-height: 1.4; color: var(--fg); transition: box-shadow var(--t-hover) var(--e-out), background var(--t-hover) var(--e-out); }
   .input::placeholder { color: var(--fg-mute); }
@@ -301,7 +301,7 @@
   /* a password field with a Show button inside its right edge, so a typo can be seen before it is sent */
   .pass { position: relative; }
   .pass .input { padding-right: 78px; }
-  .pass__show { position: absolute; right: 7px; top: 50%; height: 36px; padding: 0 12px; border-radius: var(--r-tag); transform: translateY(-50%); font-size: var(--fs-meta); font-weight: 550; color: var(--blue-ink); transition: background var(--t-hover); }
+  .pass__show { position: absolute; right: 7px; top: 50%; height: 36px; padding: 0 12px; border-radius: var(--r-tag); transform: translateY(-50%); font-size: var(--fs-meta); font-weight: 600; color: var(--blue-ink); transition: background var(--t-hover); }
   .pass__show:hover { background: var(--blue-soft); }
   textarea.input { height: auto; min-height: 132px; padding: 14px 16px; line-height: 1.55; resize: vertical; }
   .input.mono { font-family: var(--f-mono); letter-spacing: .02em; }
@@ -316,7 +316,7 @@
   .check input:checked + i::after { transform: rotate(-45deg) scale(1); }
   .check input:focus-visible + i { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
   .check a { color: var(--blue-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-  .switch { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 36px; font-size: var(--fs-sm); font-weight: 450; cursor: pointer; }
+  .switch { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 36px; font-size: var(--fs-sm); font-weight: 400; cursor: pointer; }
   .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .switch i { position: relative; flex: none; width: 40px; height: 24px; border-radius: var(--r-round); background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--line-2); transition: background var(--t-state) var(--e-out); }
   .switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(10, 22, 51, .25); transition: transform var(--t-state) var(--e-spring); }
@@ -325,13 +325,13 @@
   .switch input:focus-visible + i { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
   .segmented { display: inline-flex; max-width: 100%; padding: 3px; gap: 2px; border-radius: calc(var(--r-field) + 2px); background: var(--surface-3); overflow-x: auto; scrollbar-width: none; }
   .segmented::-webkit-scrollbar { display: none; }
-  .segmented button { flex: none; height: 36px; padding: 0 16px; border-radius: var(--r-tag); font-size: .875rem; font-weight: 450; color: var(--fg-soft); white-space: nowrap; transition: color var(--t-hover), background var(--t-hover), box-shadow var(--t-hover); }
+  .segmented button { flex: none; height: 36px; padding: 0 16px; border-radius: var(--r-tag); font-size: .875rem; font-weight: 400; color: var(--fg-soft); white-space: nowrap; transition: color var(--t-hover), background var(--t-hover), box-shadow var(--t-hover); }
   .segmented button:hover { color: var(--fg); }
   .segmented button.is-active { color: var(--fg); font-weight: 500; background: var(--surface-2); box-shadow: 0 1px 2px rgba(10, 22, 51, .08), 0 4px 10px -6px rgba(10, 22, 51, .2); }
   /* the same control built from radio buttons, for choices inside a form */
   .segmented label { position: relative; flex: none; display: flex; }
   .segmented label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .segmented label span { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: var(--r-tag); font-size: .875rem; font-weight: 450; color: var(--fg-soft); white-space: nowrap; transition: color var(--t-hover), background var(--t-hover), box-shadow var(--t-hover); }
+  .segmented label span { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: var(--r-tag); font-size: .875rem; font-weight: 400; color: var(--fg-soft); white-space: nowrap; transition: color var(--t-hover), background var(--t-hover), box-shadow var(--t-hover); }
   .segmented label:hover span { color: var(--fg); }
   .segmented label input:checked + span { color: var(--fg); font-weight: 500; background: var(--surface-2); box-shadow: 0 1px 2px rgba(10, 22, 51, .08), 0 4px 10px -6px rgba(10, 22, 51, .2); }
   .segmented label input:focus-visible + span { outline: 2px solid var(--blue-ink); outline-offset: 1px; }
@@ -339,10 +339,10 @@
   fieldset.field legend { padding: 0; margin-bottom: 8px; }
 
   /* A form-level message: what went wrong and what to do, kept beside the form it belongs to. */
-  .form-error { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: var(--r-field); background: var(--danger-soft); color: var(--danger); font-size: var(--fs-meta); font-weight: 450; line-height: 1.5; }
+  .form-error { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: var(--r-field); background: var(--danger-soft); color: var(--danger); font-size: var(--fs-meta); font-weight: 400; line-height: 1.5; }
   .form-error[hidden], .form-note[hidden] { display: none; }
   .form-note { padding: 2px 0 2px 16px; border-left: 2px solid var(--blue); color: var(--fg-2); font-size: var(--fs-meta); line-height: 1.55; }
-  .form-note b { font-weight: 550; }
+  .form-note b { font-weight: 600; }
 
   /* ── Dialogs: native modal dialogs, so focus, Escape and the backdrop behave as people expect ── */
   .dialog { width: min(680px, calc(100vw - 24px)); max-height: min(880px, calc(100dvh - 24px)); padding: 0; border: 0; border-radius: var(--r-object); background: var(--surface-2); color: var(--fg); box-shadow: var(--sh-pop); overflow: hidden; }
@@ -370,7 +370,6 @@
   .rv-wait[data-rv="rise"] { transform: translate3d(0, 108%, 0); }
   .rv-wait:is([data-rv="follow"], [data-rv="item"]) { opacity: 0; }
   .rv-wait[data-rv="wipe"] { clip-path: inset(0 0 100% 0); }
-  .rv-wait[data-rv="slit"] { clip-path: inset(47% 0 47% 0); }
 
   /* ── Toast ───────────────────────────────────────────────────── */
   .toast { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 110; display: flex; align-items: center; gap: 10px; max-width: min(92vw, 480px); padding: 12px 18px 12px 12px; border-radius: var(--r-object); background: #0A1633; color: #F3F7FC; font-size: var(--fs-sm); line-height: 1.4; box-shadow: var(--sh-pop); opacity: 0; transform: translate(-50%, 12px); pointer-events: none; transition: opacity var(--t-state) var(--e-out), transform var(--t-state) var(--e-out); }
@@ -428,8 +427,8 @@
   .odo__col { display: block; height: 1em; overflow: hidden; }
   .odo__reel { display: block; will-change: transform; }
   .odo__reel i { display: block; height: 1em; line-height: 1; font-style: normal; }
-  .score__grade { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px 0 4px; border-radius: var(--r-pill); background: var(--surface-2); box-shadow: var(--sh-chip), inset 0 0 0 1px var(--line); font-size: .8125rem; font-weight: 500; color: var(--fg-soft); }
-  .score__grade b { display: grid; place-items: center; min-width: 30px; height: 22px; padding: 0 7px; border-radius: var(--r-pill); background: #1464DC; color: #FFFFFF; font-family: var(--f-mono); font-size: .75rem; font-weight: 600; }
+  .score__grade { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px 0 4px; border-radius: var(--r-chip); background: var(--surface-2); box-shadow: var(--sh-chip), inset 0 0 0 1px var(--line); font-size: .8125rem; font-weight: 500; color: var(--fg-soft); }
+  .score__grade b { display: grid; place-items: center; min-width: 30px; height: 22px; padding: 0 7px; border-radius: var(--r-chip); background: #1464DC; color: #FFFFFF; font-family: var(--f-mono); font-size: .75rem; font-weight: 600; }
   .score__caption { margin-top: 4px; text-align: center; font-size: var(--fs-meta); color: var(--fg-soft); }
   .gauge-wrap.is-done .gauge__fill { filter: drop-shadow(0 0 6px rgba(41, 129, 251, .35)); transition: filter 800ms var(--e-out); }
   .factors { display: grid; border-top: 1px solid var(--line-2); }
@@ -469,14 +468,14 @@
      invitation, the real members who already carry the stamp, and the three facts that answer the last doubts. */
   .cta__inner { position: relative; z-index: 1; display: grid; gap: 22px; justify-items: start; max-width: var(--max); margin: 0 auto; padding: clamp(96px, 12vw, 190px) var(--gutter); }
   .cta h2 { font-size: clamp(2.75rem, 1.4rem + 4.6vw, 6.5rem); font-weight: 600; letter-spacing: -.044em; line-height: .95; color: #FFFFFF; max-width: 9ch; }
-  .cta__lead { max-width: 38ch; font-size: var(--fs-lead); font-weight: 350; color: #EEF4FF; }
+  .cta__lead { max-width: 38ch; font-size: var(--fs-lead); font-weight: 400; color: #EEF4FF; }
   .cta__row { margin-top: 14px; }
   .cta__seal { --s: clamp(280px, 36vw, 560px); position: absolute; right: -4%; top: 50%; z-index: 0; transform: translateY(-50%) rotate(-8deg); pointer-events: none; }
   .cta__seal .seal { --seal-size: var(--s); }
   .cta__seal .seal svg { filter: drop-shadow(0 30px 60px rgba(4, 22, 70, .45)); }
   /* who already carries it, and what it costs, what stays private, how long it takes */
   .cta__proof { display: grid; gap: 14px; margin-top: 18px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .22); width: min(100%, 620px); }
-  .cta__people { display: inline-flex; align-items: center; gap: 12px; justify-self: start; min-height: 32px; border-radius: 6px; font-size: .9375rem; font-weight: 450; color: #FFFFFF; }
+  .cta__people { display: inline-flex; align-items: center; gap: 12px; justify-self: start; min-height: 32px; border-radius: 6px; font-size: .9375rem; font-weight: 400; color: #FFFFFF; }
   .cta__people > span:last-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: rgba(255, 255, 255, .45); transition: text-decoration-color var(--t-hover); }
   .cta__people:hover > span:last-child { text-decoration-color: #FFFFFF; }
   .cta__faces { display: flex; flex: none; }
@@ -486,8 +485,9 @@
   .cta__faces .portrait, :root[data-theme] .cta__faces .portrait { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 2px #FFFFFF; }
   .cta__faces .portrait + .portrait { margin-left: -4px; }
   .cta__assure { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: var(--fs-meta); color: #EDF4FF; }
-  .cta__assure li { display: inline-flex; align-items: center; gap: 8px; }
-  .cta__assure li::before { content: ""; flex: none; width: 9px; height: 5px; margin-top: -3px; border-left: 1.6px solid #FFFFFF; border-bottom: 1.6px solid #FFFFFF; transform: rotate(-45deg); }
+  /* three plain facts, set apart by thin rules instead of ticks */
+  .cta__assure li { display: inline-flex; align-items: center; }
+  .cta__assure li + li { padding-left: 22px; border-left: 1px solid rgba(255, 255, 255, .35); }
   @media (max-width: 900px) {
     .cta__inner { padding-bottom: clamp(220px, 60vw, 300px); }
     /* on narrow screens the stamp sits in the bottom corner, half on the sheet, whatever the copy above it runs to */
@@ -495,7 +495,7 @@
   }
   /* where the stamp sits beside the copy but the screen is still narrow, the proof keeps to the copy's width */
   @media (min-width: 901px) and (max-width: 1099px) { .cta__proof { width: min(100%, 30rem); } }
-  @media (max-width: 560px) { .cta__row .btn { flex: 1 1 100%; justify-content: space-between; } .cta__assure { flex-direction: column; } }
+  @media (max-width: 560px) { .cta__row .btn { flex: 1 1 100%; } .cta__assure { flex-direction: column; } .cta__assure li + li { padding-left: 0; border-left: 0; } }
 
   /* ── Footer: the last field, in grey, edge to edge ───────────── */
   .footer { margin: 0 var(--page-pad) var(--page-pad); }
@@ -530,4 +530,8 @@
   .footer__legal { display: flex; flex-wrap: wrap; gap: 4px 22px; }
   .footer__legal a { display: inline-flex; align-items: center; min-height: 32px; transition: color var(--t-hover); border-radius: 3px; }
   .footer__legal a:hover { color: var(--fg); }
+  /* the last line of every page: who built it */
+  .footer__credit { padding: 16px 0 calc(22px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); font-size: var(--fs-meta); color: var(--fg-soft); text-align: center; }
+  .footer__credit a { color: var(--fg); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color var(--t-hover); }
+  .footer__credit a:hover { text-decoration-color: currentColor; }
 }

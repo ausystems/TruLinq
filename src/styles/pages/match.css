@@ -12,13 +12,13 @@
   .xsearch__field:hover { box-shadow: inset 0 0 0 1px var(--line-3); }
   .xsearch__field:focus-within { box-shadow: inset 0 0 0 1.5px #1464DC, 0 0 0 4px rgba(20, 100, 220, .14); }
   .xsearch__label { font-size: var(--fs-meta); font-weight: 500; color: var(--fg-soft); }
-  .xsearch__input { width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; font-size: 1.1875rem; font-weight: 450; letter-spacing: -.015em; }
-  .xsearch__input::placeholder { color: var(--fg-mute); font-weight: 350; }
+  .xsearch__input { width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; font-size: 1.1875rem; font-weight: 400; letter-spacing: -.015em; }
+  .xsearch__input::placeholder { color: var(--fg-mute); font-weight: 400; }
   .xsearch__input:focus-visible { outline: none; }
   .xsearch__input::-webkit-search-cancel-button { -webkit-appearance: none; }
   .xtools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
   .xtools__select { min-width: 220px; }
-  .xtools__select .input { height: 44px; background: var(--paper); font-size: .875rem; font-weight: 450; }
+  .xtools__select .input { height: 44px; background: var(--paper); font-size: .875rem; font-weight: 400; }
   .xtools__count { margin-left: auto; font-size: var(--fs-meta); color: var(--fg-soft); }
   @media (max-width: 560px) { .xtools__count { margin-left: 0; } }
 
@@ -32,7 +32,7 @@
   .fits__sub { margin-bottom: 14px; font-size: var(--fs-4); }
   .fit { display: grid; gap: 16px; padding: clamp(18px, 2vw, 24px) 0 0; border-top: 1px solid var(--line-2); border-radius: 0; background: transparent; }
   .fit__pair { display: flex; flex-wrap: wrap; gap: 8px; }
-  .fit__person { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 4px 16px 4px 4px; border-radius: var(--r-pill); background: var(--paper); box-shadow: var(--sh-chip); font-size: .9375rem; font-weight: 500; transition: box-shadow var(--t-hover), transform var(--t-state) var(--e-out); }
+  .fit__person { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 4px 16px 4px 4px; border-radius: var(--r-chip); background: var(--paper); box-shadow: var(--sh-chip); font-size: .9375rem; font-weight: 500; transition: box-shadow var(--t-hover), transform var(--t-state) var(--e-out); }
   .fit__person:hover { box-shadow: inset 0 0 0 1px var(--line-3); }
   .fit__person .portrait { width: 34px; border-radius: 50%; }
   .fit__lines { display: grid; gap: 10px; margin: 0; font-size: .9375rem; }

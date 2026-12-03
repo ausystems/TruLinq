@@ -41,7 +41,7 @@
   .dir__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
   .dir__tools-end { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .dir__sort { min-width: 196px; }
-  .dir__sort .input { height: 44px; font-size: .875rem; font-weight: 450; }
+  .dir__sort .input { height: 44px; font-size: .875rem; font-weight: 400; }
   .dir__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: clamp(24px, 3vw, 34px) 0 14px; }
   .dir__count { font-size: var(--fs-meta); color: var(--fg-soft); }
   .dir__reset { font-size: var(--fs-meta); font-weight: 500; color: var(--blue-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; border-radius: 3px; }

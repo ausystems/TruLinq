@@ -8,7 +8,7 @@ import { gaugeHTML, factorsHTML, runGauge } from '../gauge.js';
 import { createStamp } from '../stamp3d.js';
 import { createWash, rgb } from '../wash.js';
 import { LAND } from '../../data/land.js';
-import { motionOff } from '../wow.js';
+import { motionOff, refreshMoves } from '../wow.js';
 
 let members = [], byId = {};
 /* the reviewer's note beside the hero card: written once the stamp has landed */
@@ -48,6 +48,7 @@ async function build() {
   if (scored) {
     document.querySelector('[data-gauge-mount]').innerHTML = gaugeHTML({ caption: [scored.name, scored.company].filter(Boolean).join(' · '), href: href(`/members/${scored.id}/`) });
     document.querySelector('[data-factors-mount]').innerHTML = factorsHTML(scored);
+    refreshMoves(document.querySelector('[data-factors-mount]'));
     const gauge = runGauge(document.querySelector('[data-gauge-root]'), scored.factors, { trigger: document.querySelector('[data-gauge-mount]') });
     simulator(scored, gauge);
   }
@@ -630,6 +631,22 @@ function globe() {
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(W * dpr);
     draw();
   };
+  /* it arrives turned away, then spins round to where the members are, once, as the section comes into view */
+  const restLng = view.lng;
+  let spun = reduced;
+  if (!reduced) {
+    view.lng = restLng + 150;
+    whenVisible(sphere, () => {
+      const t0 = performance.now();
+      const step = (now) => {
+        if (spun) return;
+        const k = Math.min(1, (now - t0) / 2100), e = 1 - Math.pow(1 - k, 4);
+        view.lng = restLng + 150 * (1 - e); draw();
+        if (k < 1) requestAnimationFrame(step); else spun = true;
+      };
+      requestAnimationFrame(step);
+    }, { rootMargin: '0px 0px -18% 0px' });
+  }
   resize(); new ResizeObserver(resize).observe(sphere);
   window.addEventListener('themechange', draw);
 
@@ -642,7 +659,7 @@ function globe() {
     if (dragging || Math.abs(velocity) > .01) raf = requestAnimationFrame(tick);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
-  canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; velocity = 0; canvas.classList.add('is-dragging'); canvas.setPointerCapture?.(e.pointerId); kick(); });
+  canvas.addEventListener('pointerdown', (e) => { spun = true; dragging = true; lastX = e.clientX; velocity = 0; canvas.classList.add('is-dragging'); canvas.setPointerCapture?.(e.pointerId); kick(); });
   canvas.addEventListener('pointermove', (e) => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; const deg = (dx / R) / RAD; view.lng -= deg; velocity = reduced ? 0 : deg * .9; });
   const up = () => { if (!dragging) return; dragging = false; canvas.classList.remove('is-dragging'); kick(); };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('lostpointercapture', up);
@@ -666,7 +683,7 @@ function simulator(m, gauge) {
     <p class="sr-only" aria-live="polite" data-sim-live></p>`;
   mount.appendChild(box);
   const section = mount.closest('.score'), dial = document.querySelector('[data-gauge-mount]');
-  if (dial) dial.insertAdjacentHTML('beforeend', `<span class="stk sim__av" aria-hidden="true"><img src="${import.meta.env.BASE_URL}stickers/av-starstruck.webp" width="308" height="348" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:-4%;--by:-40%;--br:5deg;--tail-x:32%">Top grade!</span></span>`);
+  if (dial) dial.insertAdjacentHTML('beforeend', `<span class="stk sim__av" aria-hidden="true"><img src="${import.meta.env.BASE_URL}stickers/av-starstruck.webp" width="308" height="348" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:-4%;--by:-40%;--br:5deg;--tail-x:32%">Top grade.</span></span>`);
   const chips = [...box.querySelectorAll('[data-f]')], say = box.querySelector('[data-sim-say]'), reset = box.querySelector('[data-sim-reset]');
   const live = box.querySelector('[data-sim-live]'), caption = document.querySelector('.score__caption');
   const rows = [...list.querySelectorAll('.factor')];

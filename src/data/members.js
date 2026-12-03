@@ -72,7 +72,7 @@ export const MEMBERS = [
     city: 'Kula', region: 'Maui', country: 'United States', lat: 20.7911, lng: -156.3261,
     industry: 'Direct sales/service', factors: [45, 20, 15, 0, 1], verifiedOn: '2026-09-03', joined: '2026-09-02',
     website: 'instagram.com/makamedeiros', founded: null, followers: 1, following: 4, photo: null,
-    bio: 'I’m Maka Medeiros, an entrepreneur from Maui focused on building businesses, investing in real estate, and creating multiple streams of income. My mission is to transition out of the traditional 9–5, build assets that generate long-term cash flow, and create financial freedom and generational wealth for my family. I’m here to surround myself with high-level thinkers, learn from people who have already achieved what I’m pursuing, and turn that knowledge into action.',
+    bio: 'I’m Maka Medeiros, an entrepreneur from Maui focused on building businesses, investing in real estate, and creating multiple streams of income. My mission is to transition out of the traditional 9-to-5, build assets that generate long-term cash flow, and create financial freedom and generational wealth for my family. I’m here to surround myself with high-level thinkers, learn from people who have already achieved what I’m pursuing, and turn that knowledge into action.',
     offers: '', looking: 'Investors'
   },
   {

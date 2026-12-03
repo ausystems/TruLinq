@@ -109,11 +109,11 @@ premium product page: few elements per viewport, very large light type, generous
    `aria-hidden`), and it writes itself once when first seen (`initScribbles()`; `data-manual` notes are written by
    their page, like the hero note after the stamp lands). `.scribble--inline` sits in the flow, `.scribble--label` is
    the boxed label on the blue desk. The legal pages' "In short" labels use the same hand.
-3. **Tabs on the desk.** `.scatter` lays chips at small fixed angles; hovering straightens one. Used once, for the
+3. **Tabs on the desk.** `.scatter` lays chips at small fixed angles; choosing one straightens it. Used once, for the
    feature index under "trulinq features". Everywhere else chips sit straight (`.chip-row`).
-4. **The disc.** `.disc` is the round call to apply, with its legend on a ring and an arrow in the middle, pressed on
-   the edge of the members bezel. Its legend turns a little on hover. The film's play control is the same disc with a
-   play mark, pressed on the film's top edge.
+4. **The disc.** `.disc` is the round call to act, flat brand blue, its legend on a ring and one word at its heart
+   ("Apply", "Play", "Follow"), pressed on the edge of the members bezel, the film's top edge and the podcast card. Its
+   legend turns into place as it arrives; under the pointer only the colour deepens.
 5. **Portraits.** `portrait(member)` shows the member's own photo, or a monogram in one of four fixed tones. Photos are
    square crops made by `scripts/build-portraits.mjs` from a master in `assets/portraits/<slug>.jpg` into four WebP
    sizes in `public/portraits/`; the member's `photo` is then `/portraits/<slug>`.
@@ -146,11 +146,11 @@ premium product page: few elements per viewport, very large light type, generous
     font. `runIntro()` in `src/js/main.js` reads the CSS animation's own clock to resolve `pageRevealed` as the fade
     starts and `introDone` when it is gone. Everything that plays "the first time it is seen" waits for `introDone`.
     The glow breathes only for these three seconds.
-11. **The feature scenes.** Each card under "trulinq features" acts out its feature when hovered or focused (on touch
-    screens, once, as it scrolls into view): a new post drops onto the feed, an offer and a need are tied with a
+11. **The feature scenes.** Each feature under "trulinq features" acts out its scene when it is chosen in the feature
+    index (or focused), never under the pointer: a new post drops onto the feed, an offer and a need are tied with a
     "Mutual fit" knot, every room's voices are stamped, a vouch is rewritten and signed, a stamp is struck out and
     greys, the year of a stamp comes round again. At rest every card is complete; the scene is a bonus, never the
-    content. Entrance delays live in the hover rules so a card lets go at once.
+    content.
 12. **The ink wash.** Under the homepage hero, the brand's blue tints move like ink through wet paper: a slow mesh
     gradient in `src/js/wash.js` (one WebGL triangle, a softmax of gaussian points, bent by two long waves and turned
     around one spot), after the kind of mesh gradient that swirls, but quieter and in the tokens' own colours, read
@@ -269,10 +269,22 @@ paint) with safety timers, and scripts only add classes, so nothing flashes and 
 motion (or `?nomotion`) `html.anim` is never set and everything is simply in place.
 
 The shared layer, `src/js/wow.js` and `src/styles/wow.css`, gives every page:
-- **Headlines** rise word by word behind masks, a line at a time (.78s, 90ms between lines); blue words then fill
-  with ink. The observer watches the headline, never the moving words.
+- **Headlines** rise word by word behind masks, a line at a time (.78s, 90ms between lines), in one ink: no accent
+  word is ever set in another colour. The observer watches the headline, never the moving words.
 - **Numbers** marked `data-countup` count up as they arrive.
-- **Buttons** roll their label up and the same words in from below; footer links roll their letters.
+- **Nothing moves on hover** (the owner's rule since the ATS build): buttons, links, rows and stickers change colour
+  or underline only; a press gives a little. Words, never icons: no arrows, ticks, burgers, crosses, suns or moons
+  ("Menu", "Close", "Light / Dark", "Yes / No", "Open / Close"). A confirmed line carries the seal in miniature (`.tick`).
+- **Signature moves** (`CHOREO` in `src/js/wow.js`): every section arrives its own way, once, and no move repeats on a
+  page: a document scanned behind a sky line (`scan`), papers dealt onto the desk (`deal`), a ledger written in from
+  the left (`ledger`), a receipt printing in steps (`print`, `print-rows`), letters unfolding (`fold`, `unfold`), a
+  phone turning to face you (`turn`), chips dropped onto the board (`drop`), cards rising from a deck (`stack`),
+  columns standing up (`pillars`), cards turned over (`flip`), redaction lifting (`redact`), a form handed across
+  (`drawer`) and digits rolling like a date stamp (`roll`). The globe spins round to Hilo as it arrives. Start states
+  apply only under `.mv`, which the script sets, in the last style layer; when a move is done (`.mv-done`) the element
+  is exactly as its page styles it. `refreshMoves()` serves lists a page draws after its data arrives.
+- **The Motion switch** (footer, and the menu on phones) stops every loop at once and is remembered on the device;
+  loops also rest off screen. With it off the next page opens like reduced motion.
 - **The hand-over**: a navy sheet with the seal covers the page when an internal link is followed and lifts on the next
   page straight away (it never waits for data or images).
 - **The menu** is a full-screen navy sheet whose links rise one after another, with the guide waving.
@@ -280,7 +292,8 @@ The shared layer, `src/js/wow.js` and `src/styles/wow.css`, gives every page:
 - **The footer** signs off with the wordmark across the full width, rising letter by letter, the guide peeking over it
   and the seal pressed on its corner.
 - **Tape banners** (from the Promote.fun board): a blue tape and a navy one crossing at a seam, running opposite ways,
-  pausing on hover, with true lines only, hidden from screen readers.
+  pausing on hover, with true lines only, a slash between them, hidden from screen readers. Why a marquee here: it is
+  the evidence tape across a checked file, the one Promote.fun gesture the owner asked to borrow, used only at seams.
 
 The guide and his stickers: an original sticker-style character (curly hair, round gold glasses, the brand-blue hoodie,
 an ID lanyard) made with Figma AI on 2026-12-02 and cut out by `~/Skybound Clients/Trulinq/avatar-art/cutout.cjs` into
@@ -289,7 +302,7 @@ wash and the tapes); a tap gives it a wiggle; speech bubbles are decoration. He 
 (`covered.py` checks it) and is never presented as a member.
 
 Page moments include the hero's checks ticking in before the 3D stamp presses and sends a ripple through the ink wash,
-hand-drawn underlines writing themselves under each industry, the film opening from a slit, "Zero doubt." filling from
+hand-drawn underlines writing themselves under each industry, the film scanned in, "Zero doubt." filling from
 an outline while the documents are scanned and their redactions drawn on, the feature index (six names beside one stage
 that moves on by itself, with a pause button), the score's "Try it" switches, quotes reading themselves in, the
 directory's faces being dealt, the trust seal turning in, and the 404's digits dropping with the guide peeking over the
@@ -358,3 +371,14 @@ Each page stylesheet wraps its rules in `@layer pages { … }` and gives every s
 (https://ausystems.github.io/TruLinq/) with `BASE_PATH=/TruLinq/`. Internal links go through `href()` in JavaScript and
 are written root-relative in HTML; the build rewrites them for the base path. QA in a hidden browser pane can drive
 GSAP with `window.__gsap.globalTimeline` and `ticker.tick()`.
+
+## Checklist decisions (final-audit, 2026-12-02)
+
+- Type: Inter for display and text (the faces trulinqid.com uses), Caveat only for the reviewer's handwritten notes,
+  Geist Mono only for registry data; three weights in use (400, 500, 600).
+- Kept on purpose: the tape marquees (reason above); the app phone, labelled as a concept because the owner asked for
+  the app section; the intro loader, which copies trulinqid.com's own; the phone's metal frame shading, which is the
+  object's material, not a decorative gradient; the feature index and the phone screens moving on by themselves while
+  on screen, both pausable (pause button, Motion switch).
+- Not used, by the owner's rules: smooth scroll, scroll-linked depth and a header that hides on scroll (the Framer
+  defaults), because nothing on TruLinq is pinned, scrubbed or sticky.
