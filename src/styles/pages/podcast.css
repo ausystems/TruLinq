@@ -56,11 +56,6 @@
   }
   @media (max-width: 899px) { .pcast-fact + .pcast-fact { border-top: 1px solid var(--line); } }
   .pcast-fact dt { display: flex; align-items: center; gap: 12px; font-family: var(--f-mono); font-size: var(--fs-meta); color: var(--fg-soft); }
-  .pcast-fact__icon { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--ice); color: var(--blue-ink); }
-  .pcast-fact__icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .pcast-fact__icon circle { fill: currentColor; stroke: none; }
-  .pcast-fact__icon--seal { background: none; }
-  .pcast-fact__icon--seal .seal { --seal-size: 46px; }
   .pcast-fact dd { display: grid; gap: 10px; margin: 0; }
   .pcast-fact dd b { font-size: clamp(1.375rem, 1.12rem + .8vw, 1.875rem); font-weight: 600; letter-spacing: -.026em; line-height: 1.12; color: var(--fg); overflow-wrap: anywhere; }
   .pcast-fact dd span { max-width: 32ch; color: var(--fg-soft); }
@@ -90,7 +85,6 @@
   .pcast-follow__where { color: var(--fg-soft); }
   .pcast-follow__wave { display: block; width: min(100%, 420px); height: auto; margin-top: 10px; }
   .pcast-follow__disc { position: absolute; z-index: 4; top: calc(var(--bezel) * -1); right: clamp(18px, 3vw, 44px); transform: translateY(-50%); }
-  .pcast-follow__disc:hover { transform: translateY(calc(-50% - 2px)); }
   @media (max-width: 1023px) { .pcast-follow__disc { --disc: 112px; } }
   @media (max-width: 480px) { .pcast-follow__disc { --disc: 96px; right: 14px; } .pcast-follow__card { margin-top: 36px; } }
 }

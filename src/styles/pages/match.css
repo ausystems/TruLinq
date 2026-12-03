@@ -16,9 +16,6 @@
   .xsearch__input::placeholder { color: var(--fg-mute); font-weight: 350; }
   .xsearch__input:focus-visible { outline: none; }
   .xsearch__input::-webkit-search-cancel-button { -webkit-appearance: none; }
-  .xsearch__link { display: none; position: absolute; left: 50%; top: 50%; z-index: 1; width: 40px; height: 40px; margin: -20px 0 0 -20px; place-items: center; border-radius: 50%; background: #1464DC; color: #FFFFFF; box-shadow: 0 0 0 5px var(--ice-2); }
-  .xsearch__link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  @media (min-width: 800px) { .xsearch__link { display: grid; } .xsearch__field:last-child { padding-left: 34px; } }
   .xtools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
   .xtools__select { min-width: 220px; }
   .xtools__select .input { height: 44px; background: var(--paper); font-size: .875rem; font-weight: 450; }
@@ -36,7 +33,7 @@
   .fit { display: grid; gap: 16px; padding: clamp(18px, 2vw, 24px) 0 0; border-top: 1px solid var(--line-2); border-radius: 0; background: transparent; }
   .fit__pair { display: flex; flex-wrap: wrap; gap: 8px; }
   .fit__person { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 4px 16px 4px 4px; border-radius: var(--r-pill); background: var(--paper); box-shadow: var(--sh-chip); font-size: .9375rem; font-weight: 500; transition: box-shadow var(--t-hover), transform var(--t-state) var(--e-out); }
-  .fit__person:hover { transform: translateY(-1px); box-shadow: 0 1px 1px rgba(10, 22, 51, .05), 0 10px 20px -10px rgba(10, 22, 51, .28); }
+  .fit__person:hover { box-shadow: inset 0 0 0 1px var(--line-3); }
   .fit__person .portrait { width: 34px; border-radius: 50%; }
   .fit__lines { display: grid; gap: 10px; margin: 0; font-size: .9375rem; }
   .fit__lines div { display: grid; gap: 2px; }

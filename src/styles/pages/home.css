@@ -117,15 +117,8 @@
   .film__frame:has(> .film__video:focus-visible) { outline: 2px solid var(--blue-ink); outline-offset: 4px; }
   .film__poster { z-index: 1; cursor: pointer; transition: opacity 640ms var(--e-out), visibility 0s linear 0s; }
   .film__poster img { object-fit: cover; transform-origin: 36% 42%; transition: opacity var(--t-reveal) var(--e-out), transform 1.6s var(--e-out); }
-  .film__play { position: absolute; z-index: 3; right: clamp(20px, 4vw, 64px); top: calc(var(--disc) * -.4); transition: transform var(--t-state) var(--e-out), box-shadow var(--t-state) var(--e-out), opacity var(--t-state) var(--e-out), visibility 0s linear 0s; }
-  .film__glyph { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #1464DC; transition: transform var(--t-state) var(--e-out); }
-  .film__glyph svg { position: static; width: 15px; height: 15px; fill: currentColor; transform: translateX(1px); transition: none; }
-  @media (hover: hover) {
-    .film__stage:hover .film__poster img { transform: scale(1.025); }
-    .film__stage:hover .film__play { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 24px 44px -18px rgba(20, 100, 220, .85); }
-    .film__stage:hover .film__play > svg { transform: rotate(40deg); }
-    .film__stage:hover .film__glyph { transform: scale(1.08); }
-  }
+  .film__play { position: absolute; z-index: 3; right: clamp(20px, 4vw, 64px); top: calc(var(--disc) * -.4); transition: background-color var(--t-hover) var(--e-out), transform var(--t-press) var(--e-out), opacity var(--t-state) var(--e-out), visibility 0s linear 0s; }
+  .film__stage:hover .film__play { background: #0F55C0; }
   /* asked for: the ring turns while the first frames arrive, then the poster and the disc give way */
   .film__stage.is-loading .film__play > svg { animation: film-turn 2.8s linear infinite; }
   .film__stage.is-playing .film__poster { opacity: 0; visibility: hidden; transition: opacity 640ms var(--e-out), visibility 0s linear 640ms; }
@@ -362,7 +355,7 @@
   /* the way in: an arrow disc slides out beside the title */
   .bento__text h3::after { content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #1464DC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8h9M8.5 4l4 4-4 4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; opacity: 0; transform: translateX(-10px) scale(.5); transition: opacity .3s var(--e-out), transform .55s var(--pop); }
   .card--navy .bento__text h3::after, .card--blue .bento__text h3::after { background-color: #FFFFFF; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8h9M8.5 4l4 4-4 4' fill='none' stroke='%231464DC' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-  .bento__card:is(:hover, :focus-visible, .is-live) .bento__text h3::after { opacity: 1; transform: none; transition-delay: .08s; }
+  .bento__card:is(:focus-visible, .is-live) .bento__text h3::after { opacity: 1; transform: none; transition-delay: .08s; }
   .bento__text p { margin-top: 8px; max-width: 42ch; font-size: .9375rem; color: var(--fg-soft); }
   .bento__ui { flex: 1; display: grid; place-items: center; min-height: 170px; padding: 16px 4px; overflow: hidden; }
 
@@ -391,16 +384,16 @@
   .mini-post__when--swap b + b { opacity: 0; transform: translateY(7px); }
   .mini-post--new .mini-post__lines i { transform: scaleX(0); transition: transform .6s var(--e-out); }
   .mini-post--new .seal { transform: scale(0) rotate(-45deg); transition: transform .5s var(--pop); }
-  .bento__card:is(:hover, :focus-visible, .is-live) .feedmock__col { transform: none; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .mini-post--new { opacity: 1; transform: none; transition-delay: .1s; box-shadow: 0 0 0 1.5px rgba(20, 100, 220, .32), 0 18px 34px -18px rgba(20, 100, 220, .5); }
-  .bento__card:is(:hover, :focus-visible, .is-live) .mini-post:not(.mini-post--new) { --fade: calc(1 - var(--n) * .2); transform: scale(calc(1 - var(--n) * .03)); }
-  .bento__card:is(:hover, :focus-visible, .is-live) .mini-post--new .mini-post__lines i { transform: none; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .mini-post--new .mini-post__lines i:nth-child(1) { transition-delay: .38s; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .mini-post--new .mini-post__lines i:nth-child(2) { transition-delay: .48s; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .mini-post--new .mini-post__lines i:nth-child(3) { transition-delay: .58s; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .mini-post--new .seal { transform: none; transition-delay: .78s; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .mini-post__when--swap b:first-child { opacity: 0; transform: translateY(-7px); transition-delay: .3s; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .mini-post__when--swap b + b { opacity: 1; transform: none; transition-delay: .36s; }
+  .bento__card:is(:focus-visible, .is-live) .feedmock__col { transform: none; }
+  .bento__card:is(:focus-visible, .is-live) .mini-post--new { opacity: 1; transform: none; transition-delay: .1s; box-shadow: 0 0 0 1.5px rgba(20, 100, 220, .32), 0 18px 34px -18px rgba(20, 100, 220, .5); }
+  .bento__card:is(:focus-visible, .is-live) .mini-post:not(.mini-post--new) { --fade: calc(1 - var(--n) * .2); transform: scale(calc(1 - var(--n) * .03)); }
+  .bento__card:is(:focus-visible, .is-live) .mini-post--new .mini-post__lines i { transform: none; }
+  .bento__card:is(:focus-visible, .is-live) .mini-post--new .mini-post__lines i:nth-child(1) { transition-delay: .38s; }
+  .bento__card:is(:focus-visible, .is-live) .mini-post--new .mini-post__lines i:nth-child(2) { transition-delay: .48s; }
+  .bento__card:is(:focus-visible, .is-live) .mini-post--new .mini-post__lines i:nth-child(3) { transition-delay: .58s; }
+  .bento__card:is(:focus-visible, .is-live) .mini-post--new .seal { transform: none; transition-delay: .78s; }
+  .bento__card:is(:focus-visible, .is-live) .mini-post__when--swap b:first-child { opacity: 0; transform: translateY(-7px); transition-delay: .3s; }
+  .bento__card:is(:focus-visible, .is-live) .mini-post__when--swap b + b { opacity: 1; transform: none; transition-delay: .36s; }
 
   /* Match: the offer and the need close in, the shared word lights up, and a knot ties them */
   .linq { position: relative; display: grid; width: min(100%, 360px); }
@@ -412,11 +405,11 @@
   .linq__thread::after { content: ""; position: absolute; inset: 0; background: #1464DC; transform: scaleY(0); transform-origin: top; transition: transform .5s var(--e-out); }
   .linq__knot { position: absolute; left: 50%; top: 50%; z-index: 2; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px 0 5px; border-radius: var(--r-pill); background: #1464DC; color: #FFFFFF; font-size: .75rem; font-weight: 500; white-space: nowrap; box-shadow: 0 0 0 4px rgba(20, 100, 220, .12), 0 14px 26px -12px rgba(20, 100, 220, .85); opacity: 0; transform: translate(-50%, -50%) scale(.3); transition: opacity .2s var(--e-out), transform .6s var(--pop); }
   .linq__knot .tick { width: 18px; height: 18px; background: rgba(255, 255, 255, .24); }
-  .bento__card:is(:hover, :focus-visible, .is-live) .linq__field--offer { transform: translateY(7px); box-shadow: 0 0 0 1.5px #1464DC, 0 18px 34px -20px rgba(20, 100, 220, .55); }
-  .bento__card:is(:hover, :focus-visible, .is-live) .linq__field--need { transform: translateY(-7px); box-shadow: 0 0 0 1.5px #1464DC, 0 18px 34px -20px rgba(20, 100, 220, .55); }
-  .bento__card:is(:hover, :focus-visible, .is-live) .linq__field mark { background-size: 100% 100%; transition-delay: .2s; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .linq__thread::after { transform: none; transition-delay: .12s; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .linq__knot { opacity: 1; transform: translate(-50%, -50%) scale(1); transition-delay: .38s; }
+  .bento__card:is(:focus-visible, .is-live) .linq__field--offer { transform: translateY(7px); box-shadow: 0 0 0 1.5px #1464DC, 0 18px 34px -20px rgba(20, 100, 220, .55); }
+  .bento__card:is(:focus-visible, .is-live) .linq__field--need { transform: translateY(-7px); box-shadow: 0 0 0 1.5px #1464DC, 0 18px 34px -20px rgba(20, 100, 220, .55); }
+  .bento__card:is(:focus-visible, .is-live) .linq__field mark { background-size: 100% 100%; transition-delay: .2s; }
+  .bento__card:is(:focus-visible, .is-live) .linq__thread::after { transform: none; transition-delay: .12s; }
+  .bento__card:is(:focus-visible, .is-live) .linq__knot { opacity: 1; transform: translate(-50%, -50%) scale(1); transition-delay: .38s; }
 
   /* Rooms: one by one, every room's voices receive the stamp */
   /* inset by the distance the rows slide when the scene plays, so their right edge never meets the tile's clip */
@@ -425,8 +418,8 @@
   .room-list li b { flex: 1; min-width: 0; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .room-list li span:not(.seal) { flex: none; font-size: .75rem; font-weight: 400; color: var(--fg-mute); }
   .room-list .seal { --seal-size: 18px; opacity: 0; transform: scale(0) rotate(-60deg); transition: opacity .2s var(--e-out), transform .4s var(--e-out); }
-  .bento__card:is(:hover, :focus-visible, .is-live) .room-list li { transform: translateX(6px); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line), 0 12px 24px -18px rgba(10, 22, 51, .4); transition-duration: .7s, .5s, .5s; transition-delay: calc(var(--i, 0) * 55ms); }
-  .bento__card:is(:hover, :focus-visible, .is-live) .room-list .seal { opacity: 1; transform: none; transition-duration: .2s, .55s; transition-timing-function: var(--e-out), var(--pop); transition-delay: calc(.14s + var(--i, 0) * 75ms); }
+  .bento__card:is(:focus-visible, .is-live) .room-list li { transform: translateX(6px); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line), 0 12px 24px -18px rgba(10, 22, 51, .4); transition-duration: .7s, .5s, .5s; transition-delay: calc(var(--i, 0) * 55ms); }
+  .bento__card:is(:focus-visible, .is-live) .room-list .seal { opacity: 1; transform: none; transition-duration: .2s, .55s; transition-timing-function: var(--e-out), var(--pop); transition-delay: calc(.14s + var(--i, 0) * 75ms); }
 
   /* Endorsements: the vouch is written again, line by line, then signed and stamped */
   .vouch-mock { display: grid; gap: 12px; width: min(100%, 420px); padding: 22px 24px; border-radius: var(--r-object); background: rgba(243, 247, 252, .06); box-shadow: inset 0 0 0 1px var(--line); transition: transform .8s var(--live), background .6s var(--e-out), box-shadow .6s var(--e-out); }
@@ -438,14 +431,14 @@
   .vouch-mock__avatar { width: 28px; height: 28px; border-radius: 50%; background: rgba(127, 203, 255, .35); }
   .vouch-mock__seal { display: grid; margin-left: auto; }
   .vouch-mock__seal .seal { --seal-size: 30px; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .vouch-mock { transform: translateY(-4px) rotate(-.8deg); background: rgba(243, 247, 252, .09); box-shadow: inset 0 0 0 1px var(--line-2), 0 24px 44px -26px rgba(0, 0, 0, .6); }
-  .bento__card:is(:hover, :focus-visible, .is-live) .vouch-mock__q { transform: scale(1.18); color: #A8DCFF; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .vouch-mock__lines i { animation: vm-write .62s var(--draw) both; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .vouch-mock__lines i:nth-child(2) { animation-delay: .14s; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .vouch-mock__lines i:nth-child(3) { animation-delay: .28s; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .vouch-mock__avatar { animation: vm-pop .5s var(--pop) .42s both; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .vouch-mock__by i { animation: vm-write .5s var(--draw) .5s both; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .vouch-mock__seal { animation: vm-stamp .6s var(--e-out) .78s both; }
+  .bento__card:is(:focus-visible, .is-live) .vouch-mock { transform: translateY(-4px) rotate(-.8deg); background: rgba(243, 247, 252, .09); box-shadow: inset 0 0 0 1px var(--line-2), 0 24px 44px -26px rgba(0, 0, 0, .6); }
+  .bento__card:is(:focus-visible, .is-live) .vouch-mock__q { transform: scale(1.18); color: #A8DCFF; }
+  .bento__card:is(:focus-visible, .is-live) .vouch-mock__lines i { animation: vm-write .62s var(--draw) both; }
+  .bento__card:is(:focus-visible, .is-live) .vouch-mock__lines i:nth-child(2) { animation-delay: .14s; }
+  .bento__card:is(:focus-visible, .is-live) .vouch-mock__lines i:nth-child(3) { animation-delay: .28s; }
+  .bento__card:is(:focus-visible, .is-live) .vouch-mock__avatar { animation: vm-pop .5s var(--pop) .42s both; }
+  .bento__card:is(:focus-visible, .is-live) .vouch-mock__by i { animation: vm-write .5s var(--draw) .5s both; }
+  .bento__card:is(:focus-visible, .is-live) .vouch-mock__seal { animation: vm-stamp .6s var(--e-out) .78s both; }
   @keyframes vm-write { from { transform: scaleX(0); } }
   @keyframes vm-pop { from { transform: scale(0); } }
   @keyframes vm-stamp { 0% { opacity: 0; transform: scale(1.9) rotate(-28deg); } 55% { opacity: 1; transform: scale(.9) rotate(-6deg); } 100% { transform: none; } }
@@ -462,12 +455,12 @@
   .revoke__tags { display: grid; height: 26px; overflow: hidden; }
   .revoke__tags .tag { grid-area: 1 / 1; justify-self: center; height: 26px; transition: transform .5s var(--live), opacity .3s var(--e-out); }
   .revoke__tags .tag + .tag { opacity: 0; transform: translateY(110%); }
-  .bento__card:is(:hover, :focus-visible, .is-live) .revoke__x i::after { transform: none; transition-delay: .12s; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .revoke__x i + i::after { transition-delay: .4s; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .revoke__seal { filter: grayscale(1); opacity: .5; transform: scale(.92) rotate(-8deg); transition-duration: .7s, .7s, .8s; transition-delay: .5s; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .revoke { animation: revoke-shake .42s var(--e-out) .7s both; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .revoke__tags .tag:first-child { opacity: 0; transform: translateY(-110%); transition-delay: .55s; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .revoke__tags .tag + .tag { opacity: 1; transform: none; transition-delay: .55s; }
+  .bento__card:is(:focus-visible, .is-live) .revoke__x i::after { transform: none; transition-delay: .12s; }
+  .bento__card:is(:focus-visible, .is-live) .revoke__x i + i::after { transition-delay: .4s; }
+  .bento__card:is(:focus-visible, .is-live) .revoke__seal { filter: grayscale(1); opacity: .5; transform: scale(.92) rotate(-8deg); transition-duration: .7s, .7s, .8s; transition-delay: .5s; }
+  .bento__card:is(:focus-visible, .is-live) .revoke { animation: revoke-shake .42s var(--e-out) .7s both; }
+  .bento__card:is(:focus-visible, .is-live) .revoke__tags .tag:first-child { opacity: 0; transform: translateY(-110%); transition-delay: .55s; }
+  .bento__card:is(:focus-visible, .is-live) .revoke__tags .tag + .tag { opacity: 1; transform: none; transition-delay: .55s; }
   @keyframes revoke-shake { 20% { transform: translateX(-4px); } 45% { transform: translateX(3px); } 70% { transform: translateX(-2px); } }
 
   /* Re-verification: the year comes round again, the ring refills, and the check is made */
@@ -477,10 +470,10 @@
   .ring12 b { display: grid; justify-items: center; font-size: 2.125rem; font-weight: 600; letter-spacing: -.036em; line-height: 1; }
   .ring12__check { position: absolute; right: -2px; top: -2px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--paper); box-shadow: 0 10px 20px -10px rgba(4, 22, 70, .6); opacity: 0; transform: scale(0); transition: opacity .2s var(--e-out), transform .5s var(--pop); }
   .ring12__check .tick { background: #1464DC; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .ring12 { transform: scale(1.04); }
-  .bento__card:is(:hover, :focus-visible, .is-live) .ring12__arc { animation: ring-refill 1.4s cubic-bezier(.65, 0, .15, 1) both; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .ring12__knob { animation: ring-knob 1.4s cubic-bezier(.65, 0, .15, 1) both; }
-  .bento__card:is(:hover, :focus-visible, .is-live) .ring12__check { opacity: 1; transform: none; transition-delay: 1.25s; }
+  .bento__card:is(:focus-visible, .is-live) .ring12 { transform: scale(1.04); }
+  .bento__card:is(:focus-visible, .is-live) .ring12__arc { animation: ring-refill 1.4s cubic-bezier(.65, 0, .15, 1) both; }
+  .bento__card:is(:focus-visible, .is-live) .ring12__knob { animation: ring-knob 1.4s cubic-bezier(.65, 0, .15, 1) both; }
+  .bento__card:is(:focus-visible, .is-live) .ring12__check { opacity: 1; transform: none; transition-delay: 1.25s; }
   @keyframes ring-refill { 0% { stroke-dashoffset: 8; } 32% { stroke-dashoffset: 100; } 100% { stroke-dashoffset: 8; } }
   @keyframes ring-knob { 0% { transform: rotate(331.2deg); } 32% { transform: rotate(0deg); } 100% { transform: rotate(331.2deg); } }
   .ring12 small { margin-top: 4px; font-family: var(--f-mono); font-size: .6875rem; font-weight: 500; letter-spacing: 0; color: var(--fg-soft); }
@@ -499,12 +492,11 @@
   .app__points li { display: flex; align-items: flex-start; gap: 14px; }
   .app__points b { display: block; margin-bottom: 4px; font-size: .9375rem; font-weight: 500; color: var(--fg); }
   .app__points li > span:last-child { font-size: .875rem; line-height: 1.5; color: var(--fg-soft); }
-  .app__icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--blue-soft); color: var(--sky); box-shadow: inset 0 0 0 1px rgba(127, 203, 255, .22); }
-  .app__icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .app__num { flex: none; min-width: 2.2ch; padding-top: 1px; font-family: var(--f-mono); font-size: .8125rem; font-weight: 500; letter-spacing: .02em; color: var(--sky); }
   .app__fine { margin-top: 8px; font-size: var(--fs-meta); line-height: 1.5; color: var(--fg-mute); max-width: 44ch; }
   .app__stage { --pw: min(clamp(244px, 15vw + 132px, 360px), max(220px, (100svh - 120px) * .4615)); position: relative; display: grid; place-items: center; margin: 0; padding: clamp(8px, 2vw, 24px) 0; }
-  /* light pooling under the phone, the way a screen lights the desk it rests on */
-  .app__stage::before { content: ""; position: absolute; left: 50%; top: 54%; width: min(560px, 120%); aspect-ratio: 1.15; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(41, 129, 251, .42), rgba(41, 129, 251, .14) 55%, rgba(41, 129, 251, 0)); filter: blur(28px); pointer-events: none; }
+  /* the phone stands on a flat disc of lighter navy, a printed shape rather than a glow */
+  .app__stage::before { content: ""; position: absolute; left: 50%; top: 52%; width: min(480px, 112%); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #0B2350; pointer-events: none; }
   .app__scribble { left: max(0px, calc(50% - var(--pw) / 2 - 168px)); top: 16%; --tilt: -6deg; flex-direction: column; align-items: flex-end; }
   .app__scribble .scribble__pen { margin: 6px -18px 0 0; transform: rotate(8deg); }
   @media (max-width: 1023px) { .app__scribble { left: auto; right: max(0px, calc(50% - var(--pw) / 2 - 150px)); top: 0; align-items: flex-start; --tilt: 4deg; } .app__scribble .scribble__pen { margin: 6px 0 0 -10px; transform: scaleX(-1) rotate(8deg); } }
@@ -528,13 +520,9 @@
   .phone__sys svg { height: .78em; width: auto; fill: currentColor; }
   .phone__bar { display: flex; align-items: center; justify-content: space-between; padding: .9em 1.25em .55em; }
   .phone__logo { height: 1.85em; }
-  .phone__bell { position: relative; display: grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: var(--surface-3); }
-  .phone__bell svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .phone__bell i { position: absolute; top: .42em; right: .5em; width: .42em; height: .42em; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 .14em var(--surface-3); }
   .phone__views { position: relative; flex: 1; min-height: 0; }
   .phone__tabs { display: grid; grid-template-columns: repeat(4, 1fr); padding: .55em .5em 2.1em; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--surface-2) 92%, transparent); }
-  .phone__tabs button { display: grid; justify-items: center; gap: .22em; font-size: .66em; font-weight: 500; color: var(--fg-mute); transition: color var(--t-state) var(--e-out); -webkit-tap-highlight-color: transparent; }
-  .phone__tabs svg { width: 2.1em; height: 2.1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .phone__tabs button { display: grid; justify-items: center; gap: .22em; font-size: .72em; padding: .9em 0 .2em; font-weight: 500; color: var(--fg-mute); transition: color var(--t-state) var(--e-out); -webkit-tap-highlight-color: transparent; }
   .phone__tabs .is-active { color: var(--blue-ink); }
   .phone__home { position: absolute; left: 50%; bottom: .6em; width: 34%; height: .36em; transform: translateX(-50%); border-radius: 999px; background: var(--fg); opacity: .88; }
 
@@ -573,11 +561,9 @@
   .pv__room { align-items: flex-start; padding-block: .8em; }
   .pv__room .seal { margin-top: .1em; }
   .pv__topic { display: -webkit-box; margin-top: .15em; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .pv__tick { display: grid; place-items: center; width: 1.9em; height: 1.9em; flex: none; border-radius: 50%; background: var(--blue-soft); color: var(--blue-ink); }
-  .pv__tick svg, .pv__row > svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .pv__row > svg { flex: none; color: var(--fg-mute); }
+  .pv__tick { display: grid; place-items: center; flex: none; }
+  .pv__tick .seal { --seal-size: 1.6em; }
   .pv__search { display: flex; align-items: center; gap: .55em; padding: .7em .95em; border-radius: 999px; background: var(--paper); box-shadow: 0 0 0 1px var(--line-2); font-size: .74em; color: var(--fg-mute); }
-  .pv__search svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   .pv__chips { display: flex; gap: .4em; font-size: .64em; font-weight: 500; }
   .pv__chips span { padding: .38em .85em; border-radius: 999px; color: var(--fg-soft); box-shadow: inset 0 0 0 1px var(--line-2); }
   .pv__chips .is-on { background: #1464DC; color: #FFFFFF; box-shadow: none; }
@@ -624,9 +610,7 @@
   /* ── The hero's story: the checks tick in, the stamp comes down, the guide has a look ─────────────────────────── */
   .hero__checks { position: absolute; inset: 0; z-index: 3; margin: 0; padding: 0; list-style: none; pointer-events: none; }
   .hero__checks li { position: absolute; display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px 9px 9px; border-radius: var(--r-object); background: var(--paper); color: var(--fg); box-shadow: 0 0 0 1px var(--line), 0 16px 30px -18px rgba(10, 22, 51, .45); font: 600 .8125rem/1 var(--f-sans); letter-spacing: -.01em; white-space: nowrap; }
-  .hero__checks svg { flex: none; width: 20px; height: 20px; }
-  .hero__checks circle { fill: #1464DC; }
-  .hero__checks path { fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hero__checks .seal { --seal-size: 22px; }
   .hero__checks li:nth-child(1) { top: 3%; left: 2%; rotate: -3deg; }
   .hero__checks li:nth-child(2) { top: 17%; right: -1%; rotate: 2.5deg; }
   .hero__checks li:nth-child(3) { bottom: 30%; right: 3%; rotate: -2deg; }
@@ -637,7 +621,7 @@
   @media (max-width: 1023px) { .hero__av { left: 0; top: auto; bottom: 16%; } .hero__checks li:nth-child(2) { right: 0; } }
   /* room under the numbers for the tapes that cross the seam below */
   .hero__ledger { padding-bottom: clamp(52px, 5.6vw, 84px); }
-  @media (max-width: 560px) { .hero__checks li { font-size: .75rem; padding: 7px 11px 7px 7px; } .hero__checks svg { width: 17px; height: 17px; } .hero__checks li:nth-child(3) { display: none; } .hero__av { --sw: 104px; } .hero__av .bubble { display: none; } .hero__eyes { --sw: 56px; } }
+  @media (max-width: 560px) { .hero__checks li { font-size: .75rem; padding: 7px 11px 7px 7px; } .hero__checks .seal { --seal-size: 18px; } .hero__checks li:nth-child(3) { display: none; } .hero__av { --sw: 104px; } .hero__av .bubble { display: none; } .hero__eyes { --sw: 56px; } }
 
   /* ── "One stamp. Zero doubt.": the first line rises, the second arrives as an outline and fills with ink from the
         left, the seal is pressed into the blue card, and the documents are read ─────────────────────────────────── */
@@ -674,7 +658,7 @@
   .world__globe { position: relative; }
   .world__av { position: absolute; z-index: 5; left: 0; bottom: 10%; --sw: clamp(104px, 11vw, 172px); }
   .app__stage { position: relative; }
-  .app__badge { position: absolute; z-index: 4; right: 12%; top: 8%; --sw: clamp(64px, 6.6vw, 108px); }
+  .app__badge { position: absolute; z-index: 4; right: 10%; top: 9%; --sw: clamp(78px, 7.6vw, 124px); }
   .quotes__head { position: relative; }
   .quotes__stamp { position: absolute; right: 0; top: -14%; --sw: clamp(64px, 6.6vw, 112px); }
   .faq__av { margin-top: clamp(22px, 3vw, 40px); --sw: clamp(128px, 13vw, 200px); }
@@ -685,8 +669,8 @@
   @media (min-width: 900px) { .findex { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: stretch; } }
   .findex__list { display: grid; align-content: start; border-top: 1.5px solid var(--fg); }
   .findex__tab { position: relative; display: grid; gap: 12px; width: 100%; padding: clamp(14px, 1.5vw, 20px) 0; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background: none; color: var(--fg-mute); font: inherit; text-align: left; cursor: pointer; }
-  .findex__name { font-size: clamp(1.5rem, .85rem + 1.8vw, 2.625rem); font-weight: 600; letter-spacing: -.036em; line-height: 1.05; transition: color .3s var(--ease-x), translate .45s var(--ease-x); }
-  @media (hover: hover) { .findex__tab:hover .findex__name { color: var(--fg); translate: 8px 0; } }
+  .findex__name { font-size: clamp(1.5rem, .85rem + 1.8vw, 2.625rem); font-weight: 600; letter-spacing: -.036em; line-height: 1.05; transition: color .3s var(--ease-x); }
+  @media (hover: hover) { .findex__tab:hover .findex__name { color: var(--fg); } }
   .findex__tab[aria-selected="true"] .findex__name { color: var(--fg); }
   .findex__tab:focus-visible { outline: none; box-shadow: var(--focus); }
   .findex__bar { display: block; height: 2px; background: var(--line-2); overflow: hidden; }
@@ -705,8 +689,6 @@
   .findex__foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 22px; padding-right: 96px; }
   .findex__foot p { max-width: 42ch; color: var(--fg-soft); }
   .findex__pause { position: absolute; right: 14px; bottom: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 0; border-radius: var(--r-tag); background: var(--surface-3); color: var(--fg-2); font: 500 .8125rem var(--f-sans); cursor: pointer; }
-  .findex__pause i { width: 8px; height: 10px; border-left: 2.5px solid currentColor; border-right: 2.5px solid currentColor; }
-  .findex__pause[aria-pressed="true"] i { width: 0; height: 0; border: 0; border-left: 9px solid currentColor; border-top: 5.5px solid transparent; border-bottom: 5.5px solid transparent; }
   .findex__stage:has(.findex__panel.is-on.card--navy, .findex__panel.is-on.card--blue) .findex__pause { background: rgba(255, 255, 255, .14); color: #FFFFFF; }
   @media (max-width: 899px) { .findex__stage { order: -1; min-height: 0; } .findex__panel .bento__ui { min-height: 250px; } .findex__foot { padding-right: 0; padding-bottom: 44px; } }
 

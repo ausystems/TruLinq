@@ -8,6 +8,7 @@ import { gaugeHTML, factorsHTML, runGauge } from '../gauge.js';
 import { createStamp } from '../stamp3d.js';
 import { createWash, rgb } from '../wash.js';
 import { LAND } from '../../data/land.js';
+import { motionOff } from '../wow.js';
 
 let members = [], byId = {};
 /* the reviewer's note beside the hero card: written once the stamp has landed */
@@ -71,15 +72,13 @@ async function build() {
    trust score, members to discover with their real scores, the real rooms, and the visitor's own stamp. Nothing on
    it is invented: no photos, no counts, no messages nobody sent. */
 const SCORE_RING = 2 * Math.PI * 52;
-const TICK_ICON = '<svg viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>';
-const CHEVRON = '<svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>';
 function appViews(rooms) {
   const home = byId[FEATURED.app.home] || members[0];
   const found = FEATURED.app.discover.map((id) => byId[id]).filter(Boolean);
   if (!home) return '';
   const score = scoreOf(home.factors), { grade } = gradeOf(score);
   const off = SCORE_RING * (1 - (score - 300) / 550);
-  const row = (i, title, sub, d) => `<div class="pv__row" data-in style="--d:${d}"><span class="pv__tick">${TICK_ICON}</span><span><b>${esc(title)}</b>${esc(sub)}</span>${CHEVRON}</div>`;
+  const row = (i, title, sub, d) => `<div class="pv__row" data-in style="--d:${d}"><span class="pv__tick">${seal({ size: 'xs' })}</span><span><b>${esc(title)}</b>${esc(sub)}</span></div>`;
   const chips = ['All', 'Verified', ...new Set(found.map((m) => m.industry).filter(Boolean))].slice(0, 4);
   return `<div class="phone__view pv--home is-active" data-view="home">
       <div class="pv__who" data-in style="--d:0">
@@ -97,7 +96,7 @@ function appViews(rooms) {
       ${row(3, 'Verified since', fmtDate(home.verifiedOn), 5)}
     </div>
     <div class="phone__view pv--discover" data-view="discover">
-      <div class="pv__search" data-in style="--d:0"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search verified members</div>
+      <div class="pv__search" data-in style="--d:0">Search verified members</div>
       <div class="pv__chips" data-in style="--d:1">${chips.map((c) => `<span${c === 'Verified' ? ' class="is-on"' : ''}>${esc(c)}</span>`).join('')}</div>
       ${found.map((m, i) => `<div class="pv__member" data-in style="--d:${i + 2}"><span class="pv__face pv__face--sm">${portrait(m, { size: 96 })}<span class="pv__stamp" style="--d:${i + 2}">${seal({ size: 'xs' })}</span></span><span><b>${esc(m.name)}</b>${esc(roleLine(m))}</span><em>${scoreOf(m.factors)}</em></div>`).join('')}
     </div>
@@ -137,11 +136,13 @@ function app() {
   };
   const run = (on) => { clearInterval(timer); if (on && auto) timer = setInterval(() => show((at + 1) % views.length), 4200); };
   tabs.forEach((t) => t.addEventListener('click', () => { auto = false; run(false); show(views.findIndex((v) => v.dataset.view === t.dataset.tab)); }));
-  let live = false;
+  let live = false, onScreen = false;
   whileVisible(stage, (seen) => {
+    onScreen = seen;
     if (seen && !live) { live = true; stage.classList.add('is-live'); show(0); }
-    run(seen);
+    run(seen && !motionOff());
   });
+  window.addEventListener('motionchange', () => run(onScreen && !motionOff()));
 }
 
 /* ── Hero: the ink wash under it ───────────────────────────────
@@ -235,7 +236,10 @@ function heroWash() {
   document.fonts.ready.then(measure);
   canvas.addEventListener('washlost', () => canvas.classList.remove('is-on'));
   canvas.addEventListener('washrestored', () => canvas.classList.add('is-on'));
-  if (!reduced) whileVisible(hero, (seen) => wash.play(seen));
+  /* it moves only while on screen and while the reader's Motion switch is on */
+  let heroSeen = false;
+  if (!reduced) whileVisible(hero, (seen) => { heroSeen = seen; wash.play(seen && !motionOff()); });
+  window.addEventListener('motionchange', () => wash.play(heroSeen && !motionOff()));
 }
 
 /* ── Hero: the stamp presses the seal onto a real member's card ── */
@@ -727,10 +731,10 @@ function features() {
     panel.id = `fx-${key}`; panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', tab.id);
     const ui = c.querySelector('.bento__ui');
     panel.appendChild(ui);
-    panel.insertAdjacentHTML('beforeend', `<div class="findex__foot"><p>${esc(text)}</p><a class="arrow-link" href="${c.getAttribute('href')}"><span>Open ${esc(name.replace(/^The /, '').toLowerCase())}</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></i></a></div>`);
+    panel.insertAdjacentHTML('beforeend', `<div class="findex__foot"><p>${esc(text)}</p><a class="arrow-link" href="${c.getAttribute('href')}"><span>Open ${esc(name.replace(/^The /, '').toLowerCase())}</span></a></div>`);
     tabs.push(tab); panels.push(panel); list.appendChild(tab); stage.appendChild(panel);
   });
-  stage.insertAdjacentHTML('beforeend', `<button type="button" class="findex__pause" data-fx-pause aria-pressed="false"><i aria-hidden="true"></i><span>Pause</span></button>`);
+  stage.insertAdjacentHTML('beforeend', `<button type="button" class="findex__pause" data-fx-pause aria-pressed="false"><span>Pause</span></button>`);
   idx.append(list, stage);
   bento.replaceWith(idx);
   const pauseBtn = stage.querySelector('[data-fx-pause]');
@@ -763,6 +767,7 @@ function features() {
   const setPaused = (p) => { paused = p; pauseBtn.setAttribute('aria-pressed', String(p)); pauseBtn.querySelector('span').textContent = p ? 'Play' : 'Pause'; idx.classList.toggle('is-paused', p); schedule(); };
   pauseBtn.addEventListener('click', () => setPaused(!paused));
   if (reduced) { pauseBtn.hidden = true; }
+  window.addEventListener('motionchange', (e) => setPaused(e.detail.off));
   idx.addEventListener('pointerenter', () => { held = true; schedule(); });
   idx.addEventListener('pointerleave', () => { held = false; schedule(); });
   idx.addEventListener('focusin', () => { held = true; schedule(); });

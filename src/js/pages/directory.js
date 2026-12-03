@@ -1,7 +1,7 @@
 import '../../styles/main.css';
 import '../../styles/pages/directory.css';
 import { boot } from '../main.js';
-import { idCard, portrait, seal, esc, href, scoreOf, gradeOf, fmtDate, isVerified, statusOf, arrowIcon } from '../ui.js';
+import { idCard, portrait, seal, esc, href, scoreOf, gradeOf, fmtDate, isVerified, statusOf } from '../ui.js';
 import { loadMembers, loadStats, INDUSTRIES } from '../data.js';
 import { FEATURED } from '../../data/editorial.js';
 
@@ -56,7 +56,7 @@ function rowHTML(m) {
     <span class="reg-row__cell">${esc(m.city || m.country || 'Not listed')}</span>
     <span class="reg-row__score"><b>${g.grade}</b><span>${s}</span></span>
     <span class="reg-row__date">${isVerified(m) ? fmtDate(m.verifiedOn) : esc(statusOf(m).label)}</span>
-    <span class="reg-row__go" aria-hidden="true">${arrowIcon()}</span>
+    <span class="reg-row__go" aria-hidden="true">View</span>
   </a>`;
 }
 

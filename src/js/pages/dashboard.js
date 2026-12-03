@@ -19,11 +19,6 @@ const businessDaysAfter = (iso, n) => { const d = new Date(dayOf(iso) + 'T12:00:
 const STATUS = { verified: ['Verified · stamp active', 'tag--verified'], pending: ['In review', 'tag--pending'], unverified: ['Not verified yet', ''], revoked: ['Stamp revoked', 'tag--danger'] };
 const REQ = { submitted: ['Submitted', 'tag--pending'], in_review: ['In review', 'tag--pending'], approved: ['Approved', 'tag--verified'], rejected: ['Declined', 'tag--danger'], withdrawn: ['Withdrawn', ''] };
 const DETAIL = { photo: 'a profile photo', bio: 'a bio', industry: 'your industry', city: 'your city', website: 'your website', founded: 'the year you founded', offers: 'what you offer', looking: 'what you’re looking for' };
-const ICON = {
-  id: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="12" r="2.2"/><path d="M14 10h4M14 14h3"/></svg>',
-  reg: '<svg viewBox="0 0 24 24"><path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6M9 13h7M9 17h7"/></svg>',
-  web: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
-};
 
 let me = null;
 
@@ -97,18 +92,18 @@ function paintScore() {
 
 function paintDocuments() {
   const m = me.member, v = me.verification;
-  const row = (icon, title, detail, [label, cls], date) => `<li class="doc"><span class="doc__icon" aria-hidden="true">${icon}</span><span class="doc__body"><b>${esc(title)}</b><span>${detail}</span></span><span class="tag ${cls}">${esc(label)}</span><span class="doc__date">${date ? fmtDate(date) : 'Not dated'}</span></li>`;
+  const row = (title, detail, [label, cls], date) => `<li class="doc"><span class="doc__body"><b>${esc(title)}</b><span>${detail}</span></span><span class="tag ${cls}">${esc(label)}</span><span class="doc__date">${date ? fmtDate(date) : 'Not dated'}</span></li>`;
   const redacted = '<span class="redact" style="--w:9ch" aria-label="registration number hidden"></span>';
   const docs = [];
   if (v) {
-    docs.push(row(ICON.id, 'Government ID', esc([v.identity.idType, v.identity.country].filter(Boolean).join(' · ') || 'ID'), v.documents ? REQ[v.status] || ['On file', ''] : ['Not uploaded', 'tag--pending'], v.submittedAt));
-    docs.push(row(ICON.reg, 'Business registration', v.business.registration ? esc([v.business.name, v.business.registration].filter(Boolean).join(' · ')) : `${esc(v.business.name || 'Business')} · ${redacted}`, REQ[v.status] || ['On file', ''], v.submittedAt));
+    docs.push(row('Government ID', esc([v.identity.idType, v.identity.country].filter(Boolean).join(' · ') || 'ID'), v.documents ? REQ[v.status] || ['On file', ''] : ['Not uploaded', 'tag--pending'], v.submittedAt));
+    docs.push(row('Business registration', v.business.registration ? esc([v.business.name, v.business.registration].filter(Boolean).join(' · ')) : `${esc(v.business.name || 'Business')} · ${redacted}`, REQ[v.status] || ['On file', ''], v.submittedAt));
   } else {
-    docs.push(row(ICON.id, 'Government ID', 'Not submitted yet', ['Missing', ''], null));
-    docs.push(row(ICON.reg, 'Business registration', 'Not submitted yet', ['Missing', ''], null));
+    docs.push(row('Government ID', 'Not submitted yet', ['Missing', ''], null));
+    docs.push(row('Business registration', 'Not submitted yet', ['Missing', ''], null));
   }
   const web = m.factors[2];
-  docs.push(row(ICON.web, 'Website', esc(m.website || 'No website linked'), m.website ? (web >= 15 ? ['Confirmed', 'tag--verified'] : ['Linked', 'tag--pending']) : ['None', ''], m.website ? (m.verifiedOn || (v && v.submittedAt)) : null));
+  docs.push(row('Website', esc(m.website || 'No website linked'), m.website ? (web >= 15 ? ['Confirmed', 'tag--verified'] : ['Linked', 'tag--pending']) : ['None', ''], m.website ? (m.verifiedOn || (v && v.submittedAt)) : null));
   $('[data-docs]').innerHTML = docs.join('');
 }
 

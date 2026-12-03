@@ -1,10 +1,10 @@
 /* The shared motion layer, "pressed in ink": what every section of every page gets.
    Headlines rise word by word behind masks, a line at a time, and their blue words fill with ink as they land; numbers
-   count up; the avatar's stickers land, float and answer a hover or a tap; tape banners run; button labels roll; footer
-   links roll their letters; one page hands over to the next under a navy sheet carrying the seal.
+   count up; the avatar's stickers land, float and give a wiggle when tapped; tape banners run; one page hands over to
+   the next under a navy sheet carrying the seal. Loops rest off screen, and the reader's Motion switch stops them all.
    Start states live in CSS under html.anim (set in partials/head.html before the first paint) and this file only adds
-   classes, so nothing flashes. Nothing is tied to the scroll position and nothing follows the pointer. With reduced
-   motion or ?nomotion none of it runs, and everything is simply there.
+   classes, so nothing flashes. Nothing is tied to the scroll position, nothing follows the pointer and nothing moves
+   on hover. With reduced motion, ?nomotion or Motion off none of it runs, and everything is simply there.
    Timings follow what recent Awwwards Sites of the Day use: words rise 118% over .78s on (.22, 1, .36, 1), 70 to 90ms
    between lines; pops overshoot on (.34, 1.56, .64, 1); wipes run on (.65, 0, .35, 1). */
 
@@ -109,37 +109,42 @@ function tapes(scope) {
   });
 }
 
-/* ── Buttons roll their label; footer links roll their letters ───────────────────────────────────────────────── */
-const escAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-function rollLabels(scope) {
-  scope.querySelectorAll('.btn').forEach((b) => {
-    if (b.dataset.roll) return;
-    const lab = [...b.children].find((c) => c.tagName === 'SPAN' && !c.classList.contains('btn__icon'));
-    if (!lab || lab.children.length || !lab.textContent.trim() || lab.hasAttribute('data-signin-label')) return;
-    b.dataset.roll = '1';
-    const t = lab.textContent.trim();
-    lab.classList.add('roll');
-    lab.innerHTML = `<span class="roll__t" data-t="${escAttr(t)}">${escAttr(t)}</span>`;
-  });
-  scope.querySelectorAll('[data-lroll], .footer__cols a, .footer__legal a').forEach((a) => {
-    if (a.dataset.lr || a.children.length) return;
-    const t = a.textContent.trim(); if (!t) return;
-    a.dataset.lr = '1';
-    a.setAttribute('aria-label', t);
-    a.classList.add('lroll');
-    a.innerHTML = `<span class="lroll__in" aria-hidden="true">${[...t].map((c, i) => (c === ' ' ? `<span class="ch" style="--i:${i}">&nbsp;</span>` : `<span class="ch" style="--i:${i}" data-c="${escAttr(c)}">${escAttr(c)}</span>`)).join('')}</span>`;
-  });
+/* ── Loops rest when they are off screen ──────────────────────────────────────────────────────────────────────── */
+/* The tapes run and the stickers float only while they can be seen (the wrapper is watched, never the moving child). */
+function restOffscreen(scope) {
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '80px 0px' });
+  scope.querySelectorAll('.tape, .stk').forEach((el) => io.observe(el));
 }
+
+/* ── The reader's Motion switch, in the footer and the menu ───────────────────────────────────────────────────── */
+/* Off stops every loop on this page at once (tapes, floating stickers, the hero's wash, the panels that move on by
+   themselves) and is remembered on this device, so the next page opens with everything standing still
+   (partials/head.html). Pages listen for `motionchange`. Hidden when the system already asks for less motion. */
+export const motionOff = () => html.classList.contains('motion-off');
+function motionSwitch() {
+  const btns = [...document.querySelectorAll('[data-motion-toggle]')];
+  const sync = () => btns.forEach((b) => b.setAttribute('aria-checked', String(!motionOff())));
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const off = !motionOff();
+    html.classList.toggle('motion-off', off);
+    try { localStorage.setItem('tq-motion', off ? 'off' : 'on'); } catch (e) { /* storage off: this page only */ }
+    sync();
+    window.dispatchEvent(new CustomEvent('motionchange', { detail: { off } }));
+  }));
+  sync();
+}
+motionSwitch();
 
 /* ── The menu's links rise in one after another ───────────────────────────────────────────────────────────────── */
 function menuOrder() {
-  document.querySelectorAll('.menu__links a, .menu__foot .btn').forEach((a, i) => a.style.setProperty('--i', i));
+  document.querySelectorAll('.menu__links a, .menu__foot .btn, .menu__prefs').forEach((a, i) => a.style.setProperty('--i', i));
 }
 
 /* ── One page hands over to the next under a navy sheet with the seal ────────────────────────────────────────── */
 /* Set up the moment this module runs, before the page's data loads: an arriving page lifts its sheet on the next
    frames (once the first paint of the page is under it), without waiting for data or images. */
-const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('nomotion');
+const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('nomotion') || html.classList.contains('motion-off');
 let wipeShown = Promise.resolve();
 function pageWipe() {
   const arriving = html.classList.contains('wipe-in');
@@ -183,10 +188,10 @@ if (document.readyState === 'complete') lateImages(); else window.addEventListen
 /* ── Boot ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
 export function initWow({ reduced = false, shown = Promise.resolve(), scope = document } = {}) {
   ready = Promise.all([shown, wipeShown]).then(() => undefined);
-  rollLabels(scope);
   menuOrder();
   tapes(scope); // built either way: with reduced motion they simply stand still
   if (reduced) { html.classList.add('wow-still'); return; }
+  restOffscreen(scope);
   scope.querySelectorAll('main .display:not(.hero__title):not([data-nosplit]), main [data-rise], .footer [data-rise]').forEach(rise);
   scope.querySelectorAll('[data-countup]').forEach((el) => onView(el, () => countUp(el)));
   scope.querySelectorAll('[data-inview], .cta').forEach((el) => onView(el, () => el.classList.add('is-in'), '0px 0px -12% 0px'));

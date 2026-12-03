@@ -20,8 +20,8 @@
         <div class="hero__copy">
           <p class="lead hero__lead">A trusted network for entrepreneurs, built around verified identities and verified businesses. One stamp, checked by a person, before anyone gets to pitch you.</p>
           <div class="btn-row hero__cta">
-            <a class="btn btn--primary btn--lg" href="/verify/"><span>Get verified</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></a>
-            <a class="arrow-link arrow-link--lg" href="#how"><span>How it works</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></i></a>
+            <a class="btn btn--primary btn--lg" href="/verify/"><span>Get verified</span></a>
+            <a class="arrow-link arrow-link--lg" href="#how"><span>How it works</span></a>
           </div>
           <p class="hero__fine">Invite only · From {{price.yearlyPerMonth}} a month · <span class="hero__ask">No code? <a class="link" href="/contact/?topic=invite">Request one</a></span></p>
         </div>
@@ -33,9 +33,9 @@
           <!-- The checks a reviewer runs, ticked one after another before the stamp comes down (the sample is the CEO's
                real record). The avatar, the site's guide, inspects the card. All decoration: the copy says it in words. -->
           <ul class="hero__checks" aria-hidden="true">
-            <li style="--k:0"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l2.9 2.8 5.9-6"/></svg>ID matched to the account holder</li>
-            <li style="--k:1"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l2.9 2.8 5.9-6"/></svg>Business registry: Active</li>
-            <li style="--k:2"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l2.9 2.8 5.9-6"/></svg>Signed off by a reviewer</li>
+            <li style="--k:0"><span class="seal" aria-hidden="true"></span>ID matched to the account holder</li>
+            <li style="--k:1"><span class="seal" aria-hidden="true"></span>Business registry: Active</li>
+            <li style="--k:2"><span class="seal" aria-hidden="true"></span>Signed off by a reviewer</li>
           </ul>
           <span class="stk hero__av" data-sticker aria-hidden="true" style="--r:-5deg;--sd:1100ms"><img data-src="/stickers/av-magnifier.webp" width="419" height="475" alt="" decoding="async"><span class="bubble" style="--bx:58%;--by:-10%;--br:5deg;--tail-x:16%">Looks real to me.</span></span>
           <span class="stk hero__eyes" data-sticker aria-hidden="true" style="--r:9deg;--sd:1500ms"><img data-src="/stickers/st-eyes.webp" width="297" height="203" alt="" decoding="async"></span>
@@ -84,9 +84,9 @@
               <img src="/src/media/film-16x9-1440.webp" srcset="/src/media/film-16x9-960.webp 960w, /src/media/film-16x9-1440.webp 1440w, /src/media/film-16x9-1920.webp 1920w" sizes="(min-width: 1440px) 88vw, calc(100vw - 64px)" width="1920" height="1080" alt="" loading="lazy" decoding="async" data-fade>
             </picture>
           </div>
-          <button class="disc film__play" type="button" aria-label="Play the film, thirty seconds, with sound" data-film-play>
+          <button class="disc film__play" type="button" data-inview aria-label="Play the film, thirty seconds, with sound" data-film-play>
             <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="film-ring" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#film-ring" textLength="276" lengthAdjust="spacing">PLAY THE FILM · THIRTY SECONDS · SOUND ON ·</textPath></text></svg>
-            <span class="film__glyph" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5.6 3.4v9.2l7.2-4.6z"/></svg></span>
+            <span class="disc__word" aria-hidden="true">Play</span>
           </button>
         </figure>
       </div>
@@ -104,7 +104,7 @@
           <span class="seal seal--lg" role="img" aria-label="The Trulinq Verified seal"></span>
           <h3 id="doubt-card-title">What the stamp says</h3>
           <p>The Trulinq Verified stamp signals that an identity or business has completed our verification process. One clear standard, so you know who you’re dealing with.</p>
-          <a class="arrow-link" href="/trust/"><span>Read the Trust Centre</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></i></a>
+          <a class="arrow-link" href="/trust/"><span>Read the Trust Centre</span></a>
         </aside>
         <div class="doubt__pillars">
           <article class="doubt__pillar">
@@ -207,7 +207,7 @@
           </li>
         </ol>
         <div class="how__cta">
-          <a class="btn btn--primary btn--lg" href="/verify/"><span>Start your application</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></a>
+          <a class="btn btn--primary btn--lg" href="/verify/"><span>Start your application</span></a>
           <p class="how__cta-note">It takes a few minutes. No invitation code? <a class="link" href="/contact/?topic=invite">Request one</a>.</p>
         </div>
       </div>
@@ -221,7 +221,7 @@
             <h2 id="world-title" class="world__title display">Real people.<br><span class="hl">Real places.</span></h2>
             <p class="lead">Founders, owners and operators, each one checked against a real business. The stamp means the same thing in Hilo as it does in Honolulu or Toronto.</p>
             <div class="world__list" data-world-cards></div>
-            <a class="btn btn--ink" href="/directory/"><span>Browse the directory</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></a>
+            <a class="btn btn--ink" href="/directory/"><span>Browse the directory</span></a>
           </div>
           <figure class="world__globe" data-globe>
             <span class="stk world__av" data-sticker aria-hidden="true" style="--r:-5deg;--sd:500ms"><img src="/stickers/av-wave.webp" width="466" height="480" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:62%;--by:-8%;--br:5deg;--tail-x:14%">Aloha from Hilo!</span></span>
@@ -232,9 +232,9 @@
             </div>
             <figcaption class="world__caption" data-globe-caption>Members who list a city, pinned where they work.</figcaption>
           </figure>
-          <a class="disc world__disc" href="/verify/" aria-label="Get verified. A person reviews your application within {{review.businessDays}} business days.">
+          <a class="disc world__disc" data-inview href="/verify/" aria-label="Get verified. A person reviews your application within {{review.businessDays}} business days.">
         <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="disc-ring" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#disc-ring" textLength="276" lengthAdjust="spacing">GET VERIFIED · REVIEWED IN {{review.businessDays}} BUSINESS DAYS ·</textPath></text></svg>
-        <span class="disc__arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span>
+        <span class="disc__word" aria-hidden="true">Apply</span>
       </a>
         </div>
       </div>
@@ -330,13 +330,13 @@
           <h2 id="app-title" class="app__title display">Your trusted network, <span class="hl">always with you.</span></h2>
           <p class="lead app__lead">Meet verified entrepreneurs, view business trust scores and carry your Trulinq identity wherever business happens.</p>
           <ul class="app__points">
-            <li><span class="app__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Verified on the go</b>Your identity and trust score in one place.</span></li>
-            <li><span class="app__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span><b>Members only</b>A private network built around real people.</span></li>
+            <li><span class="app__num" aria-hidden="true">01</span><span><b>Verified on the go</b>Your identity and trust score in one place.</span></li>
+            <li><span class="app__num" aria-hidden="true">02</span><span><b>Members only</b>A private network built around real people.</span></li>
           </ul>
           <p class="app__fine">Mobile app coming soon. iPhone 18 Pro Max concept visual. Final app appearance may vary.</p>
         </div>
         <figure class="app__stage" data-app>
-          <span class="stk app__badge" data-sticker aria-hidden="true" style="--r:10deg;--sd:800ms"><img src="/stickers/st-badge.webp" width="285" height="266" alt="" loading="lazy" decoding="async"></span>
+          <span class="stk app__badge" data-sticker aria-hidden="true" style="--r:10deg;--sd:800ms"><img src="/stickers/st-idcard.webp" width="290" height="246" alt="" loading="lazy" decoding="async"></span>
           <div class="phone" role="img" aria-label="A concept of the Trulinq app on iPhone: a member’s verified profile and trust score, verified members to discover, the rooms, and your own stamp.">
             <span class="phone__key phone__key--action"></span><span class="phone__key phone__key--up"></span><span class="phone__key phone__key--down"></span><span class="phone__key phone__key--side"></span><span class="phone__key phone__key--camera"></span>
             <div class="phone__glass">
@@ -345,14 +345,13 @@
                 <div class="phone__status"><span>9:41</span><span class="phone__sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.2 5.6 8.8a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.4a6.8 6.8 0 0 1 9.6 0l-1.3 1.3a5 5 0 0 0-7 0z"/><path d="M.8 4a10.2 10.2 0 0 1 14.4 0l-1.3 1.3a8.4 8.4 0 0 0-11.8 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4.2v3.6c.8-.3 1.3-1 1.3-1.8s-.5-1.5-1.3-1.8z" opacity=".45"/></svg></span></div>
                 <div class="phone__bar">
                   <svg class="wordmark phone__logo" viewBox="0 0 176 40"><use href="#tq-mark-dark" x="1" y="1" width="38" height="38"/><use href="#tq-word" class="wordmark__word"/></svg>
-                  <span class="phone__bell"><svg viewBox="0 0 24 24"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg><i></i></span>
                 </div>
                 <div class="phone__views" data-phone-views></div>
                 <nav class="phone__tabs" data-phone-tabs>
-                  <button type="button" tabindex="-1" data-tab="home" class="is-active"><svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
-                  <button type="button" tabindex="-1" data-tab="discover"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.8 5.41a2 2 0 0 1-1.27 1.27L7.76 16.24l1.8-5.41a2 2 0 0 1 1.27-1.27z"/></svg>Discover</button>
-                  <button type="button" tabindex="-1" data-tab="rooms"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Rooms</button>
-                  <button type="button" tabindex="-1" data-tab="profile"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+                  <button type="button" tabindex="-1" data-tab="home" class="is-active">Home</button>
+                  <button type="button" tabindex="-1" data-tab="discover">Discover</button>
+                  <button type="button" tabindex="-1" data-tab="rooms">Rooms</button>
+                  <button type="button" tabindex="-1" data-tab="profile">Profile</button>
                 </nav>
                 <span class="phone__home"></span>
               </div>

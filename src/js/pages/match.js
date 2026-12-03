@@ -1,7 +1,7 @@
 import '../../styles/main.css';
 import '../../styles/pages/match.css';
 import { boot } from '../main.js';
-import { portrait, seal, esc, href, arrowIcon } from '../ui.js';
+import { portrait, seal, esc, href } from '../ui.js';
 import { loadMembers, INDUSTRIES } from '../data.js';
 
 /* Match reads only verified, public members (GET /api/members). */
@@ -54,7 +54,7 @@ function cardHTML(m) {
       ${role ? `<p class="mcard__role">${esc(role)}</p>` : ''}
       ${meta ? `<p class="mcard__meta">${esc(meta)}</p>` : ''}
       <dl class="mcard__lines"><div><dt>Offers</dt><dd data-offers>${line(m.offers)}</dd></div><div><dt>Looking for</dt><dd data-looking>${line(m.looking)}</dd></div></dl>
-      <a class="arrow-link" href="${href(`/members/${m.id}/`)}"><span>View ${esc(m.first || 'profile')}’s profile</span><i aria-hidden="true">${arrowIcon()}</i></a>
+      <a class="arrow-link" href="${href(`/members/${m.id}/`)}"><span>View ${esc(m.first || 'profile')}’s profile</span></a>
     </div>
   </article>`;
 }

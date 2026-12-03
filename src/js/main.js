@@ -11,7 +11,8 @@ import { initWow } from './wow.js';
 const html = document.documentElement;
 html.classList.remove('no-js');
 html.classList.add('js');
-export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('nomotion');
+/* still: the system asks for less motion, a ?nomotion review, or the reader switched Motion off (partials/head.html) */
+export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('nomotion') || document.documentElement.classList.contains('motion-off');
 export const isTouch = matchMedia('(hover: none), (pointer: coarse)').matches;
 if (reduced) html.classList.add('reduced-motion');
 

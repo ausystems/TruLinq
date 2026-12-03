@@ -25,6 +25,8 @@
     try {
       var d = document.documentElement, q = location.search;
       if (/[?&]nomotion(=|&|$)/.test(q) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      /* the reader's own Motion switch (footer and menu), remembered on this device: off means everything stands still */
+      try { if (localStorage.getItem('tq-motion') === 'off') { d.classList.add('motion-off'); return; } } catch (e) {}
       d.classList.add('anim');
       try { if (sessionStorage.getItem('tq-wipe') && sessionStorage.getItem('tq-intro')) d.classList.add('wipe-in'); } catch (e) {}
       if (/[?&]nointro(=|&|$)/.test(q)) return;

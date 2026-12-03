@@ -34,63 +34,33 @@
   .nav__actions { display: flex; align-items: center; gap: var(--s-2); margin-left: auto; }
   .nav__signin { display: none; align-items: center; height: 40px; padding: 0 14px; border-radius: var(--r-field); font-size: var(--fs-sm); font-weight: 500; color: var(--fg); transition: background var(--t-hover); }
   .nav__signin:hover { background: var(--hover-tint); }
-  .nav__burger { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-field); background: var(--surface-2); box-shadow: var(--sh-chip); transition: box-shadow var(--t-hover), transform var(--t-press); }
-  .nav__burger:active { transform: scale(.96); }
-  .nav__burger span { position: absolute; left: 14px; width: 16px; height: 1.5px; border-radius: 1px; background: var(--fg); }
-  .nav__burger span:first-child { top: 19px; }
-  .nav__burger span:last-child { top: 24.5px; width: 11px; }
-  /* Light or dark. On wide screens a pill: the sun and the moon at either end, and a blue knob that slides to the one in
-     use, its own icon turning from sun to moon on the way. On small screens a round button beside the menu, the icon
-     alone. It moves with a spring; the page itself changes under a circle that opens from the knob (src/js/main.js). */
-  .theme { position: relative; display: inline-grid; place-items: center; flex: none; height: 44px; border-radius: var(--r-round); -webkit-tap-highlight-color: transparent; }
-  .theme__track { position: relative; display: block; width: 64px; height: 34px; border-radius: var(--r-round); background: var(--surface-2); box-shadow: var(--sh-chip), inset 0 0 0 1px var(--line); transition: box-shadow var(--t-hover) var(--e-out); }
-  .theme:hover .theme__track { box-shadow: var(--sh-chip), inset 0 0 0 1px var(--line-3); }
-  .theme:focus-visible { outline: none; }
-  .theme:focus-visible .theme__track { outline: 2px solid var(--blue-ink); outline-offset: 3px; }
-  .theme__hint { position: absolute; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; fill: none; stroke: var(--fg-mute); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: opacity var(--t-state) var(--e-out); }
-  .theme__hint--sun { left: 9.5px; }
-  .theme__hint--moon { right: 9.5px; }
-  .theme__knob { position: absolute; top: 4px; left: 4px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #1464DC; color: #FFFFFF; box-shadow: 0 1px 2px rgba(10, 22, 51, .28), 0 6px 14px -6px rgba(20, 100, 220, .75); transition: transform 560ms var(--e-spring), box-shadow var(--t-hover) var(--e-out); }
-  .theme:hover .theme__knob { box-shadow: 0 1px 2px rgba(10, 22, 51, .28), 0 8px 18px -6px rgba(20, 100, 220, .9); }
-  .theme:active .theme__knob { width: 30px; transition: transform 560ms var(--e-spring), width 160ms var(--e-out); }
-  .theme__icon { width: 16px; height: 16px; overflow: visible; }
-  /* sizes inside the icon are in its own units (percentages of its shapes), so they scale with it on any screen */
-  .theme__core { fill: currentColor; transform-box: fill-box; transform-origin: center; transform: scale(.52); transition: transform 560ms var(--e-spring); }
-  .theme__cut { transform-box: fill-box; transform: translate(72%, -72%); transition: transform 560ms var(--e-out); }
-  .theme__rays { fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; transform-box: fill-box; transform-origin: center; transition: transform 560ms var(--e-spring), opacity 320ms var(--e-out); }
-  :root[data-theme="dark"] .theme__knob { transform: translateX(30px); }
-  :root[data-theme="dark"] .theme:active .theme__knob { transform: translateX(26px); }
-  :root[data-theme="dark"] .theme__core { transform: none; }
-  :root[data-theme="dark"] .theme__cut { transform: none; }
-  :root[data-theme="dark"] .theme__rays { opacity: 0; transform: rotate(-60deg) scale(.35); }
-  :root[data-theme="dark"] .theme__hint--moon, :root:not([data-theme="dark"]) .theme__hint--sun { opacity: 0; }
-  @media (max-width: 1023px) {
-    .theme { width: 44px; border-radius: var(--r-field); background: var(--surface-2); box-shadow: var(--sh-chip); transition: transform var(--t-press); }
-    .theme:active { transform: scale(.96); }
-    .theme__track { width: 100%; height: 100%; background: none; box-shadow: none; }
-    .theme:hover .theme__track { box-shadow: none; }
-    .theme__hint { display: none; }
-    .theme__knob, :root[data-theme="dark"] .theme__knob, :root[data-theme="dark"] .theme:active .theme__knob { inset: 0; width: 100%; height: 100%; margin: auto; background: none; color: var(--fg); box-shadow: none; transform: none; }
-    .theme:hover .theme__knob { box-shadow: none; }
-    .theme__icon { width: 18px; height: 18px; }
-    .theme:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 3px; }
-    .theme:focus-visible .theme__track { outline: none; }
-  }
-  @media (min-width: 1024px) { .nav__links { display: flex; } .nav__signin { display: inline-flex; } .nav__burger { display: none; } .nav__actions { margin-left: 0; } }
+  /* the menu opens from a word, never a burger */
+  .nav__menu-btn { display: inline-flex; align-items: center; flex: none; height: 40px; padding: 0 14px; border-radius: var(--r-field); background: var(--surface-2); box-shadow: var(--sh-chip), inset 0 0 0 1px var(--line); font-size: var(--fs-sm); font-weight: 500; letter-spacing: -.01em; color: var(--fg); transition: background var(--t-hover), transform var(--t-press); -webkit-tap-highlight-color: transparent; }
+  .nav__menu-btn:hover { background: var(--hover-tint); }
+  .nav__menu-btn:active { transform: scale(.97); }
+  .nav__menu-btn:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 3px; }
+  /* Light or dark, in words. The mode in use is written in ink with a short blue rule under it; the other waits in grey
+     and darkens under the pointer. The page itself changes under a circle that opens from the switch (src/js/main.js).
+     Under 1024px the switch lives in the menu. */
+  .theme { position: relative; display: inline-flex; align-items: center; flex: none; height: 40px; padding: 0 2px; border-radius: var(--r-field); font-size: var(--fs-sm); font-weight: 500; letter-spacing: -.01em; -webkit-tap-highlight-color: transparent; }
+  .theme__opt { position: relative; padding: 0 8px; line-height: 40px; color: var(--fg-mute); transition: color var(--t-hover) var(--e-out); }
+  .theme__opt::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 8px; height: 2px; border-radius: 1px; background: var(--blue-ink); opacity: 0; transition: opacity var(--t-hover) var(--e-out); }
+  :root:not([data-theme="dark"]) .theme__opt--light, :root[data-theme="dark"] .theme__opt--dark { color: var(--fg); }
+  :root:not([data-theme="dark"]) .theme__opt--light::after, :root[data-theme="dark"] .theme__opt--dark::after { opacity: 1; }
+  @media (hover: hover) { :root:not([data-theme="dark"]) .theme:hover .theme__opt--dark, :root[data-theme="dark"] .theme:hover .theme__opt--light { color: var(--fg-soft); } }
+  .theme:active .theme__opt { opacity: .8; }
+  .theme:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
+  @media (max-width: 1023px) { .nav__actions .theme { display: none; } }
+  @media (min-width: 1024px) { .nav__links { display: flex; } .nav__signin { display: inline-flex; } .nav__menu-btn { display: none; } .nav__actions { margin-left: 0; } }
   @media (max-width: 1023px) { .nav__bar { gap: var(--s-4); } }
   /* the narrowest desktop widths: the links draw a little closer so the switch, Sign in and the button all fit */
   @media (min-width: 1024px) and (max-width: 1180px) { .nav__bar { gap: 20px; } .nav__links { gap: 0; } .nav__links a { padding: 0 9px; } }
   @media (min-width: 1024px) and (max-width: 1099px) { .nav__bar { gap: 16px; } .nav__links a { padding: 0 7px; font-size: .875rem; } }
-  /* the logo never gives way: on phones the button sheds its disc, then the bar tightens around the round controls, and
-     on the narrowest the button leaves for the menu (and the hero), so the theme switch and the menu always fit */
-  @media (max-width: 428px) { .nav__actions .btn { padding: 0 14px; } .nav__actions .btn .btn__icon { display: none; } }
-  @media (max-width: 395px) {
-    .nav__bar { gap: 12px; } .nav__actions { gap: 6px; }
-    .theme, .nav__burger { width: 40px; height: 40px; }
-    .nav__burger span { left: 12px; } .nav__burger span:first-child { top: 17px; } .nav__burger span:last-child { top: 22.5px; }
-  }
+  /* the logo never gives way: on phones the bar tightens around the two controls, and on the narrowest the button
+     leaves for the menu (and the hero), so the menu always fits */
+  @media (max-width: 395px) { .nav__bar { gap: 12px; } .nav__actions { gap: 6px; } .nav__menu-btn { padding: 0 12px; } }
   @media (max-width: 379px) { .nav__actions .btn { height: 36px; padding: 0 12px; font-size: .8125rem; } }
-  @media (max-width: 372px) { .nav__actions .btn { display: none; } }
+  @media (max-width: 339px) { .nav__actions .btn { display: none; } }
 
   /* The menu is a passport opened over the page: a navy cover, a paper sheet, the destinations written large.
      It is a dialog: its own close button, trapped focus, the page behind it locked. */
@@ -100,10 +70,10 @@
   .menu__sheet { display: grid; grid-template-rows: auto 1fr auto; min-height: 0; border-radius: var(--r-sheet); background: var(--surface-2); overflow-y: auto; transform: translateY(14px); transition: transform 420ms var(--e-out); }
   .menu.is-open .menu__sheet { transform: none; }
   .menu__head { height: var(--nav-h); padding: 0 clamp(16px, 4vw, 28px); display: flex; align-items: center; justify-content: space-between; }
-  .menu__close { position: relative; width: 44px; height: 44px; border-radius: var(--r-field); background: var(--ice); transition: background var(--t-hover); }
+  .menu__close { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: var(--r-field); background: var(--ice); color: var(--blue-ink); font-size: var(--fs-sm); font-weight: 500; letter-spacing: -.01em; transition: background var(--t-hover), transform var(--t-press); }
   .menu__close:hover { background: var(--ice-3); }
-  .menu__close::before, .menu__close::after { content: ""; position: absolute; left: 14px; top: 21.25px; width: 16px; height: 1.5px; border-radius: 1px; background: var(--blue-ink); transform: rotate(45deg); }
-  .menu__close::after { transform: rotate(-45deg); }
+  .menu__close:active { transform: scale(.97); }
+  .menu__close:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 3px; }
   .menu__links { align-self: start; padding: 8px clamp(16px, 4vw, 28px) 24px; display: grid; }
   .menu__links a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.25rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; color: var(--fg); }
   .menu__links a[aria-current] span { color: var(--blue-ink); }
@@ -111,44 +81,38 @@
   .menu__links em { font-style: normal; font-size: var(--fs-meta); font-weight: 400; letter-spacing: -.005em; color: var(--fg-soft); text-align: right; }
   .menu__foot { padding: 0 clamp(16px, 4vw, 28px) clamp(16px, 4vw, 28px); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
   .menu__foot .btn { justify-content: center; }
+  .menu__prefs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+  .menu__pref { display: inline-flex; align-items: center; gap: 2px; font-size: var(--fs-sm); color: var(--fg-soft); }
+  .menu__pref:last-child .theme { margin-right: -8px; }
   @media (max-width: 380px) { .menu__links em { display: none; } }
   @media (max-height: 640px) { .menu__links a { padding: 8px 0; font-size: 1.5rem; } .menu__links em { display: none; } }
 
   /* ── Buttons ─────────────────────────────────────────────────────
-     A label and, when it goes somewhere, a small disc carrying the arrow. Primary acts, ink commits, tint offers,
-     ghost is quiet; text links (.arrow-link) navigate. Near-square rectangles, never pills. */
-  .btn { --btn-bg: var(--fg); --btn-fg: var(--on-fg); --btn-ring: transparent; --dot-bg: color-mix(in srgb, var(--btn-fg) 16%, transparent); --dot-fg: currentColor; --dot-bg-hover: var(--btn-fg); --dot-fg-hover: var(--btn-bg);
-    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 48px; padding: 0 20px; border-radius: var(--r-field); background: var(--btn-bg); color: var(--btn-fg); box-shadow: inset 0 0 0 1px var(--btn-ring); font-size: var(--fs-sm); font-weight: 500; letter-spacing: -.012em; line-height: 1; white-space: nowrap; text-decoration: none; transition: background-color var(--t-hover) var(--e-out), box-shadow var(--t-hover) var(--e-out), color var(--t-hover), transform var(--t-press) var(--e-out); -webkit-tap-highlight-color: transparent; }
-  .btn:has(.btn__icon) { padding-right: 12px; }
+     A label and nothing else: what it does, in words. Primary acts, ink commits, tint offers, ghost is quiet; text links
+     (.arrow-link) navigate. Near-square rectangles, never pills. Under the pointer only the colour deepens; nothing
+     moves. A press gives a little. */
+  .btn { --btn-bg: var(--fg); --btn-fg: var(--on-fg); --btn-ring: transparent;
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 48px; padding: 0 22px; border-radius: var(--r-field); background: var(--btn-bg); color: var(--btn-fg); box-shadow: inset 0 0 0 1px var(--btn-ring); font-size: var(--fs-sm); font-weight: 500; letter-spacing: -.012em; line-height: 1; white-space: nowrap; text-decoration: none; transition: background-color var(--t-hover) var(--e-out), box-shadow var(--t-hover) var(--e-out), color var(--t-hover), transform var(--t-press) var(--e-out); -webkit-tap-highlight-color: transparent; }
   .btn:active:not(:disabled) { transform: translateY(1px) scale(.99); }
   .btn:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 3px; }
-  .btn__icon { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: var(--r-tag); background: var(--dot-bg); color: var(--dot-fg); transition: background-color var(--t-state) var(--e-out), color var(--t-state) var(--e-out), transform var(--t-state) var(--e-out); }
-  .btn__icon svg, .btn .icon { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--t-state) var(--e-out); }
-  .btn:hover .btn__icon { background: var(--dot-bg-hover); color: var(--dot-fg-hover); }
-  .btn:hover .btn__icon svg { transform: translateX(1.5px); }
   /* the primary blue is literal: in deep panels --blue-ink is re-tuned for text, and a light button would lose its label */
-  .btn--primary { --btn-bg: #1464DC; --btn-fg: #FFFFFF; --dot-fg-hover: #1464DC; }
-  .btn--primary:hover { --btn-bg: #0F55C0; --dot-fg-hover: #0F55C0; }
-  .btn--ink { --btn-bg: var(--fg); --btn-fg: var(--on-fg); --dot-fg-hover: var(--fg); }
+  .btn--primary { --btn-bg: #1464DC; --btn-fg: #FFFFFF; }
+  .btn--primary:hover { --btn-bg: #0F55C0; }
+  .btn--ink { --btn-bg: var(--fg); --btn-fg: var(--on-fg); }
   .btn--ink:hover { --btn-bg: var(--fg-2); }
-  .btn--tint { --btn-bg: var(--ice); --btn-fg: var(--blue-ink); --dot-bg: var(--paper); --dot-bg-hover: var(--blue-ink); --dot-fg-hover: var(--paper); }
+  .btn--tint { --btn-bg: var(--ice); --btn-fg: var(--blue-ink); }
   .btn--tint:hover { --btn-bg: var(--ice-3); }
-  .btn--ghost { --btn-bg: transparent; --btn-fg: var(--fg); --btn-ring: var(--line-2); --dot-bg: var(--surface-3); --dot-bg-hover: var(--fg); --dot-fg-hover: var(--on-fg); }
+  .btn--ghost { --btn-bg: transparent; --btn-fg: var(--fg); --btn-ring: var(--line-2); }
   .btn--ghost:hover { --btn-ring: var(--line-3); --btn-bg: var(--hover-tint); }
-  .btn--white { --btn-bg: #FFFFFF; --btn-fg: #1464DC; --dot-bg: #E6EFFD; --dot-bg-hover: #1464DC; --dot-fg-hover: #FFFFFF; }
-  .btn--white:hover { --btn-bg: #F1F6FE; }
-  .btn--ghost-light { --btn-bg: transparent; --btn-fg: #FFFFFF; --btn-ring: rgba(255, 255, 255, .5); --dot-bg: rgba(255, 255, 255, .16); --dot-bg-hover: #FFFFFF; --dot-fg-hover: var(--blue-desk); }
-  .btn--ghost-light:hover { --btn-ring: rgba(255, 255, 255, .9); --btn-bg: rgba(255, 255, 255, .06); }
+  .btn--white { --btn-bg: #FFFFFF; --btn-fg: #1464DC; }
+  .btn--white:hover { --btn-bg: #E6EFFD; }
+  .btn--ghost-light { --btn-bg: transparent; --btn-fg: #FFFFFF; --btn-ring: rgba(255, 255, 255, .5); }
+  .btn--ghost-light:hover { --btn-ring: rgba(255, 255, 255, .9); --btn-bg: rgba(255, 255, 255, .08); }
   .btn--danger { --btn-bg: transparent; --btn-fg: var(--danger); --btn-ring: color-mix(in srgb, var(--danger) 35%, transparent); }
   .btn--danger:hover { --btn-bg: var(--danger-soft); }
-  .btn--sm { height: 38px; padding: 0 14px; font-size: .875rem; gap: 10px; }
-  .btn--sm:has(.btn__icon) { padding-right: 8px; }
-  .btn--sm .btn__icon { width: 22px; height: 22px; }
-  .btn--sm .btn__icon svg { width: 11px; height: 11px; }
-  .btn--lg { height: 56px; padding: 0 24px; font-size: 1rem; gap: 14px; }
-  .btn--lg:has(.btn__icon) { padding-right: 14px; }
-  .btn--lg .btn__icon { width: 30px; height: 30px; }
-  .btn--block { width: 100%; justify-content: space-between; }
+  .btn--sm { height: 38px; padding: 0 16px; font-size: .875rem; gap: 10px; }
+  .btn--lg { height: 56px; padding: 0 28px; font-size: 1rem; gap: 14px; }
+  .btn--block { width: 100%; justify-content: center; }
   .btn:disabled, .btn.is-disabled { opacity: .45; cursor: not-allowed; }
   .btn.is-busy { color: transparent; cursor: progress; opacity: 1; }
   .btn.is-busy > * { visibility: hidden; }
@@ -156,12 +120,9 @@
   .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* Text links that go somewhere: blue ink and a chevron that leans toward the destination */
+  /* Text links that go somewhere: blue ink over a faint rule that inks in fully under the pointer. Words only. */
   .arrow-link { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: var(--fs-sm); font-weight: 500; letter-spacing: -.01em; color: var(--blue-ink); text-decoration: none; border-radius: 4px; }
-  .arrow-link i, .arrow-link .icon { display: grid; place-items: center; width: 14px; height: 14px; transition: transform var(--t-state) var(--e-out); }
-  .arrow-link svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .arrow-link:hover i, .arrow-link:hover .icon { transform: translateX(3px); }
-  .arrow-link span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; text-decoration-color: transparent; transition: text-decoration-color var(--t-hover); }
+  .arrow-link span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .28em; text-decoration-color: color-mix(in srgb, currentColor 32%, transparent); transition: text-decoration-color var(--t-hover); }
   .arrow-link:hover span { text-decoration-color: currentColor; }
   .arrow-link--lg { font-size: 1.0625rem; }
 
@@ -176,17 +137,17 @@
   /* Chips: labels you can pick up. White tabs on the desk; pressed means applied, and applied is blue. */
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: var(--r-pill); background: var(--surface-2); box-shadow: var(--sh-chip), inset 0 0 0 1px var(--line); font-size: .875rem; font-weight: 450; letter-spacing: -.01em; color: var(--fg); white-space: nowrap; transition: background var(--t-hover), box-shadow var(--t-hover), color var(--t-hover), transform var(--t-state) var(--e-out); }
-  .chip:hover { box-shadow: 0 1px 1px rgba(10, 22, 51, .05), 0 10px 20px -10px rgba(10, 22, 51, .28), inset 0 0 0 1px var(--line-2); transform: translateY(-1px); }
+  .chip:hover { box-shadow: var(--sh-chip), inset 0 0 0 1px var(--line-3); }
   .chip[aria-pressed="true"], .chip--blue { background: #1464DC; color: #FFFFFF; box-shadow: 0 10px 22px -12px rgba(20, 100, 220, .8); }
   .chip--blue:hover { background: #0F55C0; box-shadow: 0 14px 26px -12px rgba(20, 100, 220, .85); }
   .chip small { font-family: var(--f-mono); font-size: .75rem; font-weight: 500; color: var(--fg-mute); }
   .chip[aria-pressed="true"] small { color: inherit; }
 
-  /* The scattered chip board: tabs dropped on the desk, each at its own small angle. Picking one up straightens it. */
+  /* The scattered chip board: tabs dropped on the desk, each at its own small angle. Choosing one straightens it. */
   .scatter { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 12px; }
   .scatter > li { display: flex; }
   .scatter .chip { min-height: 50px; padding: 0 22px; font-size: 1.0625rem; transform: rotate(var(--tilt, 0deg)); }
-  .scatter .chip:hover, .scatter .chip:focus-visible { transform: rotate(0deg) translateY(-2px); }
+  .scatter .chip[aria-pressed="true"] { transform: none; }
   .scatter > li:nth-child(6n+1) { --tilt: -2.5deg; } .scatter > li:nth-child(6n+2) { --tilt: 1.5deg; } .scatter > li:nth-child(6n+3) { --tilt: -1deg; }
   .scatter > li:nth-child(6n+4) { --tilt: 2.5deg; } .scatter > li:nth-child(6n+5) { --tilt: -1.5deg; } .scatter > li:nth-child(6n) { --tilt: 1deg; }
   @media (max-width: 560px) { .scatter { gap: 10px 8px; } .scatter .chip { min-height: 44px; padding: 0 16px; font-size: .9375rem; } }
@@ -223,16 +184,17 @@
   .verified-mark .seal { --seal-size: 18px; }
   .verified-mark time { color: var(--fg-soft); font-weight: 400; }
 
-  /* The disc: a call to apply, pressed into the page like the seal it leads to. Its legend turns a little when it is
-     about to be used. */
-  .disc { --disc: clamp(116px, 9vw + 40px, 150px); position: relative; display: grid; place-items: center; width: var(--disc); height: var(--disc); border-radius: 50%; background: radial-gradient(120% 120% at 30% 20%, #2370E8 0%, #1464DC 55%, #0F55C0 100%); color: #FFFFFF; box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 18px 36px -16px rgba(20, 100, 220, .75); transition: transform var(--t-state) var(--e-out), box-shadow var(--t-state) var(--e-out); -webkit-tap-highlight-color: transparent; }
-  .disc svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: transform 1.2s var(--e-out); }
+  /* The disc: a call to act, pressed into the page like the seal it leads to. Flat brand blue, its legend running round
+     the rim and one word at its heart. The legend turns a third of the way into place as the disc arrives on screen
+     (src/js/wow.js), and the colour deepens under the pointer; nothing follows the pointer. */
+  .disc { --disc: clamp(116px, 9vw + 40px, 150px); position: relative; display: grid; place-items: center; width: var(--disc); height: var(--disc); border-radius: 50%; background: #1464DC; color: #FFFFFF; box-shadow: 0 16px 30px -18px rgba(4, 16, 46, .55); transition: background-color var(--t-hover) var(--e-out), transform var(--t-press) var(--e-out); -webkit-tap-highlight-color: transparent; }
+  .disc svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  html.anim .disc > svg { rotate: -120deg; }
+  html.anim .disc.is-in > svg { rotate: 0deg; transition: rotate 1.6s var(--e-out) .15s; }
   .disc text { font-family: var(--f-sans); font-size: 9.2px; font-weight: 600; letter-spacing: 1.6px; fill: #FFFFFF; }
-  .disc__arrow { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #1464DC; transition: transform var(--t-state) var(--e-out); }
-  .disc__arrow svg { position: static; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .disc:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 24px 44px -18px rgba(20, 100, 220, .85); }
-  .disc:hover > svg { transform: rotate(40deg); }
-  .disc:hover .disc__arrow { transform: rotate(-45deg); }
+  .disc__word { display: grid; place-items: center; min-width: 52px; height: 52px; padding: 0 8px; border-radius: 50%; background: #FFFFFF; color: #1464DC; font-size: .8125rem; font-weight: 600; letter-spacing: -.01em; }
+  .disc:hover { background: #0F55C0; }
+  .disc:active { transform: scale(.98); }
   .disc:focus-visible { outline: 2px solid #1464DC; outline-offset: 4px; }
 
   /* ── Small shared marks ──────────────────────────────────────── */

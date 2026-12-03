@@ -24,26 +24,19 @@
   /* ── Numbers count up with steady digits ───────────────────────────────────────────────────────────────────── */
   [data-countup] { font-variant-numeric: tabular-nums; }
 
-  /* ── Buttons roll their label up and the same words roll in from below ─────────────────────────────────────── */
-  .roll { display: inline-grid; overflow: clip; padding-block: .16em; margin-block: -.16em; }
-  .roll__t { position: relative; display: block; white-space: nowrap; transition: translate .5s var(--ease-x); }
-  @supports (content: "a" / "b") {
-    .roll__t::after { content: attr(data-t) / ""; position: absolute; left: 0; top: calc(100% + .32em); white-space: nowrap; }
-    @media (hover: hover) { .btn:hover .roll__t, .btn:focus-visible .roll__t { translate: 0 calc(-100% - .32em); } }
-  }
+  /* ── Loops rest off screen (wow.js marks .is-off) and stop when the reader switches Motion off ────────────── */
+  .tape.is-off .tape__run, .stk.is-off > img, html.motion-off .tape__run, html.motion-off .stk > img { animation-play-state: paused; }
 
-  /* ── Footer links roll their letters, one after another ───────────────────────────────────────────────────── */
-  .lroll__in { display: inline-flex; overflow: clip; padding-block: .14em; margin-block: -.14em; vertical-align: bottom; }
-  .lroll .ch { position: relative; display: inline-block; white-space: pre; transition: translate .46s var(--ease-x) calc(var(--i) * 16ms); }
-  @supports (content: "a" / "b") {
-    .lroll .ch::after { content: attr(data-c) / ""; position: absolute; left: 0; top: calc(100% + .28em); }
-    @media (hover: hover) { .lroll:hover .ch, .lroll:focus-visible .ch { translate: 0 calc(-100% - .28em); } }
-  }
+  /* ── The Motion switch: the same words-and-rule switch as Light and Dark ─────────────────────────────────── */
+  .motion-switch { display: inline-flex; align-items: center; gap: 4px; }
+  :root:not(.motion-off) .motion__on, :root.motion-off .motion__off { color: var(--fg); }
+  :root:not(.motion-off) .motion__on::after, :root.motion-off .motion__off::after { opacity: 1; }
+  @media (hover: hover) { :root:not(.motion-off) .motion:hover .motion__off, :root.motion-off .motion:hover .motion__on { color: var(--fg-soft); } }
+  @media (prefers-reduced-motion: reduce) { .motion-switch { display: none !important; } }
 
   /* ── Stickers: the avatar and his props, die-cut, landing with an overshoot and then floating ─────────────── */
-  .stk { position: relative; display: block; width: var(--sw, 220px); rotate: var(--r, 0deg); transition: rotate .45s var(--ease-pop), scale .45s var(--ease-pop); -webkit-tap-highlight-color: transparent; }
+  .stk { position: relative; display: block; width: var(--sw, 220px); rotate: var(--r, 0deg); -webkit-tap-highlight-color: transparent; }
   .stk > img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 12px 14px rgba(4, 16, 46, .2)); }
-  @media (hover: hover) { .stk:hover { rotate: calc(var(--r, 0deg) + 5deg); scale: 1.04; } }
   html.anim .stk[data-sticker] > img { opacity: 0; scale: 1.28; rotate: -14deg; animation: stk-safety 0s linear 3s forwards; }
   html.anim .stk.is-in > img { opacity: 1; scale: 1; rotate: 0deg; animation: stk-land .62s var(--ease-pop) var(--sd, 0ms) both, stk-bob 3.6s ease-in-out calc(var(--sd, 0ms) + .62s) infinite; }
   html.anim .stk.is-in.is-poked > img { animation: stk-poke .62s var(--ease-pop), stk-bob 3.6s ease-in-out .62s infinite; }
@@ -90,13 +83,13 @@
 
   /* ── The menu: a full-screen navy sheet, its links rising one after another ───────────────────────────────── */
   .menu__sheet { background: var(--ink-navy); }
-  .menu__sheet .menu__close { background: rgba(127, 203, 255, .16); }
+  .menu__sheet .menu__close { background: rgba(127, 203, 255, .16); color: #FFFFFF; }
   .menu__sheet .menu__close:hover { background: rgba(127, 203, 255, .26); }
-  .menu__sheet .menu__close::before, .menu__sheet .menu__close::after { background: #FFFFFF; }
   .menu__links a { font-size: clamp(2rem, 1.1rem + 3.6vw, 3.25rem); }
-  html.anim .menu__links a, html.anim .menu__foot .btn { opacity: 0; translate: 0 26px; }
-  html.anim .menu.is-open .menu__links a, html.anim .menu.is-open .menu__foot .btn { opacity: 1; translate: 0 0; transition: opacity .5s var(--ease-x) calc(110ms + var(--i, 0) * 42ms), translate .72s var(--ease-x) calc(110ms + var(--i, 0) * 42ms); }
-  .menu__av { position: absolute; right: clamp(12px, 4vw, 28px); bottom: calc(clamp(96px, 16vh, 140px) + env(safe-area-inset-bottom, 0px)); --sw: clamp(92px, 26vw, 150px); --r: 6deg; pointer-events: none; }
+  html.anim .menu__links a, html.anim .menu__foot .btn, html.anim .menu__prefs { opacity: 0; translate: 0 26px; }
+  html.anim .menu.is-open .menu__links a, html.anim .menu.is-open .menu__foot .btn, html.anim .menu.is-open .menu__prefs { opacity: 1; translate: 0 0; transition: opacity .5s var(--ease-x) calc(110ms + var(--i, 0) * 42ms), translate .72s var(--ease-x) calc(110ms + var(--i, 0) * 42ms); }
+  .menu__head { position: relative; }
+  .menu__av { position: absolute; right: calc(clamp(16px, 4vw, 28px) + 84px); bottom: -14px; --sw: clamp(62px, 17vw, 84px); --r: 6deg; pointer-events: none; }
   html.anim .menu:not(.is-open) .menu__av > img { opacity: 0; scale: .6; rotate: -16deg; }
   html.anim .menu.is-open .menu__av > img { opacity: 1; scale: 1; rotate: 0deg; transition: opacity .3s .38s, scale .6s var(--ease-pop) .38s, rotate .6s var(--ease-pop) .38s; }
   @media (max-height: 640px) { .menu__av { display: none; } }

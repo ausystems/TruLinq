@@ -48,14 +48,12 @@
 
   /* Documents */
   .docs { display: grid; border-top: 1px solid var(--line-2); }
-  .doc { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .doc__icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--ice); }
-  .doc__icon svg { width: 19px; height: 19px; fill: none; stroke: var(--blue-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .doc { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
   .doc__body { display: grid; gap: 2px; min-width: 0; }
   .doc__body b { font-weight: 500; }
   .doc__body span { font-size: var(--fs-meta); color: var(--fg-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .doc__date { font-family: var(--f-mono); font-size: var(--fs-micro); color: var(--fg-soft); white-space: nowrap; }
-  @media (max-width: 640px) { .doc { grid-template-columns: 40px minmax(0, 1fr); } .doc .tag, .doc__date { grid-column: 2; justify-self: start; } }
+  @media (max-width: 640px) { .doc { grid-template-columns: minmax(0, 1fr) auto; } .doc__date { grid-column: 1 / -1; justify-self: start; } }
 
   /* Activity */
   .drec__activity { display: grid; gap: 32px; }

@@ -8,7 +8,7 @@
       <p class="footer__place"><b>Made in {{site.place}}</b><span>Reviewed by people, not models</span></p>
       <div class="footer__pitch">
         <p>A trusted network for entrepreneurs, built around verified identities and verified businesses.</p>
-        <a class="btn btn--primary" href="/verify/"><span>Get verified</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></a>
+        <a class="btn btn--primary" href="/verify/"><span>Get verified</span></a>
       </div>
     </div>
     <div class="footer__mid">
@@ -60,6 +60,13 @@
     </div>
     <div class="footer__bottom">
       <p>© {{year}} Trulinq</p>
+      <div class="motion-switch">
+        <span id="motion-label-foot">Motion</span>
+        <button class="theme motion" type="button" role="switch" aria-checked="true" aria-labelledby="motion-label-foot" data-motion-toggle>
+          <span class="theme__opt motion__on" aria-hidden="true">On</span>
+          <span class="theme__opt motion__off" aria-hidden="true">Off</span>
+        </button>
+      </div>
       <div class="footer__legal">
         <a href="/terms/">Terms</a>
         <a href="/privacy/">Privacy</a>

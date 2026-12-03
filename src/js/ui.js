@@ -147,6 +147,3 @@ export function postHTML(p, author) {
   </article>`;
 }
 
-export function arrowIcon() {
-  return `<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg>`;
-}
