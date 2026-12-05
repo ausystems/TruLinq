@@ -90,4 +90,5 @@
   html.anim .anatomy__pillars > li:nth-child(1) { transition-delay: .55s; } html.anim .anatomy__pillars > li:nth-child(2) { transition-delay: .7s; }
   html.anim .anatomy__pillars > li:nth-child(3) { transition-delay: .85s; } html.anim .anatomy__pillars > li:nth-child(4) { transition-delay: 1s; }
   html.anim .anatomy:not(.is-in) .anatomy__pillars > li { opacity: 0; translate: 0 26px; }
+  .anatomy__more { justify-self: start; margin-top: 4px; }
 }

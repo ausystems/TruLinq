@@ -700,13 +700,13 @@ function simulator(m, gauge) {
     say.textContent = isReal ? `${(m.name || '').split(' ')[0]}’s real record.` : 'An example. A real score is set by the record.';
     reset.hidden = isReal;
     const score = scoreOf(now), g = gradeOf(score);
-    section.classList.toggle('is-aa', g.grade === 'AA');
+    section.classList.toggle('is-aa', /^AA/.test(g.grade)); // the top two grades
     live.textContent = `${isReal ? 'Real record' : 'Example'}: ${score}, grade ${g.grade}.`;
     gauge.to(now);
   };
   chips.forEach((c, i) => c.addEventListener('click', () => { now[i] = now[i] > 0 ? 0 : FACTORS[i].max; paint(); }));
   reset.addEventListener('click', () => { real.forEach((v, i) => (now[i] = v)); paint(); chips[0].focus(); });
-  section.classList.toggle('is-aa', gradeOf(scoreOf(now)).grade === 'AA');
+  section.classList.toggle('is-aa', /^AA/.test(gradeOf(scoreOf(now)).grade));
 }
 
 /* ── Quotes read themselves: each word inks in after the one before, once ─────────────────────────────────────── */

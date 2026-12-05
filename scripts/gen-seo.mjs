@@ -10,6 +10,7 @@ import { join } from 'node:path';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const { SITE } = await import(join(root, 'src/data/site.js'));
 const { MEMBERS } = await import(join(root, 'src/data/members.js'));
+const { ROOMS } = await import(join(root, 'src/data/rooms.js'));
 const { ARTICLES, BLOG, articlePath, plainTitle } = await import(join(root, 'src/data/blog.js'));
 const { fillShared } = await import(join(root, 'src/build/tokens.js'));
 const { esc } = await import(join(root, 'src/js/html.js'));
@@ -37,10 +38,16 @@ const PAGES = [
   ['/contact/', ['contact/index.html']],
   ['/privacy/', ['privacy/index.html', 'src/data/legal.js']],
   ['/terms/', ['terms/index.html', 'src/data/legal.js']],
-  ['/podcast/', ['podcast/index.html', 'src/data/podcast.js']]
+  ['/podcast/', ['podcast/index.html', 'src/data/podcast.js']],
+  ['/protect/', ['protect/index.html']],
+  ['/score-demo/', ['score-demo/index.html']],
+  ['/identity-demo/', ['identity-demo/index.html']],
+  ['/profile-sample/', ['profile-sample/index.html']]
+  /* the score samples, the walkthrough and the live profile are added as their pages land */
 ];
 const entries = [
   ...PAGES.map(([path, files]) => ({ path, lastmod: lastChanged(files) })),
+  ...ROOMS.map((r) => ({ path: `/rooms/${r.slug}/`, lastmod: lastChanged(['rooms/index.html', 'src/data/rooms.js', 'scripts/gen-rooms.mjs']) })),
   { path: BLOG.path, lastmod: newest([lastChanged(['blog/index.html']), ...ARTICLES.map((a) => a.modified)]) },
   ...ARTICLES.map((a) => ({ path: articlePath(a), lastmod: a.modified, images: [`${articlePath(a)}og.png`] })),
   ...MEMBERS.map((m) => ({ path: `/members/${m.id}/`, lastmod: lastChanged(['src/data/members.js', 'templates/member.html']), images: m.photo ? [`${m.photo}-960.webp`] : [] }))
@@ -91,7 +98,7 @@ const describe = (file) => {
   const html = readFileSync(join(root, file), 'utf8');
   return fillShared((/<meta name="description" content="([^"]*)"/.exec(html) || [])[1] || '').replace(/&amp;/g, '&').replace(/&#39;/g, '\'').replace(/&quot;/g, '"');
 };
-const NAMES = { '/': 'Home', '/directory/': 'Directory', '/match/': 'Match', '/rooms/': 'Rooms', '/feed/': 'Feed', '/verify/': 'Get verified', '/pricing/': 'Pricing', '/trust/': 'Trust Centre', '/contact/': 'Contact', '/privacy/': 'Privacy policy', '/terms/': 'Terms of service', '/podcast/': 'The PEMF Podcast' };
+const NAMES = { '/': 'Home', '/directory/': 'Directory', '/match/': 'Match', '/rooms/': 'Rooms', '/feed/': 'Feed', '/verify/': 'Get verified', '/pricing/': 'Pricing', '/trust/': 'Trust Centre', '/contact/': 'Contact', '/privacy/': 'Privacy policy', '/terms/': 'Terms of service', '/podcast/': 'The PEMF Podcast', '/protect/': 'Protection Studio', '/score-demo/': 'Trulinq Score samples', '/identity-demo/': 'Verification walkthrough', '/profile-sample/': 'A live profile' };
 const llms = `# ${SITE.name}
 
 > ${SITE.name} is a network for entrepreneurs in which a person checks the identity and the business behind every member before the Trulinq Verified stamp appears on their profile. Made in ${SITE.place}.

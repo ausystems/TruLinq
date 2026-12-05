@@ -93,10 +93,16 @@
   /* ── How matching works ───────────────────────────────────────── */
   .xhow__inner { display: grid; gap: 26px; padding-block: clamp(72px, 9vw, 136px); }
   @media (min-width: 1024px) { .xhow__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; column-gap: var(--gutter); } .xhow__note { grid-column: 2; } }
-  /* three steps, numbered large in foil gold down the left of each line */
-  .xhow__ledger { font-size: 1.0625rem; counter-reset: xstep; }
-  .xhow__ledger .ledger__row { counter-increment: xstep; align-items: center; padding: 18px 0; }
-  .xhow__ledger .ledger__row::before { content: counter(xstep, decimal-leading-zero); flex: none; width: 2.2ch; font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem); font-weight: 600; letter-spacing: -.04em; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+  /* each line carries a small drawing of what it is about, the same pieces as the knot above: the slip that says what
+     you offer, the slip that says what you need, and the seal pressed when the two meet (DESIGN.md: no numbered steps) */
+  .xhow__ledger { font-size: 1.0625rem; }
+  .xhow__ledger .ledger__row { align-items: center; gap: 18px; padding: 18px 0; }
+  .xhow__ledger .ledger__row::before { content: ""; flex: none; width: 46px; height: 32px; border-radius: 4px; background: #FFFFFF; box-shadow: inset 0 4px 0 var(--gold), 0 8px 16px -8px rgba(0, 0, 0, .5); rotate: -4deg; }
+  .xhow__ledger .ledger__row:nth-child(2)::before { rotate: 3deg; box-shadow: inset 0 4px 0 #4FB8FF, 0 8px 16px -8px rgba(0, 0, 0, .5); }
+  .xhow__ledger .ledger__row:nth-child(3)::before { width: 34px; height: 34px; margin-inline: 6px; border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 3px var(--gold), 0 8px 16px -8px rgba(0, 0, 0, .5); rotate: 0deg; }
+  .xhow__ledger .ledger__row:nth-child(3)::before { background: #1B2F5C; }
   .xhow__ledger .ledger__row > span:first-child { color: var(--fg); }
+  /* phones: the note under each line drops below it (beside the drawing there is no room, and words would break) */
+  @media (max-width: 640px) { .xhow__ledger .ledger__row { flex-wrap: wrap; row-gap: 4px; } .xhow__ledger .ledger__row > span:first-child { flex: 1; max-width: none; } .xhow__ledger .ledger__row > i { display: none; } .xhow__ledger .ledger__row > b { flex: 0 0 100%; padding-left: 64px; text-align: left; overflow-wrap: normal; font-size: var(--fs-sm); color: var(--fg-soft); } }
   .xhow__note { color: var(--fg-soft); }
 }

@@ -18,6 +18,7 @@ import * as content from './routes/content.ts';
 import * as forms from './routes/forms.ts';
 import * as admin from './routes/admin.ts';
 import * as stats from './routes/stats.ts';
+import * as social from './routes/social.ts';
 
 type Handler = (req: ApiRequest, ctx: Ctx, params: Record<string, string>) => Promise<ApiResponse>;
 interface Route { method: string; pattern: string; handler: Handler }
@@ -53,7 +54,22 @@ export const ROUTES: Route[] = [
   { method: 'POST', pattern: '/admin/verification/:id/decision', handler: admin.decide },
   { method: 'POST', pattern: '/admin/members/:slug/status', handler: admin.setMemberStatus },
   { method: 'POST', pattern: '/admin/scores/recompute', handler: admin.recomputeScores },
-  { method: 'GET', pattern: '/admin/audit', handler: admin.auditLog }
+  { method: 'GET', pattern: '/admin/audit', handler: admin.auditLog },
+  /* your network, messages and notifications (migration 005) */
+  { method: 'GET', pattern: '/me/network', handler: social.myNetwork },
+  { method: 'GET', pattern: '/members/:slug/relationship', handler: social.relationship },
+  { method: 'POST', pattern: '/members/:slug/connect', handler: social.connect },
+  { method: 'POST', pattern: '/me/connections/:id/respond', handler: social.respond },
+  { method: 'DELETE', pattern: '/me/connections/:id', handler: social.removeConnection },
+  { method: 'POST', pattern: '/members/:slug/follow', handler: social.follow },
+  { method: 'DELETE', pattern: '/members/:slug/follow', handler: social.unfollow },
+  { method: 'GET', pattern: '/me/conversations', handler: social.conversations },
+  { method: 'GET', pattern: '/me/conversations/:slug', handler: social.thread },
+  { method: 'POST', pattern: '/me/conversations/:slug', handler: social.sendMessage },
+  { method: 'POST', pattern: '/me/conversations/:slug/read', handler: social.markThreadRead },
+  { method: 'GET', pattern: '/me/notifications', handler: social.myNotifications },
+  { method: 'POST', pattern: '/me/notifications/read', handler: social.readNotifications },
+  { method: 'DELETE', pattern: '/me/notifications', handler: social.clearNotifications }
 ];
 
 const SAFE = new Set(['GET', 'HEAD', 'OPTIONS']);

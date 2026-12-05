@@ -62,4 +62,7 @@
   .mnext__mid { display: grid; gap: 14px; justify-items: center; }
   .mnext__report { font-size: var(--fs-meta); color: var(--fg-soft); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; border-radius: 3px; }
   .mnext__report:hover { color: var(--danger); }
+  /* a signed-in viewer's connect, message and follow buttons sit first in the profile's actions */
+  .mhero__social { display: contents; }
+  .mhero__connected { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: var(--fs-sm); font-weight: 600; color: var(--fg); }
 }

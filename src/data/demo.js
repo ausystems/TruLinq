@@ -11,14 +11,14 @@ export function demoAccount(now = new Date()) {
     user: { id: 'demo', email: 'you@example.com', role: 'member' },
     member: {
       id: 'sample', placeholder: true, name: 'Your name', first: 'Your name', headline: '', role: 'Owner', company: 'Your business',
-      city: 'Your city', region: '', country: '', lat: null, lng: null, industry: 'Your industry',
+      city: 'Your city', region: '', country: 'Your country', lat: null, lng: null, industry: 'Your industry',
       website: 'example.com', founded: 2021, photo: null, followers: 0, following: 0,
       bio: 'Your bio.', offers: 'What you offer', looking: 'What you’re looking for',
       status: 'verified', verifiedOn: verified, joined, createdAt: `${joined}T12:00:00.000Z`, visibility: 'public',
       /* identity 45 (verified) · profile 18 (7 of 8 details: no photo) · web 15 (domain confirmed)
-         · history 1 (about three months) · standing 1 (about one month) → 740, AA Excellent */
+         · history 1 (about three months of 24) · standing 1 (about one month of 12) → 740, AA Excellent */
       factors: [45, 18, 15, 1, 1],
-      completeness: { photo: false, bio: true, industry: true, city: true, website: true, founded: true, offers: true, looking: true },
+      completeness: { name: true, company: true, role: true, industry: true, country: true, city: true, bio: true, photo: false },
       referralCode: '', referralLink: ''
     },
     verification: {

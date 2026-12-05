@@ -83,12 +83,16 @@ export const FACTORS = [
 export function pointsOf(factors) { return factors.reduce((a, b) => a + b, 0); }
 export function scoreOf(factors) { return Math.round(300 + 5.5 * pointsOf(factors)); }
 /* Bands as the live product labels them. */
+/* Grades exactly as the live product sets them, from the factor points (score = 300 + 5.5 × points): AAA 90+, AA 78,
+   A 65, B 50, C 32, else D. Mirrors server/lib/score.ts; tests/backend.test.ts checks the two agree. */
+export const GRADES = [
+  { min: 90, grade: 'AAA', band: 'Exceptional' }, { min: 78, grade: 'AA', band: 'Excellent' }, { min: 65, grade: 'A', band: 'Strong' },
+  { min: 50, grade: 'B', band: 'Fair' }, { min: 32, grade: 'C', band: 'Limited' }, { min: -Infinity, grade: 'D', band: 'Unestablished' }
+];
 export function gradeOf(score) {
-  if (score >= 740) return { grade: 'AA', band: 'Excellent' };
-  if (score >= 700) return { grade: 'A', band: 'Good' };
-  if (score >= 580) return { grade: 'B', band: 'Fair' };
-  if (score >= 480) return { grade: 'C', band: 'Limited' };
-  return { grade: 'D', band: 'Building' };
+  const points = (score - 300) / 5.5 + 1e-9;
+  const g = GRADES.find((x) => points >= x.min) || GRADES[GRADES.length - 1];
+  return { grade: g.grade, band: g.band };
 }
 export function pct(score) { return Math.round(((score - 300) / 550) * 100); }
 

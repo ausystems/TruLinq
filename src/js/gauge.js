@@ -21,7 +21,7 @@ export function gaugeHTML({ caption = '', href: link = '' } = {}) {
     </svg>
     <div class="score__readout">
       <span class="score__num" data-score-num><span class="sr-only" data-score-text>300</span>${odometerHTML()}</span>
-      <span class="score__grade"><b data-score-grade>D</b><span data-score-band>Building</span></span>
+      <span class="score__grade"><b data-score-grade>D</b><span data-score-band>Unestablished</span></span>
     </div>
     ${cap}
   </div>`;
@@ -47,8 +47,8 @@ export function factorNotes(m) {
   const [identity, profile, web] = m.factors;
   const verified = (m.status || 'verified') === 'verified' && m.verifiedOn;
   return [
-    identity ? `ID and business approved by a reviewer${verified ? ` on ${fmtDate(m.verifiedOn)}` : ''}` : m.status === 'pending' ? 'Application in review' : 'Identity and business not verified yet',
-    profile >= 20 ? 'Every profile detail the score counts is filled in' : profile > 0 ? 'Photo, bio, business details, website, offers and needs each add points' : 'No profile details yet',
+    (m.status || 'verified') === 'verified' ? `ID and business approved by a reviewer${m.verifiedOn ? ` on ${fmtDate(m.verifiedOn)}` : ''}` : m.status === 'pending' ? 'Application submitted, review in progress' : identity ? 'No verification application on file' : 'Not verified',
+    profile >= 20 ? 'All eight profile details filled in' : profile > 0 ? 'Name, business, role, industry, country, city, bio and photo each add points' : 'No profile details yet',
     web >= 15 ? 'Web presence confirmed' : web > 0 ? 'Website linked, not confirmed yet' : 'No website linked',
     m.joined ? `On Trulinq since ${fmtDate(m.joined)}` : 'Joined recently',
     verified ? `Stamp held since ${fmtDate(m.verifiedOn)}, never revoked` : 'No stamp held yet'

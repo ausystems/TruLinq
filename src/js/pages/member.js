@@ -73,6 +73,42 @@ async function build() {
   $('[data-next]').innerHTML = next && next.id !== m.id && next !== prev ? `<span class="mnext__label">Next member</span>${idCard(next)}` : '';
 
   endorsements();
+  relationship();
+}
+
+/* Connect, follow and message, for a signed-in viewer: what they are to this member comes from the server
+   (/members/:slug/relationship), and every button changes it there. Visitors keep the profile's own actions. */
+async function relationship() {
+  const s = await loadSession();
+  if (!s.user || !s.member || s.offline) return;
+  let rel;
+  try { rel = await api.get(`/members/${encodeURIComponent(m.id)}/relationship`); } catch { return; }
+  if (rel.self) return;
+  const box = document.createElement('span'); box.className = 'mhero__social'; box.dataset.social = '';
+  $('[data-actions]').prepend(box);
+  const paint = () => {
+    const c = rel.connection, out = [];
+    if (!c && rel.canConnect) out.push('<button class="btn btn--primary" type="button" data-rel="connect"><span>Connect</span></button>');
+    if (c && c.state === 'received') out.push('<button class="btn btn--primary" type="button" data-rel="accept"><span>Accept request</span></button>');
+    if (c && c.state === 'sent') out.push('<button class="btn btn--ghost" type="button" disabled><span>Request sent</span></button>');
+    if (c && c.state === 'connected') out.push('<span class="mhero__connected">Connected</span>');
+    if (rel.canMessage) out.push(`<a class="btn btn--ghost" href="${href(`/messages/?to=${encodeURIComponent(m.id)}`)}"><span>Message</span></a>`);
+    out.push(`<button class="btn btn--ghost" type="button" data-rel="${rel.following ? 'unfollow' : 'follow'}" aria-pressed="${rel.following}"><span>${rel.following ? 'Following' : 'Follow'}</span></button>`);
+    box.innerHTML = out.join('');
+  };
+  paint();
+  box.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-rel]'); if (!b) return;
+    busy(b, true);
+    try {
+      const what = b.dataset.rel, slug = encodeURIComponent(m.id);
+      if (what === 'connect') { const r = await api.post(`/members/${slug}/connect`, {}); rel.connection = r.connection; toast(r.connection.state === 'connected' ? `You and ${m.first || m.name} are connected.` : 'Request sent.'); }
+      if (what === 'accept') { await api.post(`/me/connections/${encodeURIComponent(rel.connection.id)}/respond`, { action: 'accept' }); rel.connection = { ...rel.connection, state: 'connected' }; toast(`You and ${m.first || m.name} are connected.`); }
+      if (what === 'follow') { await api.post(`/members/${slug}/follow`, {}); rel.following = true; }
+      if (what === 'unfollow') { await api.del(`/members/${slug}/follow`); rel.following = false; }
+      paint();
+    } catch (err) { busy(b, false); toast(err instanceof ApiError ? err.message : 'That didn’t go through. Try again.'); }
+  });
 }
 
 /* One endorsement per person, always public: written by verified members, recorded by the server. */

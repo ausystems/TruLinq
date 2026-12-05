@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <!--@include(partials/head.html)-->
+  <title>Identity check demo: the Trulinq check, step by step</title>
+  <meta name="description" content="A simulated walkthrough of the four checks behind the Trulinq Verified stamp: identity, business, presence and a person's review. Nothing is captured.">
+  <script type="module" src="/src/js/pages/identity-demo.js"></script>
+</head>
+<body>
+  <!--@include(partials/nav.html)-->
+  <main id="main" class="page">
+
+    <section class="panel panel--cream idhero" aria-labelledby="idhero-title">
+      <div class="idhero__inner">
+        <h1 id="idhero-title" class="display">Watch a check, start to finish.</h1>
+        <p class="lead">A simulated walkthrough of the four checks behind the Trulinq stamp. No documents are captured here and nothing is stored.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary btn--lg" href="#walk"><span>Start the walkthrough</span></a>
+          <a class="btn btn--ghost btn--lg" href="/verify/"><span>Get verified for real</span></a>
+        </div>
+      </div>
+      <span class="stk page-stk" data-sticker aria-hidden="true" style="--r:-4deg;--sd:500ms"><img src="/stickers/av-thumbs-id.webp" width="448" height="479" alt="" decoding="async"><span class="bubble" style="--bx:-66%;--by:-4%;--br:-5deg;--tail-x:84%">This is the whole check.</span></span>
+    </section>
+
+    <!-- ── The walkthrough: four checks as tabs on the reviewer's navy desk. Each one lays its paper down, reads it and
+         ticks what passed; the last is a person's review and the stamp. Nothing moves until it is chosen. ── -->
+    <section class="panel panel--navy walk" id="walk" aria-labelledby="walk-title">
+      <div class="walk__inner">
+        <div class="walk__head">
+          <h2 id="walk-title" class="display">From the documents to the stamp.</h2>
+          <p>Four checks, in the order a reviewer runs them. Choose one, or go through them in turn.</p>
+        </div>
+        <div class="walk__stage" data-walk>
+          <div class="walk__tabs" role="tablist" aria-label="The four checks">
+            <button class="walk__tab" type="button" role="tab" id="wt-0" aria-controls="wp-0" aria-selected="true" data-walk-tab="0">Identity</button>
+            <button class="walk__tab" type="button" role="tab" id="wt-1" aria-controls="wp-1" aria-selected="false" tabindex="-1" data-walk-tab="1">Business</button>
+            <button class="walk__tab" type="button" role="tab" id="wt-2" aria-controls="wp-2" aria-selected="false" tabindex="-1" data-walk-tab="2">Presence</button>
+            <button class="walk__tab" type="button" role="tab" id="wt-3" aria-controls="wp-3" aria-selected="false" tabindex="-1" data-walk-tab="3">Review</button>
+          </div>
+          <div class="walk__track" aria-hidden="true"><i data-walk-bar></i></div>
+
+          <div class="walk__panel is-on" role="tabpanel" id="wp-0" aria-labelledby="wt-0" data-walk-panel="0">
+            <div class="walk__copy">
+              <h3>Your ID</h3>
+              <p>You photograph a passport, driver’s licence or national ID. A reviewer matches it to the person behind the account.</p>
+              <ul class="walk__checks"><li><i class="tick" aria-hidden="true"></i>The document is read</li><li><i class="tick" aria-hidden="true"></i>The name matches the account</li><li><i class="tick" aria-hidden="true"></i>It is still valid</li></ul>
+            </div>
+            <figure class="walk__art artifact" aria-hidden="true">
+              <div class="passport walk__doc">
+                <div class="passport__top"><span>Passport</span><span>Data page</span></div>
+                <div class="passport__body">
+                  <span class="silhouette"></span>
+                  <span class="passport__lines"><span class="redact" style="--w:78%"></span><span class="redact" style="--w:52%"></span><span class="redact" style="--w:64%"></span><span class="redact" style="--w:40%"></span></span>
+                </div>
+                <div class="passport__mrz"><span>P&lt;USA<span class="redact redact--mrz" style="--w:9ch"></span>&lt;&lt;<span class="redact redact--mrz" style="--w:6ch"></span>&lt;&lt;&lt;&lt;&lt;</span><span><span class="redact redact--mrz" style="--w:9ch"></span>&lt;4USA<span class="redact redact--mrz" style="--w:7ch"></span>&lt;&lt;&lt;&lt;</span></div>
+              </div>
+              <span class="walk__scan"></span>
+            </figure>
+          </div>
+
+          <div class="walk__panel" role="tabpanel" id="wp-1" aria-labelledby="wt-1" data-walk-panel="1" hidden>
+            <div class="walk__copy">
+              <h3>Your business</h3>
+              <p>You give your business registration number. A reviewer looks it up in the public registry where it was filed.</p>
+              <ul class="walk__checks"><li><i class="tick" aria-hidden="true"></i>The business is registered</li><li><i class="tick" aria-hidden="true"></i>It is in good standing</li><li><i class="tick" aria-hidden="true"></i>It is linked to you</li></ul>
+            </div>
+            <figure class="walk__art artifact" aria-hidden="true">
+              <div class="extract walk__doc">
+                <div class="extract__head"><span>Business registry</span><span>Public record</span></div>
+                <dl class="extract__rows">
+                  <div><dt>Entity</dt><dd><span class="redact" style="--w:8ch"></span> LLC</dd></div>
+                  <div><dt>Registration no.</dt><dd><span class="redact" style="--w:9ch"></span></dd></div>
+                  <div><dt>Standing</dt><dd>Active</dd></div>
+                  <div><dt>Registered agent</dt><dd><span class="redact" style="--w:7ch"></span></dd></div>
+                </dl>
+              </div>
+              <span class="walk__scan"></span>
+            </figure>
+          </div>
+
+          <div class="walk__panel" role="tabpanel" id="wp-2" aria-labelledby="wt-2" data-walk-panel="2" hidden>
+            <div class="walk__copy">
+              <h3>Your presence</h3>
+              <p>Your website, domain and business contact details are confirmed as active, so the business is reachable where it says it is.</p>
+              <ul class="walk__checks"><li><i class="tick" aria-hidden="true"></i>The website is live</li><li><i class="tick" aria-hidden="true"></i>The domain belongs to the business</li><li><i class="tick" aria-hidden="true"></i>The contact details work</li></ul>
+            </div>
+            <figure class="walk__art artifact" aria-hidden="true">
+              <div class="site walk__doc">
+                <div class="site__bar"><span class="site__url">yourbusiness.com</span></div>
+                <div class="site__page">
+                  <span class="site__title">Your business</span>
+                  <span class="site__lines"><i style="--w:86%"></i><i style="--w:70%"></i><i style="--w:78%"></i></span>
+                  <span class="site__contact"><span>Contact</span><span class="redact" style="--w:12ch"></span></span>
+                </div>
+              </div>
+              <span class="walk__scan"></span>
+            </figure>
+          </div>
+
+          <div class="walk__panel" role="tabpanel" id="wp-3" aria-labelledby="wt-3" data-walk-panel="3" hidden>
+            <div class="walk__copy">
+              <h3>A person’s review</h3>
+              <p>A person on the review team reads the whole application and signs off before the stamp is issued. Not a model. Most decisions arrive within {{review.businessDays}} business days, and a rejection comes with the reason.</p>
+              <ul class="walk__checks"><li><i class="tick" aria-hidden="true"></i>Every check passed</li><li><i class="tick" aria-hidden="true"></i>A reviewer signed off</li><li><i class="tick" aria-hidden="true"></i>The stamp is issued</li></ul>
+            </div>
+            <figure class="walk__art walk__art--review artifact" aria-hidden="true">
+              <div class="walk__card walk__doc">
+                <span class="portrait portrait--sample walk__face"><span class="silhouette"></span></span>
+                <span class="walk__card-body"><b>Your name</b><span>Your business</span></span>
+                <span class="seal seal--md walk__seal" data-manual data-walk-seal></span>
+              </div>
+              <p class="walk__note">Registry matched. Approved.</p>
+            </figure>
+          </div>
+
+          <div class="walk__nav">
+            <button class="btn btn--ghost" type="button" data-walk-prev disabled><span>Back</span></button>
+            <button class="btn btn--primary" type="button" data-walk-next><span>Next check</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── What it takes, and where it goes ── -->
+    <section class="panel panel--paper idneed" aria-labelledby="idneed-title">
+      <div class="idneed__inner">
+        <h2 id="idneed-title" class="display">What it takes. Where it goes.</h2>
+        <div class="idneed__cols">
+          <div class="idneed__col">
+            <h3>You’ll need</h3>
+            <ul class="idneed__list">
+              <li>Your invitation code</li>
+              <li>A passport, driver’s licence or national ID</li>
+              <li>Your business registration number</li>
+              <li>Your website, if you have one</li>
+            </ul>
+          </div>
+          <div class="idneed__col">
+            <h3>Your documents</h3>
+            <ul class="idneed__list">
+              <li>Stored privately, seen only by you and the review team</li>
+              <li>Never shown on your public profile</li>
+              <li>Deleted with your account whenever you ask</li>
+            </ul>
+            <a class="arrow-link idneed__more" href="/trust/"><span>Read the Trust Centre</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--blue cta" id="join" aria-labelledby="cta-title">
+      <!--@include(partials/cta-seal.html)-->
+      <div class="cta__inner">
+        <h2 id="cta-title" class="display">Ready for the real one?</h2>
+        <p class="cta__lead">The real check is the same four steps, read by a person. All it starts with is an invitation code from a verified member.</p>
+        <!--@include(partials/cta-actions.html)-->
+      </div>
+    </section>
+
+  </main>
+  <!--@include(partials/footer.html)-->
+</body>
+</html>

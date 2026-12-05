@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <!--@include(partials/head.html)-->
+  <title>Protection Studio: watermark files before you share</title>
+  <meta name="description" content="Watermark contracts, pitch decks, revenue screenshots and photos with your name and the Trulinq mark, privately in your browser. Nothing is ever uploaded.">
+  <script type="module" src="/src/js/pages/protect.js"></script>
+</head>
+<body>
+  <!--@include(partials/nav.html)-->
+  <main id="main" class="page">
+
+    <!-- ── The hero: a contract held to the light. A band of light passes down the page once and the marks it carries
+         show where it has been: the owner's name woven across the page and the Trulinq mark at its centre. ── -->
+    <section class="panel panel--navy prhero" aria-labelledby="protect-title">
+      <div class="prhero__inner">
+        <div class="prhero__copy">
+          <h1 id="protect-title" class="display">Trulinq Protection Studio.</h1>
+          <p class="lead">Watermark contracts, pitch decks, revenue screenshots and photos before you share them.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary btn--lg" href="#studio"><span>Protect a file</span></a>
+            <a class="btn btn--ghost btn--lg" href="#limits"><span>What a watermark can’t do</span></a>
+          </div>
+          <p class="prhero__promise"><span class="seal seal--xs" aria-hidden="true"></span><span>Files never leave your device</span></p>
+        </div>
+        <figure class="prhero__stage" aria-hidden="true" data-inview>
+          <div class="prdoc prdoc--hero">
+            <div class="prdoc__page">
+              <span class="prdoc__title">Mutual non-disclosure agreement</span>
+              <span class="prdoc__meta">Draft for review</span>
+              <span class="prdoc__rule"></span>
+              <span class="prdoc__para"><i style="--w:96%"></i><i style="--w:88%"></i><i style="--w:92%"></i><i style="--w:54%"></i></span>
+              <span class="prdoc__para"><i style="--w:90%"></i><i style="--w:94%"></i><i style="--w:72%"></i></span>
+              <span class="prdoc__para"><i style="--w:93%"></i><i style="--w:86%"></i><i style="--w:90%"></i><i style="--w:38%"></i></span>
+              <span class="prdoc__sign"><span><i></i>Party A</span><span><i></i>Party B</span></span>
+            </div>
+            <span class="prdoc__marks"><span class="prdoc__weave"></span><span class="prdoc__logo"><svg viewBox="0 0 1080 1080"><use href="#tq-mark"/></svg></span></span>
+            <span class="prdoc__light"></span>
+          </div>
+          <p class="scribble prhero__note" data-manual><svg class="scribble__pen" style="--pen-w:3.25rem" viewBox="0 0 80 48"><path pathLength="1" d="M76 8C60 10 34 20 14 40"/><path pathLength="1" d="M12 26l1 15 15-2"/></svg><span class="scribble__text">your name, on every copy</span></p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── The studio itself: the controls on the left, the copy on the desk on the right. Everything below runs in
+         this browser tab; there is no upload code on this page. ── -->
+    <section class="panel panel--paper studio" id="studio" aria-labelledby="studio-title">
+      <div class="studio__inner">
+        <div class="studio__head">
+          <h2 id="studio-title" class="display">Stamp it, then send it.</h2>
+          <p>Choose a file and put your name across it. The watermark is drawn here, in your browser, and the copy is saved straight to your device.</p>
+        </div>
+        <div class="studio__grid">
+          <form class="studio__controls" data-studio-form novalidate>
+            <label class="studio__drop" data-drop>
+              <input class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" data-file>
+              <span class="studio__drop-main"><b data-drop-title>Choose a file</b><span data-drop-sub>or drop it here</span></span>
+              <span class="studio__drop-meta">Contract scans, screenshots or photos · JPG, PNG or WebP · Up to 20 MB</span>
+            </label>
+            <p class="studio__pdf">For a PDF, screenshot or export each page as an image first.</p>
+            <p class="studio__error" data-error role="alert" hidden></p>
+            <div class="field">
+              <label class="field__label" for="owner">Owner name <small>optional</small></label>
+              <input class="input" id="owner" type="text" maxlength="60" autocomplete="name" placeholder="Your name or business" data-owner>
+            </div>
+            <div class="field">
+              <label class="field__label" for="strength">Watermark strength <output for="strength" data-strength-out>25%</output></label>
+              <input class="studio__range" id="strength" type="range" min="5" max="60" step="1" value="25" data-strength>
+            </div>
+            <div class="studio__switches">
+              <label class="switch"><input type="checkbox" checked data-logo><i></i>Centre the Trulinq mark</label>
+              <label class="switch"><input type="checkbox" checked data-notice><i></i>Add a permission notice</label>
+            </div>
+            <div class="studio__actions">
+              <button class="btn btn--primary btn--lg" type="button" data-download disabled><span>Download protected copy</span></button>
+              <p class="studio__hint" data-hint>The sample shows how your file will look. Choose a file to save a copy.</p>
+            </div>
+          </form>
+          <div class="studio__stage">
+            <div class="segmented studio__view" role="group" aria-label="Show">
+              <button type="button" class="is-active" aria-pressed="true" data-view="marked">Watermarked copy</button>
+              <button type="button" aria-pressed="false" data-view="original">Original</button>
+            </div>
+            <div class="studio__desk">
+              <canvas class="studio__canvas" width="1240" height="1754" data-canvas role="img" aria-label="The sample contract with a Trulinq watermark"></canvas>
+            </div>
+            <p class="studio__caption" data-caption>Sample: a two-page contract draft.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── What it's for: the three things founders send most, each lying on the desk wearing its marks ── -->
+    <section class="panel panel--cream prwhat" aria-labelledby="prwhat-title">
+      <div class="prwhat__inner">
+        <h2 id="prwhat-title" class="display">Three things worth stamping.</h2>
+        <ul class="prwhat__desk">
+          <li class="prwhat__item">
+            <div class="prwhat__slot"><div class="prdoc prdoc--sm">
+              <div class="prdoc__page">
+                <span class="prdoc__title">Services agreement</span>
+                <span class="prdoc__rule"></span>
+                <span class="prdoc__para"><i style="--w:94%"></i><i style="--w:88%"></i><i style="--w:62%"></i></span>
+                <span class="prdoc__para"><i style="--w:90%"></i><i style="--w:80%"></i></span>
+                <span class="prdoc__sign"><span><i></i>Signature</span></span>
+              </div>
+              <span class="prdoc__marks"><span class="prdoc__weave"></span></span>
+            </div></div>
+            <h3>Contracts</h3>
+            <p>A draft travels before anyone signs it. Your name goes with every copy.</p>
+          </li>
+          <li class="prwhat__item">
+            <div class="prwhat__slot"><div class="prdoc prdoc--sm prdoc--slide">
+              <div class="prdoc__page">
+                <span class="prdoc__title">Seed round, 2026</span>
+                <span class="prdoc__bars"><i style="--h:28%"></i><i style="--h:42%"></i><i style="--h:38%"></i><i style="--h:61%"></i><i style="--h:74%"></i><i style="--h:92%"></i></span>
+                <span class="prdoc__para"><i style="--w:70%"></i><i style="--w:46%"></i></span>
+              </div>
+              <span class="prdoc__marks"><span class="prdoc__weave"></span></span>
+            </div></div>
+            <h3>Pitch decks</h3>
+            <p>Slides get forwarded. A deck with your name on it is a deck you can trace.</p>
+          </li>
+          <li class="prwhat__item">
+            <div class="prwhat__slot"><div class="prdoc prdoc--sm prdoc--screen">
+              <div class="prdoc__page">
+                <span class="prdoc__title">Revenue, last 12 months</span>
+                <svg class="prdoc__chart" viewBox="0 0 200 80" preserveAspectRatio="none"><polyline points="0,66 18,62 36,64 54,52 72,55 90,44 108,46 126,34 144,30 162,22 180,18 200,8"/></svg>
+                <span class="prdoc__para"><i style="--w:40%"></i><i style="--w:58%"></i></span>
+              </div>
+              <span class="prdoc__marks"><span class="prdoc__weave"></span></span>
+            </div></div>
+            <h3>Revenue screenshots</h3>
+            <p>Proof of traction is the easiest thing to borrow. Mark it before it leaves your hands.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── The honest part: what a watermark does, and what it never will ── -->
+    <section class="panel panel--gold prlimits" id="limits" aria-labelledby="prlimits-title">
+      <div class="prlimits__inner">
+        <div class="prlimits__copy">
+          <h2 id="prlimits-title" class="display">What it does. What it doesn’t.</h2>
+          <p>Watermarks discourage unauthorized reuse. They do not prevent copying, cropping or removal, and do not verify ownership.</p>
+        </div>
+        <div class="prlimits__cols">
+          <div class="prlimits__col">
+            <h3>It does</h3>
+            <ul class="prlimits__list">
+              <li>Put your name, the date and the Trulinq mark on every copy</li>
+              <li>Run entirely in your browser, so the file never leaves your device</li>
+              <li>Discourage people from passing your work off as theirs</li>
+            </ul>
+          </div>
+          <div class="prlimits__col prlimits__col--not">
+            <h3>It doesn’t</h3>
+            <ul class="prlimits__list prlimits__list--struck">
+              <li><span>Stop copying, cropping or removal</span></li>
+              <li><span>Prove that you own the file</span></li>
+              <li><span>Stand in for a signed contract</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--blue cta" id="join" aria-labelledby="cta-title">
+      <!--@include(partials/cta-seal.html)-->
+      <div class="cta__inner">
+        <h2 id="cta-title" class="display">Protect the file. Prove the person.</h2>
+        <p class="cta__lead">The watermark says the file came from you. The Trulinq stamp says you are who you say you are, checked by a person.</p>
+        <!--@include(partials/cta-actions.html)-->
+      </div>
+    </section>
+
+  </main>
+  <!--@include(partials/footer.html)-->
+</body>
+</html>

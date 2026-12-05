@@ -2,7 +2,7 @@
   .phero-p__inner, .plans__inner, .pays__inner, .compare__inner, .pfaq__inner { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: var(--sect-y) var(--gutter); }
 
   /* ── Hero with the stamp ──────────────────────────────────────── */
-  .phero-p__inner { display: grid; gap: clamp(24px, 4vw, 56px); align-items: center; padding-top: clamp(48px, 6vw, 104px); padding-bottom: clamp(20px, 3vw, 40px); }
+  .phero-p__inner { display: grid; gap: clamp(24px, 4vw, 56px); align-items: center; padding-top: clamp(48px, 6vw, 104px); padding-bottom: clamp(32px, 3.4vw, 52px); }
   @media (min-width: 1024px) { .phero-p__inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); } }
   .phero-p h1 { font-size: var(--fs-1); max-width: 11ch; }
   .phero-p .lead { margin-top: 24px; max-width: 42ch; }
@@ -34,7 +34,7 @@
   @media (max-width: 480px) { .slip { width: 82%; padding: 16px 18px 18px; } .slip__price b { font-size: 1.875rem; } .slip__seal { --seal-size: 64px; right: -18px; bottom: -18px; } }
 
   /* ── Plans ────────────────────────────────────────────────────── */
-  .plans__inner { padding-top: clamp(16px, 2vw, 28px); }
+  .plans__inner { padding-top: clamp(32px, 3.4vw, 52px); }
   .plans__grid { display: grid; gap: var(--panel-gap); align-items: stretch; }
   /* the open plans start on one line, whatever their subtitles wrap to; the blue plan stands above them */
   @media (min-width: 960px) { .plans__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr); align-items: start; } .plan:not(.plan--hero) { margin-top: clamp(32px, 3.4vw, 52px); } }

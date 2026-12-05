@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <!--@include(partials/head.html)-->
+  <title>Verification review desk · Trulinq admin</title>
+  <meta name="description" content="Internal Trulinq review desk for approving or declining verification applications. Limited to the Trulinq trust team.">
+  <meta name="robots" content="noindex">
+  <script type="module" src="/src/js/pages/admin.js"></script>
+</head>
+<body>
+  <!--@include(partials/nav.html)-->
+  <main id="main" class="page">
+    <section class="panel panel--navy ahead" aria-labelledby="ahead-title">
+      <div class="ahead__inner">
+        <h1 id="ahead-title" class="display">Review desk.</h1>
+        <p class="lead" data-admin-lead>Applications in the order they arrived. Every decision is signed with your name and kept in the audit log.</p>
+      </div>
+    </section>
+
+    <section class="panel panel--paper adesk" aria-label="Applications">
+      <div class="adesk__inner">
+        <!-- shown to anyone who is not on the trust team (the server refuses them regardless) -->
+        <div class="adesk__gate" data-gate hidden>
+          <h2>Admin only</h2>
+          <p data-gate-text>This area is limited to the Trulinq trust team. If you think this is a mistake, contact <a class="link" href="mailto:{{email.trust}}">{{email.trust}}</a>.</p>
+        </div>
+
+        <div class="adesk__work" data-work hidden>
+          <div class="adesk__bar">
+            <div class="segmented" role="group" aria-label="Show applications that are" data-filter>
+              <button type="button" class="is-active" aria-pressed="true" data-status="submitted">New</button>
+              <button type="button" aria-pressed="false" data-status="in_review">In review</button>
+              <button type="button" aria-pressed="false" data-status="approved">Approved</button>
+              <button type="button" aria-pressed="false" data-status="rejected">Declined</button>
+            </div>
+            <p class="adesk__count" data-count role="status"></p>
+          </div>
+          <ol class="adesk__queue" data-queue></ol>
+          <div class="adesk__tools">
+            <h2>Records</h2>
+            <ol class="adesk__log" data-log></ol>
+            <button class="btn btn--ghost btn--sm" type="button" data-recompute><span>Recompute engine scores</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!--@include(partials/footer.html)-->
+</body>
+</html>

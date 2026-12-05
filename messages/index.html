@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <!--@include(partials/head.html)-->
+  <title>Messages · Trulinq</title>
+  <meta name="description" content="Private one-to-one messages between verified Trulinq members. No ads, no cold-outreach spam, and only real, verified people on both ends.">
+  <meta name="robots" content="noindex">
+  <script type="module" src="/src/js/pages/messages.js"></script>
+</head>
+<body>
+  <!--@include(partials/nav.html)-->
+  <main id="main" class="page">
+    <section class="panel panel--navy shead" aria-labelledby="msg-title">
+      <div class="shead__inner">
+        <h1 id="msg-title" class="display">Messages.</h1>
+        <p class="lead">Private, one-to-one, and only between real verified people.</p>
+      </div>
+      <span class="stk page-stk" data-sticker aria-hidden="true" style="--r:4deg;--sd:500ms"><img src="/stickers/av-laptop.webp" width="478" height="442" alt="" decoding="async"><span class="bubble" style="--bx:-58%;--by:-6%;--br:-5deg;--tail-x:84%">No cold pitches here.</span></span>
+    </section>
+    <section class="panel panel--paper sbody" aria-label="Your messages">
+      <div class="sbody__inner">
+        <div class="snotice" data-offline hidden><h2>Not connected on this deployment.</h2><p>Messages live in the Trulinq database, and this copy of the site isn’t connected to it yet. Nothing is shown rather than anything made up.</p></div>
+        <div class="inbox" data-signed-in hidden>
+          <nav class="inbox__list" aria-label="Conversations"><h2 class="inbox__h">Conversations</h2><ul data-threads></ul></nav>
+          <div class="inbox__thread" data-thread>
+            <div class="inbox__pick" data-pick><p>Select a conversation to start.</p></div>
+            <header class="inbox__with" data-with hidden></header>
+            <ol class="inbox__msgs" data-msgs aria-live="polite" hidden></ol>
+            <form class="inbox__compose" data-compose novalidate hidden>
+              <label class="sr-only" for="msg-body">Write a message</label>
+              <textarea class="input inbox__input" id="msg-body" rows="2" maxlength="2000" placeholder="Write it the way you’d say it."></textarea>
+              <button class="btn btn--primary" type="submit"><span>Send</span></button>
+              <p class="inbox__note" data-compose-note hidden></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!--@include(partials/footer.html)-->
+</body>
+</html>

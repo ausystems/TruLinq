@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <!--@include(partials/head.html)-->
+  <title>Your network · Trulinq</title>
+  <meta name="description" content="Manage connection requests, accepted connections and the verified founders you follow on Trulinq. Mutual, verified, and free of suggested-for-you noise.">
+  <meta name="robots" content="noindex">
+  <script type="module" src="/src/js/pages/network.js"></script>
+</head>
+<body>
+  <!--@include(partials/nav.html)-->
+  <main id="main" class="page">
+    <section class="panel panel--navy shead" aria-labelledby="net-title">
+      <div class="shead__inner">
+        <h1 id="net-title" class="display">Your network.</h1>
+        <p class="lead">Connections are mutual and verified. Follows are one-way. No suggested-for-you noise.</p>
+        <p class="shead__counts" data-signed-in hidden><span><b data-n="connections">0</b> connections</span><span><b data-n="following">0</b> following</span><span><b data-n="followers">0</b> followers</span></p>
+      </div>
+      <span class="stk page-stk" data-sticker aria-hidden="true" style="--r:-4deg;--sd:500ms"><img src="/stickers/av-wave.webp" width="466" height="480" alt="" decoding="async"><span class="bubble" style="--bx:-62%;--by:-4%;--br:-5deg;--tail-x:84%">Only people who are real.</span></span>
+    </section>
+    <section class="panel panel--paper sbody" aria-label="Your connections">
+      <div class="sbody__inner">
+        <div class="snotice" data-offline hidden><h2>Not connected on this deployment.</h2><p>Your network lives in the Trulinq database, and this copy of the site isn’t connected to it yet. Nothing is shown rather than anything made up.</p></div>
+        <div class="netgrid" data-signed-in hidden>
+          <section class="netcol" aria-labelledby="in-title"><h2 id="in-title">Requests to you <span data-c="incoming">(0)</span></h2><ul class="netlist" data-list="incoming"></ul></section>
+          <section class="netcol" aria-labelledby="out-title"><h2 id="out-title">Sent requests <span data-c="outgoing">(0)</span></h2><ul class="netlist" data-list="outgoing"></ul></section>
+          <section class="netcol netcol--wide" aria-labelledby="con-title"><h2 id="con-title">Connections <span data-c="connections">(0)</span></h2><ul class="netlist" data-list="connections"></ul></section>
+          <section class="netcol" aria-labelledby="fol-title"><h2 id="fol-title">Following <span data-c="following">(0)</span></h2><ul class="netlist" data-list="following"></ul></section>
+          <section class="netcol" aria-labelledby="fer-title"><h2 id="fer-title">Followers <span data-c="followers">(0)</span></h2><ul class="netlist" data-list="followers"></ul></section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!--@include(partials/footer.html)-->
+</body>
+</html>

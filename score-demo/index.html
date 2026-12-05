@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <!--@include(partials/head.html)-->
+  <title>Trulinq Score samples: how the 300 to 850 rating reads</title>
+  <meta name="description" content="See how the Trulinq Score reads for a verified member, an application in review and an unverified profile, and what each of the five factors is worth.">
+  <script type="module" src="/src/js/pages/score-demo.js"></script>
+</head>
+<body>
+  <!--@include(partials/nav.html)-->
+  <main id="main" class="page">
+
+    <!-- ── The scale itself: six grades laid out in proportion to their score ranges, three samples pinned on it ── -->
+    <section class="panel panel--navy schero" aria-labelledby="schero-title">
+      <div class="schero__inner">
+        <div class="schero__copy">
+          <h1 id="schero-title" class="display">Trulinq Score samples.</h1>
+          <p class="lead">A 300 to 850 trust rating, read from verification, profile completeness, web presence and time on Trulinq. Here is how it reads at three stages.</p>
+        </div>
+        <figure class="ruler" data-inview>
+          <ol class="ruler__bands" aria-label="The six grades and where each begins"><li class="ruler__band ruler__band--d" style="--w:31.942"><b>D</b><span>Unestablished</span><small>300</small></li><li class="ruler__band ruler__band--c" style="--w:17.967"><b>C</b><span>Limited</span><small>476</small></li><li class="ruler__band ruler__band--b" style="--w:15.064"><b>B</b><span>Fair</span><small>575</small></li><li class="ruler__band ruler__band--a" style="--w:12.886"><b>A</b><span>Strong</span><small>658</small></li><li class="ruler__band ruler__band--aa" style="--w:11.978"><b>AA</b><span>Excellent</span><small>729</small></li><li class="ruler__band ruler__band--aaa" style="--w:10.163"><b>AAA</b><span>Exceptional</span><small>795</small></li></ol>
+          <ol class="ruler__pins" aria-hidden="true"><li class="ruler__pin" style="--at:100.00"><span>850</span></li><li class="ruler__pin" style="--at:44.00"><span>542</span></li><li class="ruler__pin" style="--at:8.00"><span>344</span></li></ol>
+          <figcaption class="ruler__ends"><span>300</span><span>850</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── Three passports side by side: the same five factors, three stages of the same journey ── -->
+    <section class="panel panel--paper samples" aria-labelledby="samples-title">
+      <div class="samples__inner">
+        <div class="samples__head">
+          <h2 id="samples-title" class="display">Three stages, one rule.</h2>
+          <p>Sample profiles with no one behind them, scored exactly as a member would be. No real person is shown here.</p>
+        </div>
+        <div class="samples__grid">
+          <section class="sample sample--verified" data-sample data-factors="45,20,15,10,10" aria-labelledby="sample-verified">
+            <div class="sample__head">
+              <span class="portrait portrait--sample sample__face" aria-hidden="true"><span class="silhouette"></span></span>
+              <div class="sample__who"><h3 id="sample-verified">A verified member</h3><p class="sample__status"><span class="seal seal--xs" aria-hidden="true"></span><span>Trulinq Verified</span></p></div>
+            </div>
+            <div class="sample__gauge" data-sample-gauge></div>
+            <p class="sample__read"><b>850</b> <span>AAA · Exceptional</span></p>
+            <ul class="factors"><li class="factor"><div class="factor__row"><span>Identity &amp; business verification</span><b>45<small>/45</small></b></div><div class="factor__bar" aria-hidden="true"><i style="--pct:100.0"></i></div><p>ID and business documents approved by a reviewer</p></li><li class="factor"><div class="factor__row"><span>Profile completeness</span><b>20<small>/20</small></b></div><div class="factor__bar" aria-hidden="true"><i style="--pct:100.0"></i></div><p>All eight profile details filled in</p></li><li class="factor"><div class="factor__row"><span>Web presence</span><b>15<small>/15</small></b></div><div class="factor__bar" aria-hidden="true"><i style="--pct:100.0"></i></div><p>Website confirmed by a reviewer</p></li><li class="factor"><div class="factor__row"><span>Account history</span><b>10<small>/10</small></b></div><div class="factor__bar" aria-hidden="true"><i style="--pct:100.0"></i></div><p>On Trulinq for more than two years</p></li><li class="factor"><div class="factor__row"><span>Standing since verification</span><b>10<small>/10</small></b></div><div class="factor__bar" aria-hidden="true"><i style="--pct:100.0"></i></div><p>Stamp held for more than a year, never revoked</p></li></ul>
+          </section>
+          <section class="sample sample--pending" data-sample data-factors="12,20,10,2,0" aria-labelledby="sample-pending">
+            <div class="sample__head">
+              <span class="portrait portrait--sample sample__face" aria-hidden="true"><span class="silhouette"></span></span>
+              <div class="sample__who"><h3 id="sample-pending">An application in review</h3><p class="sample__status"><span class="sample__dot" aria-hidden="true"></span><span>Verification pending</span></p></div>
+            </div>
+            <div class="sample__gauge" data-sample-gauge></div>
+            <p class="sample__read"><b>542</b> <span>C · Limited</span></p>
+            <ul class="factors"><li class="factor"><div class="factor__row"><span>Identity &amp; business verification</span><b>12<small>/45</small></b></div><div class="factor__bar" aria-hidden="true"><i style="--pct:26.7"></i></div><p>Application submitted, review in progress</p></li><li class="factor"><div class="factor__row"><span>Profile completeness</span><b>20<small>/20</small></b></div><div class="factor__bar" aria-hidden="true"><i style="--pct:100.0"></i></div><p>All eight profile details filled in</p></li><li class="factor"><div class="factor__row"><span>Web presence</span><b>10<small>/15</small></b></div><div class="factor__bar" aria-hidden="true"><i style="--pct:66.7"></i></div><p>Website linked, not confirmed yet</p></li><li class="factor"><div class="factor__row"><span>Account history</span><b>2<small>/10</small></b></div><div class="factor__bar" aria-hidden="true"><i style="--pct:20.0"></i></div><p>On Trulinq for about five months</p></li><li class="factor"><div class="factor__row"><span>Standing since verification</span><b>0<small>/10</small></b></div><div class="factor__bar" aria-hidden="true"><i style="--pct:0.0"></i></div><p>No stamp held yet</p></li></ul>
+          </section>
+          <section class="sample sample--unverified" data-sample data-factors="4,3,0,1,0" aria-labelledby="sample-unverified">
+            <div class="sample__head">
+              <span class="portrait portrait--sample sample__face" aria-hidden="true"><span class="silhouette"></span></span>
+              <div class="sample__who"><h3 id="sample-unverified">An unverified profile</h3><p class="sample__status"><span class="sample__dot" aria-hidden="true"></span><span>Not verified</span></p></div>
+            </div>
+            <div class="sample__gauge" data-sample-gauge></div>
+            <p class="sample__read"><b>344</b> <span>D · Unestablished</span></p>
+            <ul class="factors"><li class="factor"><div class="factor__row"><span>Identity &amp; business verification</span><b>4<small>/45</small></b></div><div class="factor__bar" aria-hidden="true"><i style="--pct:8.9"></i></div><p>No verification application on file</p></li><li class="factor"><div class="factor__row"><span>Profile completeness</span><b>3<small>/20</small></b></div><div class="factor__bar" aria-hidden="true"><i style="--pct:15.0"></i></div><p>One of the eight profile details filled in</p></li><li class="factor"><div class="factor__row"><span>Web presence</span><b>0<small>/15</small></b></div><div class="factor__bar" aria-hidden="true"><i style="--pct:0.0"></i></div><p>No website linked</p></li><li class="factor"><div class="factor__row"><span>Account history</span><b>1<small>/10</small></b></div><div class="factor__bar" aria-hidden="true"><i style="--pct:10.0"></i></div><p>On Trulinq for about three months</p></li><li class="factor"><div class="factor__row"><span>Standing since verification</span><b>0<small>/10</small></b></div><div class="factor__bar" aria-hidden="true"><i style="--pct:0.0"></i></div><p>No stamp held yet</p></li></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── What each factor is worth, drawn to scale ── -->
+    <section class="panel panel--cream weights" aria-labelledby="weights-title">
+      <div class="weights__inner">
+        <div class="weights__copy">
+          <h2 id="weights-title" class="display">Five things move it.</h2>
+          <p>Every point comes from the record: what a reviewer approved, what the profile says, and how long it has held. It is not a credit score and it is not an endorsement.</p>
+        </div>
+        <ol class="weights__chart">
+          <li style="--v:45"><span class="weights__col"><b>45</b><span class="weights__bar" aria-hidden="true"></span></span><h3>Identity and business verification</h3><p>Verified 45, application in review 12, nothing on file 4.</p></li>
+          <li style="--v:20"><span class="weights__col"><b>20</b><span class="weights__bar" aria-hidden="true"></span></span><h3>Profile completeness</h3><p>Name, business, role, industry, country, city, bio and photo.</p></li>
+          <li style="--v:15"><span class="weights__col"><b>15</b><span class="weights__bar" aria-hidden="true"></span></span><h3>Web presence</h3><p>A website a reviewer confirmed 15, one that is linked 10.</p></li>
+          <li style="--v:10"><span class="weights__col"><b>10</b><span class="weights__bar" aria-hidden="true"></span></span><h3>Account history</h3><p>Fills over the first 24 months on Trulinq.</p></li>
+          <li style="--v:10"><span class="weights__col"><b>10</b><span class="weights__bar" aria-hidden="true"></span></span><h3>Standing since verification</h3><p>Fills over the first 12 months with the stamp.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel panel--blue cta" id="join" aria-labelledby="cta-title">
+      <!--@include(partials/cta-seal.html)-->
+      <div class="cta__inner">
+        <h2 id="cta-title" class="display">Your record, read the same way.</h2>
+        <p class="cta__lead">Apply, and a person checks your identity and your business. Your score is read from the same five factors as everyone else’s.</p>
+        <!--@include(partials/cta-actions.html)-->
+      </div>
+    </section>
+
+  </main>
+  <!--@include(partials/footer.html)-->
+</body>
+</html>

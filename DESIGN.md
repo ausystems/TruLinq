@@ -373,13 +373,25 @@ are written root-relative in HTML; the build rewrites them for the base path. QA
 GSAP with `window.__gsap.globalTimeline` and `ticker.tick()`.
 
 Section signatures added on 2026-12-03, so no section is only a heading and a list: Match ties an offer and a need
-with a thread and presses the seal on the knot, and numbers its three steps in foil gold; Rooms and Feed say they are
+with a thread and presses the seal on the knot, and marks its three lines with the same pieces drawn small (two slips and the seal, never numbers); Rooms and Feed say they are
 empty honestly, with the guide shrugging in the room and pointing at the spot the first post will take; Get verified
 lays a redacted passport on the reviewer's navy desk under the magnifier; Pricing prints what the price pays for as a
 paper receipt with a torn foot and the seal; Contact's letter carries a perforated postage stamp printed with the
 seal, and the guide points at the email addresses; the podcast's "why" ends on a full-width sound wave in sky and gold
 that rises left to right; the blog's "how we write these" has the guide stamping a page; the trust report and the
 pricing questions each get a guide pose of their own. Poses never repeat on a page.
+
+New pages carried over from trulinqid.com on 2026-12-04, each with its own signature: Protection Studio (/protect/)
+holds a contract to the light, a band passes down it once and leaves the owner's name woven across it, and the studio
+under it watermarks the reader's own file in the browser (no upload code on the page; the centre mark is the plain
+logo, never the Verified seal); the identity check demo (/identity-demo/) is four tabs on the reviewer's desk, each
+laying its paper down, reading it with a light and ticking what passed, ending with the seal pressed on the card; the
+score samples (/score-demo/) lay the six grades out as a ruler in proportion to their ranges (AAA in foil gold) with
+three placeholder profiles pinned on it, then draw the five factors to scale as pillars on one baseline; a live profile
+(/profile-sample/) reads Tyler Shirakawa's record as the page loads and explains each part beside it. Signed-in pages
+(Your network, Messages, Notifications) are flat lists with faces and the seal; with no database they say so and show
+nobody. The review desk (/admin/) presses the seal when an application is approved, the one place a stamp is issued.
+New move: strike (what a thing doesn’t do is crossed out, line after line, in the words’ own ink so they keep full contrast).
 
 ## Colour (since 2026-12-02)
 

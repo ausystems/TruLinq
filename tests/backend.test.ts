@@ -182,7 +182,7 @@ describe('authorization', () => {
     }
     const after = await h.call('GET', '/me', { cookie: a });
     expect(after.body.member.status).toBe('unverified');
-    expect(after.body.member.factors[0]).toBe(0);
+    expect(after.body.member.factors[0]).toBe(4); // the live product's points with no application on file, never the verified 45
     expect(after.body.member.referralCode).toBe(ok.body.member.referralCode);
   });
   it('keeps admin-only actions away from members', async () => {
@@ -242,7 +242,7 @@ describe('verification and score', () => {
     const review = await h.call('POST', `/admin/verification/${req.id}/decision`, { cookie: admin, body: { decision: 'in_review' } });
     expect(review.status).toBe(200);
     const before = await h.call('GET', '/me', { cookie: a });
-    expect(before.body.member.factors[0]).toBe(0);
+    expect(before.body.member.factors[0]).toBe(12); // the live product's points for an application in review
     const approve = await h.call('POST', `/admin/verification/${req.id}/decision`, { cookie: admin, body: { decision: 'approve', websiteVerified: true, note: 'Registry matched.' } });
     expect(approve.status).toBe(200);
     expect(approve.body.member.status).toBe('verified');
@@ -257,10 +257,31 @@ describe('verification and score', () => {
     const events = await h.call('GET', `/admin/audit?subjectType=verification_request&subjectId=${req.id}`, { cookie: admin });
     expect(events.body.events.map((e: { action: string }) => e.action)).toEqual(expect.arrayContaining(['verification.submitted', 'verification.in_review', 'verification.approve']));
   });
+  it('grades exactly as the live product does, on the server and in the browser', async () => {
+    const { gradeOf } = await import('../server/lib/score.ts');
+    // @ts-expect-error the browser modules are plain JavaScript without type declarations
+    const { gradeOf: gradeOfUi } = await import('../src/js/ui.js') as { gradeOf: (s: number) => { grade: string; band: string } };
+    const cases: Array<[number, string, string]> = [
+      [850, 'AAA', 'Exceptional'], [795, 'AAA', 'Exceptional'], [790, 'AA', 'Excellent'], [746, 'AA', 'Excellent'], [729, 'AA', 'Excellent'],
+      [724, 'A', 'Strong'], [658, 'A', 'Strong'], [652, 'B', 'Fair'], [614, 'B', 'Fair'], [575, 'B', 'Fair'], [570, 'C', 'Limited'],
+      [564, 'C', 'Limited'], [476, 'C', 'Limited'], [471, 'D', 'Unestablished'], [394, 'D', 'Unestablished'], [300, 'D', 'Unestablished']
+    ];
+    for (const [score, grade, band] of cases) {
+      expect(gradeOf(score), `server ${score}`).toEqual({ grade, band });
+      expect(gradeOfUi(score), `browser ${score}`).toEqual({ grade, band });
+    }
+  });
+
   it('computes factors deterministically from trusted fields', () => {
     const f = computeFactors({ verification_status: 'verified', verified_on: '2026-01-01', joined_on: '2025-12-01', photo: null, bio: 'b', industry: 'Technology', city: 'Hilo', website: 'x.example', website_verified: false, founded: 2020, offers: 'o', looking: 'l' }, new Date('2026-09-27T00:00:00Z'));
-    expect(f).toEqual({ identity: 45, profile: 18, web: 10, history: 3, standing: 9 });
-    expect(totalOf(f)).toBe(768);
+    /* two of the eight details count (a one-letter bio does not); 9.8 months on Trulinq of 24; 8.8 months stamped of 12 */
+    expect(f).toEqual({ identity: 45, profile: 5, web: 10, history: 4, standing: 7 });
+    expect(totalOf(f)).toBe(691);
+    const full = computeFactors({ verification_status: 'verified', verified_on: '2025-01-01', joined_on: '2024-01-01', name: 'Ann Lee', company: 'Lee Co', role: 'Owner', country: 'United States', photo: '/p/a', bio: 'Real bio', industry: 'Retail', city: 'Hilo', website: 'lee.example', website_verified: true }, new Date('2026-09-27T00:00:00Z'));
+    expect(full).toEqual({ identity: 45, profile: 20, web: 15, history: 10, standing: 10 });
+    expect(totalOf(full)).toBe(850);
+    const fresh = (status: string) => computeFactors({ verification_status: status, verified_on: null, joined_on: '2026-09-27', photo: null, bio: '', industry: '', city: '', website: '', website_verified: false }, new Date('2026-09-27T00:00:00Z')).identity;
+    expect([fresh('pending'), fresh('unverified'), fresh('revoked')]).toEqual([12, 4, 0]);
     /* the live product's own numbers: Tyler, 26 days on Trulinq with the stamp → history 0, standing 1 */
     const t = computeFactors({ verification_status: 'verified', verified_on: '2026-09-01', joined_on: '2026-09-01', photo: 'x', bio: 'b', industry: 'Marketing', city: 'Hilo', website: 'trulinqid.com', website_verified: true, founded: 2020, offers: 'o', looking: 'l' }, new Date('2026-09-27T05:00:00Z'));
     expect([t.history, t.standing]).toEqual([0, 1]);

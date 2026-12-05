@@ -29,7 +29,7 @@
   .room { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 460px; max-height: min(720px, calc(100svh - 120px)); border-radius: 0; background: var(--ice-2); overflow: hidden; }
   .room__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 20px 24px 18px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
   .room__name { font-size: var(--fs-3); }
-  .room__topic { margin-top: 4px; font-size: .9375rem; color: var(--fg-soft); }
+  .room__topic { margin-top: 8px; font-size: .9375rem; color: var(--fg-soft); }
   .room__rule { padding-top: 6px; font-size: var(--fs-micro); color: var(--fg-mute); white-space: nowrap; }
   @media (max-width: 640px) { .room__rule { display: none; } .room__head { padding: 18px 18px 16px; } }
   .room__scroll { overflow-y: auto; overscroll-behavior: contain; padding: 22px 24px; }

@@ -1,0 +1,27 @@
+/* A live profile, explained (/profile-sample/): a real member's card and score on the desk, the reading beside it. */
+@layer pages {
+  .pshero__inner, .anat__inner { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: var(--sect-y) var(--gutter); }
+  .pshero__inner { display: grid; gap: 22px; justify-items: start; padding-top: clamp(56px, 7vw, 120px); padding-bottom: clamp(56px, 6vw, 104px); }
+  .pshero h1 { font-size: var(--fs-1); max-width: 11ch; }
+  .pshero .lead { max-width: 46ch; }
+
+  .anat__inner { display: grid; gap: clamp(36px, 4.4vw, 72px); align-items: start; }
+  @media (min-width: 1024px) { .anat__inner { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: var(--gutter); } .anat__open { grid-column: 2; } }
+  .anat__desk { display: grid; gap: clamp(24px, 3vw, 40px); justify-items: center; padding: clamp(28px, 3.4vw, 56px); background: var(--blue-desk, #1766E6); }
+  .anat__card { width: min(100%, 440px); }
+  .anat__idcard { width: 100%; box-shadow: var(--sh-lifted); }
+  .anat__loading { padding: 40px 0; color: #EAF2FF; text-align: center; }
+  .anat__gauge { width: min(100%, 360px); padding: 18px 18px 8px; border-radius: var(--r-object); background: var(--paper); box-shadow: var(--sh-lifted); }
+  html.anim .anat__desk:not(.is-in) .anat__card { opacity: 0; translate: 0 40px; rotate: -4deg; }
+  html.anim .anat__desk.is-in .anat__card { transition: opacity .5s var(--ease-x), translate 1s var(--ease-x), rotate 1s var(--ease-pop); }
+  html.anim .anat__desk:not(.is-in) .anat__gauge { opacity: 0; translate: 0 40px; rotate: 3deg; }
+  html.anim .anat__desk.is-in .anat__gauge { transition: opacity .5s var(--ease-x) .18s, translate 1s var(--ease-x) .18s, rotate 1s var(--ease-pop) .18s; }
+
+  .anat__read { display: grid; border-top: 1.5px solid var(--fg); }
+  .anat__read > div { display: grid; gap: 6px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 640px) { .anat__read > div { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 24px; } }
+  .anat__read dt { font-size: var(--fs-sm); font-weight: 500; color: var(--fg-soft); }
+  .anat__read dd { display: grid; gap: 6px; margin: 0; }
+  .anat__read b { font-size: 1.1875rem; font-weight: 600; letter-spacing: -.02em; }
+  .anat__read span { font-size: var(--fs-sm); line-height: 1.5; color: var(--fg-soft); }
+}

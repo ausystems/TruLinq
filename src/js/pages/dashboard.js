@@ -10,7 +10,7 @@ import { SITE } from '../../data/site.js';
 import { demoAccount } from '../../data/demo.js';
 
 const $ = (s) => document.querySelector(s);
-const MONTH = 30.4375 * 864e5; /* the score engine's month (server/lib/score.ts) */
+const MONTH = 2630016e3; /* the score engine's month, the live product's 30.44 days (server/lib/score.ts) */
 const dayOf = (iso) => (iso || '').slice(0, 10);
 const addDays = (iso, days) => new Date(new Date(dayOf(iso) + 'T12:00:00').getTime() + days * 864e5).toISOString().slice(0, 10);
 const addMonths = (iso, n) => { const d = new Date(dayOf(iso) + 'T12:00:00'); d.setMonth(d.getMonth() + n); return d.toISOString().slice(0, 10); };
@@ -18,7 +18,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 const businessDaysAfter = (iso, n) => { const d = new Date(dayOf(iso) + 'T12:00:00'); while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) n--; } return d.toISOString().slice(0, 10); };
 const STATUS = { verified: ['Verified · stamp active', 'tag--verified'], pending: ['In review', 'tag--pending'], unverified: ['Not verified yet', ''], revoked: ['Stamp revoked', 'tag--danger'] };
 const REQ = { submitted: ['Submitted', 'tag--pending'], in_review: ['In review', 'tag--pending'], approved: ['Approved', 'tag--verified'], rejected: ['Declined', 'tag--danger'], withdrawn: ['Withdrawn', ''] };
-const DETAIL = { photo: 'a profile photo', bio: 'a bio', industry: 'your industry', city: 'your city', website: 'your website', founded: 'the year you founded', offers: 'what you offer', looking: 'what you’re looking for' };
+const DETAIL = { name: 'your full name', company: 'your business name', role: 'your role', industry: 'your industry', country: 'your country', city: 'your city', bio: 'a bio', photo: 'a profile photo' };
 
 let me = null;
 
@@ -70,14 +70,16 @@ function paintTimeline() {
 function nextSteps(m) {
   const base = scoreOf(m.factors), out = [];
   const gain = (i, v) => { const f = [...m.factors]; f[i] = v; return scoreOf(f) - base; };
-  const [identity, , web, history, standing] = m.factors;
-  if (!identity) out.push(['Complete verification', gain(0, 45)]);
+  const [, , web, history, standing] = m.factors;
+  const verified = m.status === 'verified';
+  if (!verified) out.push([m.status === 'pending' ? 'Finish your review' : 'Complete verification', gain(0, 45)]);
   const missing = Object.entries(m.completeness || {}).filter(([k, v]) => !v && k !== 'photo').map(([k]) => k);
   const have = Object.values(m.completeness || {}).filter(Boolean).length;
   if (missing.length) out.push([`Add ${DETAIL[missing[0]]}`, gain(1, Math.round(((have + 1) / 8) * 20))]);
   if (web < 15) out.push([m.website ? 'Have your domain confirmed' : 'Link your business website', gain(2, m.website ? 15 : 10)]);
-  if (history < 10) out.push([`Stay on Trulinq past ${fmtDate(new Date(new Date(dayOf(m.joined) + 'T12:00:00').getTime() + (3 * history + 1.5) * MONTH).toISOString())}`, gain(3, history + 1)]);
-  if (identity && m.verifiedOn && standing < 10) out.push([`Hold your stamp past ${fmtDate(new Date(new Date(m.verifiedOn + 'T12:00:00').getTime() + (standing + .5) * MONTH).toISOString())}`, gain(4, standing + 1)]);
+  /* the next point of history comes at (h + 0.5) × 2.4 months on Trulinq, the next point of standing at (s + 0.5) × 1.2 months stamped */
+  if (history < 10) out.push([`Stay on Trulinq past ${fmtDate(new Date(new Date(dayOf(m.joined) + 'T12:00:00').getTime() + (history + .5) * 2.4 * MONTH).toISOString())}`, gain(3, history + 1)]);
+  if (verified && m.verifiedOn && standing < 10) out.push([`Hold your stamp past ${fmtDate(new Date(new Date(m.verifiedOn + 'T12:00:00').getTime() + (standing + .5) * 1.2 * MONTH).toISOString())}`, gain(4, standing + 1)]);
   return out.filter(([, g]) => g > 0).slice(0, 4);
 }
 
@@ -136,9 +138,22 @@ function paintCompleteness() {
   $('[data-photo-note]').hidden = !!c.photo;
 }
 
+/* the network rail: what is waiting in each, from the member's own lists (real accounts only) */
+async function paintSocial() {
+  const set = (k, v) => { const el = $(`[data-social-n="${k}"]`); if (el) el.textContent = v; };
+  if (me.demo) { ['requests', 'messages', 'notifications'].forEach((k) => set(k, '0')); return; }
+  try {
+    const [net, inbox, ntf] = await Promise.all([api.get('/me/network'), api.get('/me/conversations'), api.get('/me/notifications')]);
+    set('requests', net.incoming.length ? `${net.incoming.length} waiting` : String(net.connections.length));
+    set('messages', String(inbox.conversations.reduce((n, c) => n + c.unread, 0) || 0) + ' unread');
+    set('notifications', `${ntf.unread} unread`);
+  } catch { /* the rail keeps its dots; the pages themselves explain any problem */ }
+}
+
 function paintRail() {
   const m = me.member;
   paintCompleteness();
+  paintSocial();
 
   /* invitation code: real accounts only */
   const invite = me.referrals || { count: 0 };

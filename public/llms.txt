@@ -18,6 +18,10 @@ Membership is by invitation. Verified profiles show a 300 to 850 Trulinq Score b
 - [Privacy policy](https://tru-linq.vercel.app/privacy/): How Trulinq collects, uses, stores and deletes your data. Identity documents stay private, nothing is sold, and deleting your account takes one email.
 - [Terms of service](https://tru-linq.vercel.app/terms/): The Trulinq terms of service in plain language: accounts, verification, honest use, revocation, fees, content, liability and how changes are made.
 - [The PEMF Podcast](https://tru-linq.vercel.app/podcast/): The PEMF Podcast, featured on Trulinq: real conversations from a founder who is who he says he is. Follow its official Instagram for clips and updates.
+- [Protection Studio](https://tru-linq.vercel.app/protect/): Watermark contracts, pitch decks, revenue screenshots and photos with your name and the Trulinq mark, privately in your browser. Nothing is ever uploaded.
+- [Trulinq Score samples](https://tru-linq.vercel.app/score-demo/): See how the Trulinq Score reads for a verified member, an application in review and an unverified profile, and what each of the five factors is worth.
+- [Verification walkthrough](https://tru-linq.vercel.app/identity-demo/): A simulated walkthrough of the four checks behind the Trulinq Verified stamp: identity, business, presence and a person's review. Nothing is captured.
+- [A live profile](https://tru-linq.vercel.app/profile-sample/): A real member's public Trulinq profile, read from the record as the page loads: the stamp, the score, the business and the dates, each explained.
 
 ## Guides
 

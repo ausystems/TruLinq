@@ -10,9 +10,9 @@ var __esm = (fn, res, err) => function __init() {
     throw err = [e], e;
   }
 };
-var __export = (target, all) => {
+var __export = (target2, all) => {
   for (var name in all)
-    __defProp(target, name, { get: all[name], enumerable: true });
+    __defProp(target2, name, { get: all[name], enumerable: true });
 };
 
 // server/db/client.ts
@@ -96,28 +96,27 @@ var init_client = __esm({
 
 // server/lib/score.ts
 function gradeOf(score) {
-  if (score >= 740) return { grade: "AA", band: "Excellent" };
-  if (score >= 700) return { grade: "A", band: "Good" };
-  if (score >= 580) return { grade: "B", band: "Fair" };
-  if (score >= 480) return { grade: "C", band: "Limited" };
-  return { grade: "D", band: "Building" };
+  const points = (score - 300) / 5.5 + 1e-9;
+  const g3 = GRADES.find((x) => points >= x.min) ?? { grade: "D", band: "Unestablished" };
+  return { grade: g3.grade, band: g3.band };
 }
 function computeFactors(m, now = /* @__PURE__ */ new Date()) {
-  const verified = m.verification_status === "verified" && !!m.verified_on;
-  const details = [m.photo, m.bio, m.industry, m.city, m.website, m.founded, m.offers, m.looking].filter((v) => v !== null && v !== void 0 && String(v).trim() !== "").length;
-  const joined = asDate(m.joined_on) ?? now;
+  const status = m.verification_status;
   const verifiedOn = asDate(m.verified_on);
+  const verified = status === "verified" && !!verifiedOn;
+  const details = [m.name, m.company, m.role, m.industry, m.country, m.city, m.bio, m.photo].filter(filled).length;
+  const joined = asDate(m.joined_on) ?? now;
   return {
-    identity: verified ? 45 : 0,
+    identity: verified ? 45 : status === "pending" ? 12 : status === "revoked" ? 0 : 4,
     profile: Math.round(details / 8 * 20),
     web: m.website ? m.website_verified ? 15 : 10 : 0,
-    history: Math.min(10, Math.round(monthsBetween(joined, now) / 3)),
-    standing: verified && verifiedOn ? Math.min(10, Math.round(monthsBetween(verifiedOn, now))) : 0
+    history: Math.min(10, Math.round(Math.min(monthsBetween(joined, now), 24) / 24 * 10)),
+    standing: verified && verifiedOn ? Math.min(10, Math.round(Math.min(monthsBetween(verifiedOn, now), 12) / 12 * 10)) : 0
   };
 }
 async function refreshScore(db, memberId, now = /* @__PURE__ */ new Date()) {
   const { rows } = await db.query(
-    `select m.verification_status, m.verified_on, m.joined_on, m.photo, m.bio, m.industry, m.city, m.website, m.website_verified, m.founded, m.offers, m.looking, s.source
+    `select m.verification_status, m.verified_on, m.joined_on, m.name, m.company, m.role, m.country, m.photo, m.bio, m.industry, m.city, m.website, m.website_verified, m.founded, m.offers, m.looking, s.source
        from members m left join member_scores s on s.member_id = m.id where m.id = $1`,
     [memberId]
   );
@@ -134,12 +133,22 @@ async function refreshScore(db, memberId, now = /* @__PURE__ */ new Date()) {
   );
   return f;
 }
-var totalOf, monthsBetween, asDate;
+var totalOf, GRADES, MONTH, monthsBetween, filled, asDate;
 var init_score = __esm({
   "server/lib/score.ts"() {
     "use strict";
     totalOf = (f) => Math.round(300 + 5.5 * (f.identity + f.profile + f.web + f.history + f.standing));
-    monthsBetween = (from, to) => Math.max(0, (to.getTime() - from.getTime()) / (30.4375 * 864e5));
+    GRADES = [
+      { min: 90, grade: "AAA", band: "Exceptional" },
+      { min: 78, grade: "AA", band: "Excellent" },
+      { min: 65, grade: "A", band: "Strong" },
+      { min: 50, grade: "B", band: "Fair" },
+      { min: 32, grade: "C", band: "Limited" },
+      { min: -Infinity, grade: "D", band: "Unestablished" }
+    ];
+    MONTH = 2630016e3;
+    monthsBetween = (from, to) => Math.max(0, (to.getTime() - from.getTime()) / MONTH);
+    filled = (v) => typeof v === "string" && v.trim().length > 1;
     asDate = (d) => d ? d instanceof Date ? d : /* @__PURE__ */ new Date(String(d).slice(0, 10) + "T12:00:00Z") : null;
   }
 });
@@ -225,9 +234,9 @@ async function insertMemberWithRetry(insert, baseSlug, nextCode) {
   }
 }
 function completeness(row) {
-  return { photo: !!row.photo, bio: !!row.bio, industry: !!row.industry, city: !!row.city, website: !!row.website, founded: !!row.founded, offers: !!row.offers, looking: !!row.looking };
+  return { name: has(row.name), company: has(row.company), role: has(row.role), industry: has(row.industry), country: has(row.country), city: has(row.city), bio: has(row.bio), photo: has(row.photo) };
 }
-var MEMBER_COLUMNS, MEMBER_FROM, iso, PROFILE_DETAILS;
+var MEMBER_COLUMNS, MEMBER_FROM, iso, PROFILE_DETAILS, has;
 var init_members = __esm({
   "server/lib/members.ts"() {
     "use strict";
@@ -239,7 +248,8 @@ var init_members = __esm({
   s.identity as s_identity, s.profile as s_profile, s.web as s_web, s.history as s_history, s.standing as s_standing, s.total as s_total, s.source as s_source`;
     MEMBER_FROM = `from members m left join member_scores s on s.member_id = m.id`;
     iso = (d) => d ? d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10) : null;
-    PROFILE_DETAILS = ["photo", "bio", "industry", "city", "website", "founded", "offers", "looking"];
+    PROFILE_DETAILS = ["name", "company", "role", "industry", "country", "city", "bio", "photo"];
+    has = (v) => typeof v === "string" && v.trim().length > 1;
   }
 });
 
@@ -990,8 +1000,8 @@ function defineLazy(object2, key, getter) {
 function objectClone(obj) {
   return Object.create(Object.getPrototypeOf(obj), Object.getOwnPropertyDescriptors(obj));
 }
-function assignProp(target, prop, value) {
-  Object.defineProperty(target, prop, {
+function assignProp(target2, prop, value) {
+  Object.defineProperty(target2, prop, {
     value,
     writable: true,
     enumerable: true,
@@ -1005,8 +1015,8 @@ function rawShape(def) {
 function sourceShape(schema2) {
   return rawShape(schema2._zod.def) ?? schema2._zod.def.shape;
 }
-function deferProp(target, key, getter) {
-  Object.defineProperty(target, key, {
+function deferProp(target2, key, getter) {
+  Object.defineProperty(target2, key, {
     get() {
       const value = getter();
       assignProp(this, key, value);
@@ -1016,36 +1026,36 @@ function deferProp(target, key, getter) {
     configurable: true
   });
 }
-function putProp(target, key, value) {
-  if (key in target)
-    assignProp(target, key, value);
+function putProp(target2, key, value) {
+  if (key in target2)
+    assignProp(target2, key, value);
   else
-    target[key] = value;
+    target2[key] = value;
 }
-function mirrorShape(target, source, keys, wrap) {
+function mirrorShape(target2, source, keys, wrap) {
   const raw = sourceShape(source);
   for (const key of keys) {
     const desc = Object.getOwnPropertyDescriptor(raw, key);
     if (!desc.enumerable)
       continue;
     if (desc.get) {
-      deferProp(target, key, () => {
+      deferProp(target2, key, () => {
         const value = source._zod.def.shape[key];
         return wrap ? wrap(value, key) : value;
       });
     } else
-      putProp(target, key, wrap ? wrap(desc.value, key) : desc.value);
+      putProp(target2, key, wrap ? wrap(desc.value, key) : desc.value);
   }
 }
-function mirrorProps(target, source) {
+function mirrorProps(target2, source) {
   for (const key of Reflect.ownKeys(source)) {
     const desc = Object.getOwnPropertyDescriptor(source, key);
     if (!desc.enumerable)
       continue;
     if (desc.get)
-      deferProp(target, key, () => source[key]);
+      deferProp(target2, key, () => source[key]);
     else
-      putProp(target, key, desc.value);
+      putProp(target2, key, desc.value);
   }
 }
 function mergeDefs(...defs) {
@@ -1224,35 +1234,35 @@ function normalizeParams(_params) {
   return params;
 }
 function createTransparentProxy(getter) {
-  let target;
+  let target2;
   return new Proxy({}, {
     get(_, prop, receiver) {
-      target ?? (target = getter());
-      return Reflect.get(target, prop, receiver);
+      target2 ?? (target2 = getter());
+      return Reflect.get(target2, prop, receiver);
     },
     set(_, prop, value, receiver) {
-      target ?? (target = getter());
-      return Reflect.set(target, prop, value, receiver);
+      target2 ?? (target2 = getter());
+      return Reflect.set(target2, prop, value, receiver);
     },
     has(_, prop) {
-      target ?? (target = getter());
-      return Reflect.has(target, prop);
+      target2 ?? (target2 = getter());
+      return Reflect.has(target2, prop);
     },
     deleteProperty(_, prop) {
-      target ?? (target = getter());
-      return Reflect.deleteProperty(target, prop);
+      target2 ?? (target2 = getter());
+      return Reflect.deleteProperty(target2, prop);
     },
     ownKeys(_) {
-      target ?? (target = getter());
-      return Reflect.ownKeys(target);
+      target2 ?? (target2 = getter());
+      return Reflect.ownKeys(target2);
     },
     getOwnPropertyDescriptor(_, prop) {
-      target ?? (target = getter());
-      return Reflect.getOwnPropertyDescriptor(target, prop);
+      target2 ?? (target2 = getter());
+      return Reflect.getOwnPropertyDescriptor(target2, prop);
     },
     defineProperty(_, prop, descriptor) {
-      target ?? (target = getter());
-      return Reflect.defineProperty(target, prop, descriptor);
+      target2 ?? (target2 = getter());
+      return Reflect.defineProperty(target2, prop, descriptor);
     }
   });
 }
@@ -1723,10 +1733,10 @@ function $constructor(name, initializer3, proto, params) {
       let up = own2;
       while (up && up !== ctorProto)
         up = Object.getPrototypeOf(up);
-      const target = up ?? own2;
-      if (!initialized.has(target)) {
-        initialized.add(target);
-        members(target, protoMembers);
+      const target2 = up ?? own2;
+      if (!initialized.has(target2)) {
+        initialized.add(target2);
+        members(target2, protoMembers);
       }
     }
     const proto2 = _.prototype;
@@ -13210,8 +13220,8 @@ function withParser(schema2, parser) {
     installCompiledUserMethods(clone2, schema2, parser);
   return clone2;
 }
-function installCompiledUserMethods(target, source, parser) {
-  const targetAny = target;
+function installCompiledUserMethods(target2, source, parser) {
+  const targetAny = target2;
   const sourceAny = source;
   if (typeof sourceAny.safeParse === "function") {
     const originalSafeParse = sourceAny.safeParse;
@@ -15806,26 +15816,26 @@ function _stringFormat(Class2, format, fnOrRegex, _params = {}) {
 }
 
 // node_modules/zod/v4/core/to-json-schema.js
-function assignProps(target, ...sources) {
+function assignProps(target2, ...sources) {
   for (const source of sources) {
     for (const key of Reflect.ownKeys(source)) {
       if (Object.prototype.propertyIsEnumerable.call(source, key)) {
-        assignProp(target, key, source[key]);
+        assignProp(target2, key, source[key]);
       }
     }
   }
-  return target;
+  return target2;
 }
 function initializeContext(params) {
-  let target = params?.target ?? "draft-2020-12";
-  if (target === "draft-4")
-    target = "draft-04";
-  if (target === "draft-7")
-    target = "draft-07";
+  let target2 = params?.target ?? "draft-2020-12";
+  if (target2 === "draft-4")
+    target2 = "draft-04";
+  if (target2 === "draft-7")
+    target2 = "draft-07";
   return {
     processors: params.processors ?? {},
     metadataRegistry: params?.metadata ?? globalRegistry,
-    target,
+    target: target2,
     unrepresentable: params?.unrepresentable ?? "throw",
     override: params?.override ?? (() => {
     }),
@@ -16328,8 +16338,8 @@ var createToJSONSchemaMethod = (schema2, processors = {}) => (params) => {
   return finalize(ctx, schema2);
 };
 var createStandardJSONSchemaMethod = (schema2, io, processors = {}) => (params) => {
-  const { libraryOptions, target } = params ?? {};
-  const ctx = initializeContext({ ...libraryOptions ?? {}, target, io, processors });
+  const { libraryOptions, target: target2 } = params ?? {};
+  const ctx = initializeContext({ ...libraryOptions ?? {}, target: target2, io, processors });
   processSchema(schema2, ctx);
   extractDefs(ctx, schema2);
   return finalize(ctx, schema2);
@@ -17523,8 +17533,8 @@ var ZodType = /* @__PURE__ */ $constructor("ZodType", (inst, def) => {
   catch(params) {
     return _catch2(this, params);
   },
-  pipe(target) {
-    return pipe(this, target);
+  pipe(target2) {
+    return pipe(this, target2);
   },
   readonly() {
     return readonly(this);
@@ -20045,7 +20055,8 @@ update members set photo = '/portraits/ahmad-khalid' where slug = 'ahmad-khalid'
 update member_scores s set profile = 20, total = 740
   from members m
  where m.id = s.member_id and m.slug = 'ahmad-khalid' and s.source = 'seed' and s.profile = 15;
-` }
+` },
+  { name: "005_social", sql: "-- Your network, messages and notifications, as on the live product (trulinqid.com/network, /messages,\n-- /notifications). Connections are mutual and need both members verified; follows are one-way; messages are\n-- private, one to one, and only between verified members; notifications record what happened to a member, in order.\n\ncreate table connections (\n  id uuid primary key default gen_random_uuid(),\n  requester_id uuid not null references members (id) on delete cascade,\n  addressee_id uuid not null references members (id) on delete cascade,\n  status text not null default 'pending' check (status in ('pending', 'accepted')),\n  created_at timestamptz not null default now(),\n  responded_at timestamptz,\n  check (requester_id <> addressee_id)\n);\n-- one connection (or request) per pair, whoever asked first\ncreate unique index connections_pair_idx on connections (least(requester_id, addressee_id), greatest(requester_id, addressee_id));\ncreate index connections_addressee_idx on connections (addressee_id, status);\ncreate index connections_requester_idx on connections (requester_id, status);\n\ncreate table follows (\n  follower_id uuid not null references members (id) on delete cascade,\n  followee_id uuid not null references members (id) on delete cascade,\n  created_at timestamptz not null default now(),\n  primary key (follower_id, followee_id),\n  check (follower_id <> followee_id)\n);\ncreate index follows_followee_idx on follows (followee_id, created_at desc);\n\ncreate table direct_messages (\n  id uuid primary key default gen_random_uuid(),\n  sender_id uuid not null references members (id) on delete cascade,\n  recipient_id uuid not null references members (id) on delete cascade,\n  body text not null check (length(body) between 1 and 2000),\n  created_at timestamptz not null default now(),\n  read_at timestamptz,\n  check (sender_id <> recipient_id)\n);\ncreate index direct_messages_pair_idx on direct_messages (least(sender_id, recipient_id), greatest(sender_id, recipient_id), created_at);\ncreate index direct_messages_unread_idx on direct_messages (recipient_id) where read_at is null;\n\ncreate table notifications (\n  id uuid primary key default gen_random_uuid(),\n  member_id uuid not null references members (id) on delete cascade,\n  kind text not null check (kind in ('verification', 'endorsement', 'connection_request', 'connection_accepted', 'follow', 'message')),\n  actor_id uuid references members (id) on delete set null,\n  data jsonb not null default '{}'::jsonb,\n  created_at timestamptz not null default now(),\n  read_at timestamptz\n);\ncreate index notifications_member_idx on notifications (member_id, created_at desc);\n" }
 ];
 
 // server/db/migrate.ts
@@ -20332,6 +20343,7 @@ var verificationSubmitSchema = external_exports.object({
 var postSchema = external_exports.object({ kind: external_exports.enum(POST_KINDS), body: trimmed(2e3, 1) });
 var messageSchema = external_exports.object({ body: trimmed(2e3, 1) });
 var endorsementSchema = external_exports.object({ body: trimmed(600, 10) });
+var respondSchema = external_exports.object({ action: external_exports.enum(["accept", "decline"]) });
 var feedQuerySchema = external_exports.object({ kind: external_exports.enum(POST_KINDS).optional(), before: external_exports.string().datetime({ offset: true }).optional(), limit: external_exports.coerce.number().int().min(1).max(50).default(20) });
 var contactSchema = external_exports.object({
   topic: external_exports.enum(["support", "fraud", "privacy", "enterprise"]),
@@ -20466,7 +20478,7 @@ async function resetRequest(req, ctx) {
   if (user) {
     const token = randomBytes3(32).toString("base64url");
     await ctx.db.query("insert into password_resets (user_id, token_hash, expires_at) values ($1, $2, now() + interval '1 hour')", [user.id, hashToken(token)]);
-    const link = `${ctx.env.APP_ORIGIN.replace(/\/$/, "")}/auth/?reset=${token}`;
+    const link = `${ctx.env.APP_ORIGIN.replace(/\/$/, "")}/reset-password/?token=${token}`;
     await sendEmail(ctx.env, { to: input2.email, subject: "Reset your Trulinq password", text: `Use this link within the hour to choose a new password:
 
 ${link}
@@ -20748,6 +20760,203 @@ async function uploadDocument(req, ctx, params) {
 // server/routes/content.ts
 init_client();
 init_members();
+
+// server/routes/social.ts
+init_members();
+var BRIEF = "m.slug, m.name, m.role, m.company, m.photo, m.verification_status";
+var brief = (r) => ({ id: r.slug, name: r.name, role: r.role, company: r.company, photo: r.photo || null, verified: r.verification_status === "verified" });
+var iso2 = (d) => d ? new Date(d).toISOString() : null;
+async function notify(db, memberId, kind, actorId, data = {}) {
+  await db.query("insert into notifications (member_id, kind, actor_id, data) values ($1, $2, $3, $4::jsonb)", [memberId, kind, actorId, JSON.stringify(data)]);
+}
+async function target(ctx, slugParam) {
+  const t = await memberBySlug(ctx.db, parse3(slug, slugParam));
+  if (!t || t.visibility !== "public") throw errors.notFound("member_not_found", "No member with that address.");
+  return t;
+}
+var pairWhere = "least(requester_id, addressee_id) = least($1::uuid, $2::uuid) and greatest(requester_id, addressee_id) = greatest($1::uuid, $2::uuid)";
+async function myNetwork(_req, ctx) {
+  const { member } = requireMember(ctx);
+  const q = async (sql) => (await ctx.db.query(sql, [member.id])).rows;
+  const incoming = await q(`select c.id, c.created_at as at, ${BRIEF} from connections c join members m on m.id = c.requester_id where c.addressee_id = $1 and c.status = 'pending' order by c.created_at desc`);
+  const outgoing = await q(`select c.id, c.created_at as at, ${BRIEF} from connections c join members m on m.id = c.addressee_id where c.requester_id = $1 and c.status = 'pending' order by c.created_at desc`);
+  const accepted = await q(`select c.id, c.responded_at as at, ${BRIEF} from connections c join members m on m.id = (case when c.requester_id = $1 then c.addressee_id else c.requester_id end) where (c.requester_id = $1 or c.addressee_id = $1) and c.status = 'accepted' order by c.responded_at desc`);
+  const following = await q(`select f.created_at as at, ${BRIEF} from follows f join members m on m.id = f.followee_id where f.follower_id = $1 order by f.created_at desc`);
+  const followers = await q(`select f.created_at as at, ${BRIEF} from follows f join members m on m.id = f.follower_id where f.followee_id = $1 order by f.created_at desc`);
+  const item = (r) => ({ ...r.id ? { id: r.id } : {}, since: iso2(r.at), member: brief(r) });
+  return json2({ incoming: incoming.map(item), outgoing: outgoing.map(item), connections: accepted.map(item), following: following.map(item), followers: followers.map(item), canConnect: member.verification_status === "verified" });
+}
+async function relationship(_req, ctx, params) {
+  const { member } = requireMember(ctx);
+  const t = await target(ctx, params["slug"]);
+  if (t.id === member.id) return json2({ self: true });
+  const c = (await ctx.db.query(`select id, requester_id, status from connections where ${pairWhere}`, [member.id, t.id])).rows[0];
+  const f = (await ctx.db.query("select 1 from follows where follower_id = $1 and followee_id = $2", [member.id, t.id])).rows.length > 0;
+  const both = member.verification_status === "verified" && t.verification_status === "verified";
+  return json2({
+    self: false,
+    following: f,
+    canConnect: both,
+    canMessage: both,
+    connection: c ? { id: c.id, state: c.status === "accepted" ? "connected" : c.requester_id === member.id ? "sent" : "received" } : null
+  });
+}
+async function connect(_req, ctx, params) {
+  const { session: session2, member } = requireVerified(ctx);
+  const t = await target(ctx, params["slug"]);
+  if (t.id === member.id) throw new HttpError(400, "self_connection", "You cannot connect with yourself.");
+  if (t.verification_status !== "verified") throw new HttpError(409, "not_verified", "Connections are between verified members, and this member isn\u2019t verified yet.");
+  await rateLimit(ctx.db, `connect:user:${session2.user_id}`, 40, 86400);
+  const result = await ctx.db.transaction(async (tx) => {
+    const c = (await tx.query(`select id, requester_id, status from connections where ${pairWhere} for update`, [member.id, t.id])).rows[0];
+    if (c && c.status === "accepted") return { id: c.id, state: "connected", changed: false };
+    if (c && c.requester_id === member.id) return { id: c.id, state: "sent", changed: false };
+    if (c) {
+      await tx.query(`update connections set status = 'accepted', responded_at = now() where id = $1`, [c.id]);
+      await notify(tx, t.id, "connection_accepted", member.id);
+      return { id: c.id, state: "connected", changed: true };
+    }
+    const row = (await tx.query("insert into connections (requester_id, addressee_id) values ($1, $2) returning id", [member.id, t.id])).rows[0];
+    await notify(tx, t.id, "connection_request", member.id);
+    return { id: row.id, state: "sent", changed: true };
+  });
+  if (result.changed) await audit(ctx.db, { action: result.state === "connected" ? "connection.accepted" : "connection.requested", subjectType: "connection", subjectId: result.id, actorUserId: session2.user_id, actorMemberId: member.id, ipHash: ctx.ipHash });
+  return json2({ connection: { id: result.id, state: result.state } }, result.changed && result.state === "sent" ? 201 : 200);
+}
+async function respond(req, ctx, params) {
+  const { session: session2, member } = requireVerified(ctx);
+  const id = parse3(uuid3, params["id"]);
+  const input2 = parse3(respondSchema, req.body);
+  const c = (await ctx.db.query("select id, requester_id, addressee_id, status from connections where id = $1", [id])).rows[0];
+  if (!c || c.addressee_id !== member.id) throw errors.notFound("request_not_found", "No such request.");
+  if (c.status !== "pending") throw new HttpError(409, "request_closed", "That request has already been answered.");
+  await ctx.db.transaction(async (tx) => {
+    if (input2.action === "accept") {
+      await tx.query(`update connections set status = 'accepted', responded_at = now() where id = $1`, [id]);
+      await notify(tx, c.requester_id, "connection_accepted", member.id);
+    } else {
+      await tx.query("delete from connections where id = $1", [id]);
+    }
+    await tx.query(`delete from notifications where member_id = $1 and actor_id = $2 and kind = 'connection_request'`, [member.id, c.requester_id]);
+  });
+  await audit(ctx.db, { action: input2.action === "accept" ? "connection.accepted" : "connection.declined", subjectType: "connection", subjectId: id, actorUserId: session2.user_id, actorMemberId: member.id, ipHash: ctx.ipHash });
+  return json2({ connection: { id, state: input2.action === "accept" ? "connected" : "declined" } });
+}
+async function removeConnection(_req, ctx, params) {
+  const { session: session2, member } = requireMember(ctx);
+  const id = parse3(uuid3, params["id"]);
+  const c = (await ctx.db.query("select requester_id, addressee_id, status from connections where id = $1", [id])).rows[0];
+  const mine = c && (c.requester_id === member.id || c.addressee_id === member.id && c.status === "accepted");
+  if (!c || !mine) throw errors.notFound("connection_not_found", "No such connection.");
+  await ctx.db.query("delete from connections where id = $1", [id]);
+  await audit(ctx.db, { action: c.status === "accepted" ? "connection.removed" : "connection.withdrawn", subjectType: "connection", subjectId: id, actorUserId: session2.user_id, actorMemberId: member.id, ipHash: ctx.ipHash });
+  return json2({ ok: true });
+}
+async function follow(_req, ctx, params) {
+  const { session: session2, member } = requireMember(ctx);
+  const t = await target(ctx, params["slug"]);
+  if (t.id === member.id) throw new HttpError(400, "self_follow", "You cannot follow yourself.");
+  await rateLimit(ctx.db, `follow:user:${session2.user_id}`, 200, 86400);
+  const added = await ctx.db.transaction(async (tx) => {
+    const r = await tx.query("insert into follows (follower_id, followee_id) values ($1, $2) on conflict do nothing returning follower_id", [member.id, t.id]);
+    if (!r.rows.length) return false;
+    await tx.query("update members set followers = followers + 1 where id = $1", [t.id]);
+    await tx.query("update members set following = following + 1 where id = $1", [member.id]);
+    await notify(tx, t.id, "follow", member.id);
+    return true;
+  });
+  return json2({ following: true }, added ? 201 : 200);
+}
+async function unfollow(_req, ctx, params) {
+  const { member } = requireMember(ctx);
+  const t = await target(ctx, params["slug"]);
+  await ctx.db.transaction(async (tx) => {
+    const r = await tx.query("delete from follows where follower_id = $1 and followee_id = $2 returning follower_id", [member.id, t.id]);
+    if (!r.rows.length) return;
+    await tx.query("update members set followers = greatest(0, followers - 1) where id = $1", [t.id]);
+    await tx.query("update members set following = greatest(0, following - 1) where id = $1", [member.id]);
+  });
+  return json2({ following: false });
+}
+async function conversations(_req, ctx) {
+  const { member } = requireMember(ctx);
+  const { rows } = await ctx.db.query(
+    `with mine as (
+       select case when sender_id = $1 then recipient_id else sender_id end as other_id, body, created_at, sender_id, recipient_id, read_at
+         from direct_messages where sender_id = $1 or recipient_id = $1
+     ), last as (
+       select distinct on (other_id) other_id, body, created_at, sender_id from mine order by other_id, created_at desc
+     ), unread as (
+       select other_id, count(*)::int as n from mine where recipient_id = $1 and read_at is null group by other_id
+     )
+     select l.body, l.created_at, l.sender_id, coalesce(u.n, 0) as unread, ${BRIEF}
+       from last l join members m on m.id = l.other_id left join unread u on u.other_id = l.other_id
+      order by l.created_at desc limit 100`,
+    [member.id]
+  );
+  return json2({ conversations: rows.map((r) => ({ with: brief(r), last: { body: r.body, at: iso2(r.created_at), fromMe: r.sender_id === member.id }, unread: Number(r.unread) })), canMessage: member.verification_status === "verified" });
+}
+async function thread(_req, ctx, params) {
+  const { member } = requireMember(ctx);
+  const t = await target(ctx, params["slug"]);
+  const { rows } = await ctx.db.query(
+    "select id, sender_id, body, created_at, read_at from direct_messages where (sender_id = $1 and recipient_id = $2) or (sender_id = $2 and recipient_id = $1) order by created_at asc limit 500",
+    [member.id, t.id]
+  );
+  return json2({
+    with: brief(t),
+    canSend: member.verification_status === "verified" && t.verification_status === "verified" && t.id !== member.id,
+    messages: rows.map((r) => ({ id: r.id, body: r.body, at: iso2(r.created_at), fromMe: r.sender_id === member.id, read: !!r.read_at }))
+  });
+}
+async function markThreadRead(_req, ctx, params) {
+  const { member } = requireMember(ctx);
+  const t = await target(ctx, params["slug"]);
+  await ctx.db.query("update direct_messages set read_at = now() where recipient_id = $1 and sender_id = $2 and read_at is null", [member.id, t.id]);
+  await ctx.db.query(`update notifications set read_at = now() where member_id = $1 and actor_id = $2 and kind = 'message' and read_at is null`, [member.id, t.id]);
+  return json2({ ok: true });
+}
+async function sendMessage(req, ctx, params) {
+  const { session: session2, member } = requireVerified(ctx);
+  const t = await target(ctx, params["slug"]);
+  if (t.id === member.id) throw new HttpError(400, "self_message", "You cannot message yourself.");
+  if (t.verification_status !== "verified") throw new HttpError(409, "not_verified", "Messages are between verified members, and this member isn\u2019t verified yet.");
+  await rateLimit(ctx.db, `dm:user:${session2.user_id}`, 60, 3600);
+  const input2 = parse3(messageSchema, req.body);
+  const row = await ctx.db.transaction(async (tx) => {
+    const m = (await tx.query("insert into direct_messages (sender_id, recipient_id, body) values ($1, $2, $3) returning id, created_at", [member.id, t.id, input2.body])).rows[0];
+    await tx.query(`delete from notifications where member_id = $1 and actor_id = $2 and kind = 'message' and read_at is null`, [t.id, member.id]);
+    await notify(tx, t.id, "message", member.id);
+    return m;
+  });
+  return json2({ message: { id: row.id, body: input2.body, at: iso2(row.created_at), fromMe: true, read: false } }, 201);
+}
+async function myNotifications(_req, ctx) {
+  const { member } = requireMember(ctx);
+  const { rows } = await ctx.db.query(
+    `select n.id, n.kind, n.data, n.created_at, n.read_at, ${BRIEF}
+       from notifications n left join members m on m.id = n.actor_id
+      where n.member_id = $1 order by n.created_at desc limit 100`,
+    [member.id]
+  );
+  const unread = (await ctx.db.query("select count(*)::int as n from notifications where member_id = $1 and read_at is null", [member.id])).rows[0]?.n ?? 0;
+  return json2({
+    unread: Number(unread),
+    notifications: rows.map((r) => ({ id: r.id, kind: r.kind, data: r.data || {}, at: iso2(r.created_at), read: !!r.read_at, actor: r.slug ? brief(r) : null }))
+  });
+}
+async function readNotifications(_req, ctx) {
+  const { member } = requireMember(ctx);
+  await ctx.db.query("update notifications set read_at = now() where member_id = $1 and read_at is null", [member.id]);
+  return json2({ ok: true });
+}
+async function clearNotifications(_req, ctx) {
+  const { member } = requireMember(ctx);
+  await ctx.db.query("delete from notifications where member_id = $1", [member.id]);
+  return json2({ ok: true });
+}
+
+// server/routes/content.ts
 var post = (p) => ({ id: p.id, by: p.slug, kind: p.kind, text: p.body, replies: p.reply_count, at: p.created_at.toISOString(), author: { id: p.slug, name: p.name, company: p.company, role: p.role, photo: p.photo || null } });
 var POST_SELECT = `select p.id, p.kind, p.body, p.reply_count, p.created_at, m.slug, m.name, m.company, m.role, m.photo from posts p join members m on m.id = p.member_id`;
 async function listPosts(req, ctx) {
@@ -20818,12 +21027,13 @@ async function createEndorsement(req, ctx, params) {
   const slug2 = parse3(slug, params["slug"]);
   await rateLimit(ctx.db, `endorse:user:${session2.user_id}`, 20, 86400);
   const input2 = parse3(endorsementSchema, req.body);
-  const target = await memberBySlug(ctx.db, slug2);
-  if (!target || target.visibility !== "public") throw errors.notFound("member_not_found", "No member with that address.");
-  if (target.id === member.id) throw new HttpError(400, "self_endorsement", "You cannot endorse yourself.");
+  const target2 = await memberBySlug(ctx.db, slug2);
+  if (!target2 || target2.visibility !== "public") throw errors.notFound("member_not_found", "No member with that address.");
+  if (target2.id === member.id) throw new HttpError(400, "self_endorsement", "You cannot endorse yourself.");
   try {
-    const row = (await ctx.db.query("insert into endorsements (to_member_id, from_member_id, body) values ($1, $2, $3) returning id, created_at", [target.id, member.id, input2.body])).rows[0];
-    await audit(ctx.db, { action: "endorsement.created", subjectType: "member", subjectId: target.id, actorUserId: session2.user_id, actorMemberId: member.id, data: { endorsement: row.id }, ipHash: ctx.ipHash });
+    const row = (await ctx.db.query("insert into endorsements (to_member_id, from_member_id, body) values ($1, $2, $3) returning id, created_at", [target2.id, member.id, input2.body])).rows[0];
+    await notify(ctx.db, target2.id, "endorsement", member.id);
+    await audit(ctx.db, { action: "endorsement.created", subjectType: "member", subjectId: target2.id, actorUserId: session2.user_id, actorMemberId: member.id, data: { endorsement: row.id }, ipHash: ctx.ipHash });
     return json2({ endorsement: { id: row.id, text: input2.body, date: row.created_at.toISOString().slice(0, 10), from: { id: member.slug, name: member.name, role: member.role, company: member.company, photo: member.photo || null } } }, 201);
   } catch (e) {
     if (isUniqueViolation(e)) throw errors.conflict("already_endorsed", "You have already endorsed this member. One per person, always public.");
@@ -20908,6 +21118,7 @@ async function decide(req, ctx, params) {
       await tx.query(`update members set verification_status = 'unverified', updated_at = now() where id = $1`, [r.member_id]);
     }
     await refreshScore(tx, r.member_id, ctx.now());
+    await notify(tx, r.member_id, "verification", null, { decision: input2.decision });
     await audit(tx, { action: `verification.${input2.decision}`, subjectType: "verification_request", subjectId: id, actorUserId: admin.user_id, data: { member: r.member_id, note: input2.note ?? null }, ipHash: ctx.ipHash });
     return r.member_id;
   });
@@ -21002,7 +21213,22 @@ var ROUTES = [
   { method: "POST", pattern: "/admin/verification/:id/decision", handler: decide },
   { method: "POST", pattern: "/admin/members/:slug/status", handler: setMemberStatus },
   { method: "POST", pattern: "/admin/scores/recompute", handler: recomputeScores },
-  { method: "GET", pattern: "/admin/audit", handler: auditLog }
+  { method: "GET", pattern: "/admin/audit", handler: auditLog },
+  /* your network, messages and notifications (migration 005) */
+  { method: "GET", pattern: "/me/network", handler: myNetwork },
+  { method: "GET", pattern: "/members/:slug/relationship", handler: relationship },
+  { method: "POST", pattern: "/members/:slug/connect", handler: connect },
+  { method: "POST", pattern: "/me/connections/:id/respond", handler: respond },
+  { method: "DELETE", pattern: "/me/connections/:id", handler: removeConnection },
+  { method: "POST", pattern: "/members/:slug/follow", handler: follow },
+  { method: "DELETE", pattern: "/members/:slug/follow", handler: unfollow },
+  { method: "GET", pattern: "/me/conversations", handler: conversations },
+  { method: "GET", pattern: "/me/conversations/:slug", handler: thread },
+  { method: "POST", pattern: "/me/conversations/:slug", handler: sendMessage },
+  { method: "POST", pattern: "/me/conversations/:slug/read", handler: markThreadRead },
+  { method: "GET", pattern: "/me/notifications", handler: myNotifications },
+  { method: "POST", pattern: "/me/notifications/read", handler: readNotifications },
+  { method: "DELETE", pattern: "/me/notifications", handler: clearNotifications }
 ];
 var SAFE = /* @__PURE__ */ new Set(["GET", "HEAD", "OPTIONS"]);
 function selfOrigin(req) {

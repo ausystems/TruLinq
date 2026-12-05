@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <!--@include(partials/head.html)-->
+  <title>A live Trulinq profile, explained part by part</title>
+  <meta name="description" content="A real member's public Trulinq profile, read from the record as the page loads: the stamp, the score, the business and the dates, each explained.">
+  <script type="module" src="/src/js/pages/profile-sample.js"></script>
+</head>
+<body>
+  <!--@include(partials/nav.html)-->
+  <main id="main" class="page">
+
+    <section class="panel panel--ice pshero" aria-labelledby="pshero-title">
+      <div class="pshero__inner">
+        <h1 id="pshero-title" class="display">A live profile, explained.</h1>
+        <p class="lead">A real member’s public profile, read from the record as this page loads. Beside it, what each part means and who put it there.</p>
+      </div>
+      <span class="stk page-stk" data-sticker aria-hidden="true" style="--r:4deg;--sd:500ms"><img src="/stickers/av-point.webp" width="499" height="467" alt="" decoding="async"><span class="bubble" style="--bx:-58%;--by:-8%;--br:-5deg;--tail-x:82%">Read it like a reviewer.</span></span>
+    </section>
+
+    <!-- ── The profile on the desk, and the reading of it: every value on the right comes from the same record ── -->
+    <section class="panel panel--paper anat" aria-labelledby="anat-title">
+      <div class="anat__inner">
+        <h2 id="anat-title" class="sr-only">The profile and what it means</h2>
+        <div class="anat__desk" data-inview>
+          <div class="anat__card" data-ps-card><p class="anat__loading">Loading the latest verification data…</p></div>
+          <div class="anat__gauge" data-ps-gauge></div>
+        </div>
+        <dl class="anat__read" data-ps-read>
+          <div><dt>The stamp</dt><dd><b data-ps="stamp">Checking…</b><span>Issued after a person on the review team checked the ID and the business. It can be revoked at any time.</span></dd></div>
+          <div><dt>The score</dt><dd><b data-ps="score">Checking…</b><span>Read from five factors in the record. It is not a credit score and it is not an endorsement.</span></dd></div>
+          <div><dt>The business</dt><dd><b data-ps="business">Checking…</b><span>Matched against the public registry where it was filed.</span></dd></div>
+          <div><dt>Where</dt><dd><b data-ps="place">Checking…</b><span>The place the member gave, shown as they gave it.</span></dd></div>
+          <div><dt>On Trulinq since</dt><dd><b data-ps="joined">Checking…</b><span>Time on Trulinq adds to the score for the first 24 months.</span></dd></div>
+        </dl>
+        <a class="arrow-link arrow-link--lg anat__open" href="/members/tyler-shirakawa/" data-ps-link><span>Open the full profile</span></a>
+      </div>
+    </section>
+
+    <section class="panel panel--blue cta" id="join" aria-labelledby="cta-title">
+      <!--@include(partials/cta-seal.html)-->
+      <div class="cta__inner">
+        <h2 id="cta-title" class="display">Yours could read like this.</h2>
+        <p class="cta__lead">Apply, and a person checks your identity and your business. Your profile carries the stamp from the day they sign off.</p>
+        <!--@include(partials/cta-actions.html)-->
+      </div>
+    </section>
+
+  </main>
+  <!--@include(partials/footer.html)-->
+</body>
+</html>

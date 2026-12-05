@@ -134,6 +134,18 @@ const CHOREO = [
   ['.guides__grid', 'deal'], ['.gstd__list', 'ledger'], ['.guide__checks', 'ledger'], ['.guide__callout', 'drawer'], ['.gmore__grid', 'stack'],
   /* podcast, legal, member */
   ['.pcast-facts__list', 'pillars'], ['.legal__index', 'ledger'], ['.mhero__photo', 'scan'], ['.mhero__details', 'ledger'],
+  /* protection studio */
+  ['.studio__controls', 'print-rows'], ['.prwhat__desk', 'drop'], ['.prlimits__list--struck', 'strike'],
+  /* score samples */
+  ['.samples__grid', 'flip'], ['.weights__chart', 'pillars'],
+  /* identity check demo */
+  ['.idneed__list', 'ledger'],
+  /* a live profile */
+  ['.anat__read', 'print-rows'],
+  /* set a new password */
+  ['.rp-side__list', 'ledger'],
+  /* your network, messages, notifications, the review desk */
+  ['.netgrid', 'stack'], ['.feedn__list', 'print-rows'],
 ];
 export const MOVE_TARGETS = CHOREO.map(([s]) => s).join(', ');
 const real = (el) => [...el.children].filter((c) => !c.matches('.skeleton-card, .skeleton, .mv-line, .mv-bar, template, script'));

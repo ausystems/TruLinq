@@ -73,7 +73,10 @@ export async function insertMemberWithRetry<T>(insert: (slug: string, code: stri
   }
 }
 
-export const PROFILE_DETAILS = ['photo', 'bio', 'industry', 'city', 'website', 'founded', 'offers', 'looking'] as const;
+/* The eight details profile completeness counts, the same list the score engine uses (server/lib/score.ts, from the
+   live product's score card): each counts once it has more than one character. */
+export const PROFILE_DETAILS = ['name', 'company', 'role', 'industry', 'country', 'city', 'bio', 'photo'] as const;
+const has = (v: unknown): boolean => typeof v === 'string' && v.trim().length > 1;
 export function completeness(row: MemberRow): Record<(typeof PROFILE_DETAILS)[number], boolean> {
-  return { photo: !!row.photo, bio: !!row.bio, industry: !!row.industry, city: !!row.city, website: !!row.website, founded: !!row.founded, offers: !!row.offers, looking: !!row.looking };
+  return { name: has(row.name), company: has(row.company), role: has(row.role), industry: has(row.industry), country: has(row.country), city: has(row.city), bio: has(row.bio), photo: has(row.photo) };
 }

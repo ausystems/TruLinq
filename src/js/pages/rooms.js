@@ -13,11 +13,12 @@ const stamp = (iso) => new Date(iso).toLocaleString('en-US', { weekday: 'short',
 const activity = (r) => [r.lastMessageAt ? `Last message ${relTime(r.lastMessageAt)}` : 'No messages yet', r.memberCount ? `${r.memberCount} member${r.memberCount === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · ');
 
 function buildIndex() {
-  index.innerHTML = ROOMS.map((r) => `<a class="room-link" href="#${esc(r.slug)}" data-slug="${esc(r.slug)}"><b>${esc(r.name)}</b><span>${esc(activity(r))}</span></a>`).join('');
+  /* every room has its own address (rooms/<slug>/, written by scripts/gen-rooms.mjs); switching stays on this page */
+  index.innerHTML = ROOMS.map((r) => `<a class="room-link" href="${href(`/rooms/${encodeURIComponent(r.slug)}/`)}" data-slug="${esc(r.slug)}" data-nowipe><b>${esc(r.name)}</b><span>${esc(activity(r))}</span></a>`).join('');
   index.addEventListener('click', (e) => {
-    const a = e.target.closest('[data-slug]'); if (!a) return;
+    const a = e.target.closest('[data-slug]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
-    history.replaceState(null, '', '#' + a.dataset.slug);
+    if (a.dataset.slug !== (current && current.slug)) history.pushState({ room: a.dataset.slug }, '', a.href);
     open(a.dataset.slug);
   });
 }
@@ -48,9 +49,16 @@ function paint(messages) {
 async function open(slug) {
   const r = bySlug[slug] || ROOMS[0];
   if (!r || current === r) return;
+  const first = !current;
   current = r;
   $('[data-room-name]').textContent = r.name;
   $('[data-room-topic]').textContent = r.topic;
+  /* on a room's own page the headline names the room, so it follows when another room is chosen */
+  if (!first && document.querySelector('[data-open-room]')) {
+    const h1 = document.getElementById('rooms-title'), lead = document.querySelector('.rhero .lead');
+    if (h1) h1.textContent = `${r.name}.`;
+    if (lead) lead.textContent = `${r.topic} Anyone can read. Verified members can speak.`;
+  }
   index.querySelectorAll('[data-slug]').forEach((a) => a.setAttribute('aria-current', String(a.dataset.slug === r.slug)));
   msgs.innerHTML = '<p class="room__topic">Loading messages…</p>';
   let messages = [];
@@ -107,6 +115,11 @@ boot(async () => {
   if (!ROOMS.length) { toast('Rooms couldn’t be loaded right now.'); return; }
   bySlug = Object.fromEntries(ROOMS.map((r) => [r.slug, r]));
   buildIndex(); composer();
-  await open((location.hash || '').slice(1) || ROOMS[0].slug);
+  /* which room to open: the room page's own (data-open-room), the address, or an old #slug link */
+  const fromPage = document.querySelector('[data-open-room]')?.dataset.openRoom;
+  const fromPath = (location.pathname.match(/\/rooms\/([a-z0-9-]+)\/?$/) || [])[1];
+  const fromHash = (location.hash || '').slice(1);
+  await open(fromPage || fromPath || fromHash || ROOMS[0].slug);
+  window.addEventListener('popstate', () => open((location.pathname.match(/\/rooms\/([a-z0-9-]+)\/?$/) || [])[1] || (location.hash || '').slice(1) || ROOMS[0].slug));
   window.addEventListener('hashchange', () => open(location.hash.slice(1)));
 });

@@ -76,7 +76,7 @@
           <div class="rail card">
             <div class="rail__head"><h2>Profile completeness</h2><span class="rail__ring" role="img" aria-label="Profile completeness" data-ring><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="none" stroke="var(--surface-3)" stroke-width="6"/><circle cx="30" cy="30" r="25" fill="none" stroke="var(--blue-ink)" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" data-ring-fill/></svg><b data-ring-num>0%</b></span></div>
             <ul class="checklist" data-checklist>
-              <li data-key="photo">Photo</li><li data-key="bio">Bio</li><li data-key="industry">Industry</li><li data-key="city">Location</li><li data-key="website">Website</li><li data-key="founded">Founded</li><li data-key="offers">Offers</li><li data-key="looking">Looking for</li>
+              <li data-key="name">Name</li><li data-key="company">Business</li><li data-key="role">Role</li><li data-key="industry">Industry</li><li data-key="country">Country</li><li data-key="city">City</li><li data-key="bio">Bio</li><li data-key="photo">Photo</li>
             </ul>
             <p class="rail__meta" data-photo-note hidden>Profile photos aren’t uploaded here yet. Ask support to add yours.</p>
             <button class="btn btn--ghost btn--sm" type="button" data-edit><span>Complete your profile</span></button>
@@ -90,6 +90,21 @@
               <button class="btn btn--ink btn--sm" type="button" data-copy><span>Copy invite link</span></button>
             </div>
             <p class="rail__meta" data-invite-count></p>
+          </div>
+
+          <div class="rail card" data-social>
+            <h2>Your network</h2>
+            <ul class="ledger rail__ledger">
+              <li class="ledger__row"><a class="link" href="/network/">Connections and requests</a><i></i><b data-social-n="requests">·</b></li>
+              <li class="ledger__row"><a class="link" href="/messages/">Messages</a><i></i><b data-social-n="messages">·</b></li>
+              <li class="ledger__row"><a class="link" href="/notifications/">Notifications</a><i></i><b data-social-n="notifications">·</b></li>
+            </ul>
+          </div>
+
+          <div class="rail card">
+            <h2>Contract and file protection</h2>
+            <p>Add Trulinq watermarks and your name to contracts, pitch decks and revenue screenshots before sharing. Files stay on your device.</p>
+            <a class="btn btn--ghost btn--sm" href="/protect/"><span>Open Protection Studio</span></a>
           </div>
 
           <div class="rail card">
