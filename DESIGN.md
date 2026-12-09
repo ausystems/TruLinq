@@ -228,8 +228,9 @@ Since 2026-12-09 the path to joining is its own design:
   phones the form comes before the checklist, under a one-line progress bar. A visitor who is not signed in makes
   the account on the last step, in place (email and password, the password never stored in the tab); the server
   still decides everything (invitation code, password rules, who is verified).
-- **One wording for the review time**: Most reviews finish within {{review.businessDays}} business days. Never an
-  absolute promise (not Reviewed in 2 business days), anywhere: tapes, discs, proof lines, step lists.
+- **The review time is always hedged**: Most reviews finish within {{review.businessDays}} business days, or most or
+  usually inside a sentence. Never an absolute promise (not Reviewed in 2 business days), anywhere: tapes, discs,
+  proof lines, step lists.
 
 ## Search
 
