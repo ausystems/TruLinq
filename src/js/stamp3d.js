@@ -33,9 +33,9 @@ function sealTexture(T) {
 
 export async function createStamp(canvas, host, o = {}) {
   const T = await import('./three-stamp.js');
-  /* arriving through the page hand-over, the WebGL start-up (about half a second, and it stalls the compositor too)
-     waits until the sheets have lifted away, so it never stutters them or holds them on the screen; the stamp then
-     lands a beat after the page is revealed */
+  /* arriving through the page hand-over, the WebGL start-up (a blocking task that also stalls the browser's own
+     frames) waits until the last sheet has stopped, so it never stutters the sheets or holds them on the screen; the
+     stamp then presses without its usual opening pause (arrivedByHandOver in wow.js) */
   await handOverDone();
   const opt = {
     fov: 28, camPos: [0, .9, 9.4], look: [0, .45, 0],

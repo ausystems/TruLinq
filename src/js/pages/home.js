@@ -8,7 +8,7 @@ import { gaugeHTML, factorsHTML, runGauge } from '../gauge.js';
 import { createStamp } from '../stamp3d.js';
 import { createWash, rgb } from '../wash.js';
 import { LAND } from '../../data/land.js';
-import { motionOff, refreshMoves, handOverDone } from '../wow.js';
+import { motionOff, refreshMoves, handOverDone, arrivedByHandOver } from '../wow.js';
 
 let members = [], byId = {};
 /* the reviewer's note beside the hero card: written once the stamp has landed */
@@ -326,7 +326,7 @@ async function hero() {
   /* the card is set down, the stamp presses once; beside the copy that happens on arrival, stacked under it the
      press waits until the desk is on screen */
   gsap.fromTo(cardWrap, { opacity: 0 }, { opacity: 1, duration: .5, ease: 'power2.out' });
-  whenVisible(stage, () => press(.55), { rootMargin: '0px 0px -20% 0px' });
+  whenVisible(stage, () => press(arrivedByHandOver() ? .2 : .55), { rootMargin: '0px 0px -20% 0px' });
 
   /* press it again: a mouse on press, a finger on tap (so a scroll that starts here never fires it) */
   stage.classList.add('is-pressable');

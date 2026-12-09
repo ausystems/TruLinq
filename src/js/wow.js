@@ -260,12 +260,16 @@ function placeOf(url, a) {
   return { name, path: `trulinq${path === '/' ? '' : path.replace(/\/$/, '')}`, guide: GUIDE };
 }
 let wipeShown = Promise.resolve();
-/* resolves once an arriving page's sheets have lifted away (at once when there was no hand-over) */
-let wipeDone = Promise.resolve();
+/* resolves once an arriving page's last sheet has stopped moving (at once when there was no hand-over) */
+let wipeDone = Promise.resolve(), handedIn = false;
 export const handOverDone = () => wipeDone;
+/* whether this page arrived through the hand-over: it has then been on screen a while before its scenes start, so
+   they play without their usual opening pause */
+export const arrivedByHandOver = () => handedIn;
 function pageWipe() {
   const arriving = html.classList.contains('wipe-in');
   if (arriving) {
+    handedIn = true;
     try { sessionStorage.removeItem('tq-wipe'); } catch (e) { /* storage off */ }
     let done;
     wipeDone = new Promise((resolve) => (done = resolve));
@@ -274,7 +278,8 @@ function pageWipe() {
       requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => {
         html.classList.add('wipe-out'); html.classList.remove('wipe-in');
         setTimeout(resolve, 420);
-        setTimeout(() => { html.classList.remove('wipe-out'); done(); }, 1200);
+        setTimeout(done, 1040); // the last sheet (ice: .3s late, .72s long) has stopped
+        setTimeout(() => html.classList.remove('wipe-out'), 1200);
       }, 140)));
     });
   }

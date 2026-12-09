@@ -296,10 +296,12 @@ The shared layer, `src/js/wow.js` and `src/styles/wow.css`, gives every page:
   the site, for clicks with a modifier key, and whenever motion is reduced or switched off. Nothing heavy may start
   while the sheets cover the screen: WebGL start-up (a context and its shaders, which also stalls the browser's own
   frames) waits for `handOverDone()` from `src/js/wow.js`, so the 3D stamps (`src/js/stamp3d.js`) and the homepage
-  ink (`heroWash` in `src/js/pages/home.js`) begin once the last sheet has gone and arrive a beat later; on a direct
-  visit it resolves at once. Measured on the Mac's own graphics chip (2026-12-09): on all 47 pages the sheets start
-  lifting 0.18 to 0.23s after arrival with no long task before they finish, and the hand-over plays at 60 frames a
-  second.
+  ink (`heroWash` in `src/js/pages/home.js`) begin the moment the last sheet (ice) stops, 1.04s into the lift; on a
+  direct visit it resolves at once. The page has then been on screen a while, so its stamp presses without the usual
+  half-second pause (`arrivedByHandOver()`): the slip or card is set down as the sheets clear and the seal lands about
+  0.6s later. Measured on the Mac's own graphics chip (2026-12-09): on all 47 pages the sheets start lifting 0.18 to
+  0.23s after arrival, no long task starts while they move, and the hand-over plays at about 59 frames a second; the
+  only dropped frames are at the moment the browser swaps documents.
 - **Every block arrives** (`initFlow` in `src/js/main.js`, since 2026-12-09): after the signature moves, headline rises
   and entrances have claimed their elements, every remaining block below the first view (paragraphs, lists, tables,
   pictures, small headings, button rows, whole cards) rises 22px and fades in as it comes on screen, in reading
