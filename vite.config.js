@@ -6,6 +6,7 @@ import { SITE } from './src/data/site.js';
 import { PRIVACY, TERMS } from './src/data/legal.js';
 import { TOKENS, TOKEN_RE } from './src/build/tokens.js';
 import { RENDERS as GUIDE_RENDERS, articleAt, articleTokens } from './src/build/blog.js';
+import { articleBySlug, plainTitle } from './src/data/blog.js';
 import { seoHead, resolveFilm } from './src/build/seo.js';
 import { esc, legalIndexHTML, legalClausesHTML } from './src/js/html.js';
 
@@ -75,13 +76,20 @@ function includePartials({ strict }) {
       return whole;
     });
   };
+  /* every link to a guide carries the guide's own title (from src/data/blog.js), so the hand-over between pages
+     (src/js/wow.js) names it properly even when the link's words are a phrase inside a sentence */
+  const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const titled = (html) => html.replace(/<a\b([^>]*?\shref="\/blog\/([a-z0-9-]+)\/(?:#[^"]*)?"[^>]*)>/g, (whole, attrs, slug) => {
+    const article = articleBySlug[slug];
+    return !article || /\sdata-place=/.test(attrs) ? whole : `<a${attrs} data-place="${attr(plainTitle(article))}">`;
+  });
   const rebase = (html) => BASE === '/' ? html : html
     .replace(/(<a\b[^>]*?\shref=")\/(?!\/)/g, `$1${BASE}`)
     .replace(/(<form\b[^>]*?\saction=")\/(?!\/)/g, `$1${BASE}`)
     .replace(/(href="[^"]*?[?&]next=)\/(?!\/)/g, `$1${BASE}`);
   return {
     name: 'trulinq-include-partials',
-    transformIndexHtml: { order: 'pre', handler: (html, ctx) => rebase(fill(render(expand(html), ctx.filename), ctx.filename)) },
+    transformIndexHtml: { order: 'pre', handler: (html, ctx) => rebase(titled(fill(render(expand(html), ctx.filename), ctx.filename))) },
     handleHotUpdate({ file, server }) {
       /* partials, the guides (each card reads its guide's words) and the data blocks are built into other pages */
       if (/\/(partials|blog|src\/build|src\/data)\//.test(file)) server.ws.send({ type: 'full-reload' });

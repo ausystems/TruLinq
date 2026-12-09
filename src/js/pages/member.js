@@ -1,7 +1,7 @@
 import '../../styles/main.css';
 import '../../styles/pages/member.css';
 import { boot, busy, toast, setInvalid, clearOnEdit } from '../main.js';
-import { idCard, portrait, seal, postHTML, esc, href, scoreOf, gradeOf, fmtDate, isVerified, statusOf } from '../ui.js';
+import { idCard, portrait, seal, postHTML, esc, href, scoreOf, gradeOf, isVerified, memberHeroParts } from '../ui.js';
 import { gaugeHTML, factorsHTML, runGauge } from '../gauge.js';
 import { api, ApiError } from '../api.js';
 import { loadMember, loadMembers, loadSession } from '../data.js';
@@ -38,19 +38,15 @@ async function build() {
   $('[data-name]').textContent = m.name;
   $('[data-crumb]').textContent = m.name;
   $('[data-role]').textContent = role;
+  /* the lines under the name: the same markup scripts/gen-members.mjs wrote into the static page, now from the live
+     record, so the hero keeps its shape as they are redrawn */
+  const hero = memberHeroParts(m);
   const headline = $('[data-headline]');
-  if (m.headline && m.headline !== m.company && m.headline !== role) { headline.textContent = m.headline; headline.hidden = false; }
+  headline.textContent = hero.headline; headline.hidden = !hero.headline;
   $('[data-photo]').innerHTML = portrait(m, { size: 360, decorative: false }) + (verified ? seal({ size: 'lg', label: 'Trulinq Verified' }) : '');
-
-  const place = [m.city, m.region].filter(Boolean).join(', ') || m.country;
-  $('[data-tags]').innerHTML = [m.industry, place].filter(Boolean).map((t) => `<li class="tag">${esc(t)}</li>`).join('') + `<li class="tag tag--ink">${g.grade} · ${score}</li>` + (verified ? '' : `<li class="tag tag--pending">${esc(statusOf(m).label)}</li>`);
-  $('[data-verified-line]').innerHTML = verified ? `${seal({ size: 'xs' })}<span>Verified by the Trulinq review team on <time datetime="${esc(m.verifiedOn)}">${fmtDate(m.verifiedOn)}</time></span>` : '';
-
-  const actions = [];
-  actions.push(`<button class="btn btn--primary" type="button" data-endorse><span>Write an endorsement</span></button>`);
-  const site = (m.website || '').replace(/^https?:\/\//, '').replace(/\/+$/, '');
-  if (site) actions.push(`<a class="btn btn--ghost" href="https://${esc(site)}" target="_blank" rel="noopener nofollow"><span>Visit ${esc(site.length > 34 ? site.replace(/\/.*$/, '') : site)}</span></a>`);
-  $('[data-actions]').innerHTML = actions.join('');
+  $('[data-tags]').innerHTML = hero.tags;
+  $('[data-verified-line]').innerHTML = hero.verifiedLine;
+  $('[data-actions]').innerHTML = hero.actions;
 
   /* the same markup scripts/gen-members.mjs writes into the static page, now from the live record */
   $('[data-bio]').innerHTML = memberAboutHTML(m);

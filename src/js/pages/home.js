@@ -8,7 +8,7 @@ import { gaugeHTML, factorsHTML, runGauge } from '../gauge.js';
 import { createStamp } from '../stamp3d.js';
 import { createWash, rgb } from '../wash.js';
 import { LAND } from '../../data/land.js';
-import { motionOff, refreshMoves } from '../wow.js';
+import { motionOff, refreshMoves, handOverDone } from '../wow.js';
 
 let members = [], byId = {};
 /* the reviewer's note beside the hero card: written once the stamp has landed */
@@ -812,9 +812,11 @@ function who() {
   whenVisible(line, () => line.classList.add('is-in'), { rootMargin: '0px 0px -18% 0px' });
 }
 
-/* the wash and the film need no data, so they start with the page */
+/* the wash and the film need no data, so they start with the page. Arriving through the page hand-over, the ink's
+   WebGL start-up waits until the sheets have lifted away, so it never holds them on the screen, and the ink then
+   seeps in over its usual fade; on a direct visit it starts at once. */
 who();
-heroWash();
+handOverDone().then(heroWash);
 film();
 boot(build, () => {
   hero();

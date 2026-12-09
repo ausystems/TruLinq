@@ -324,8 +324,52 @@ function enter(el, kind, delay = 0, watch = el) {
   whenVisible(watch, () => {
     const k = ENTER[kind];
     el.classList.remove('rv-wait');
-    if (el.animate) el.animate(k.frames, { duration: k.duration, delay: (k.delay || 0) + delay, easing: EXPO, fill: 'backwards' });
+    if (el.animate && !html.classList.contains('motion-off')) el.animate(k.frames, { duration: k.duration, delay: (k.delay || 0) + delay, easing: EXPO, fill: 'backwards' });
   }, { rootMargin: '0px 0px -8% 0px' });
+}
+/* Every block that has no entrance of its own rises softly into place as it comes on screen, in reading order, so
+   nothing on a page simply appears: paragraphs, lists, tables, pictures, button rows, small headings, cards. It runs
+   after the signature moves, the headline rises and the entrances above have claimed their elements, and walks each
+   section from the outside in, taking the outermost block that holds nothing already animated. Blocks in view when
+   the page opens are left alone. */
+/* whole things rise as one: a card with its photo, a list item with its text, never the picture without its words */
+const FLOW = 'p, ul, ol, dl, table, figure, blockquote, pre, img, h2, h3, h4, li, .btn-row, .arrow-link, .btn, .empty, .chip-row, .segmented, .link, '
+  + '.card, .idcard, .person, .post, .vouch-card, .fit, .mcard, .gcard, .room-link, .netrow, .arow, .ntf, .thread, .msg, .sample, .prdoc, .passport, .extract, .site, .receipt, .letter, .walk__card, .factor, .plan, .pillar';
+/* forms never wait: a field someone tabs to is already there; a table's header row belongs to its table */
+const STILLED = 'form, thead, .mv, [data-move], [data-rv], .rv-wait, [data-inview], .rv-split, .display, .stk, [data-sticker], .scribble, .tape, .tapes, .seal, .acc__panel, [hidden], dialog, template, script, style, .sr-only, canvas, video, .gauge-wrap, [data-gauge-root], [data-noflow], [data-steps], [data-walk], [data-stamp-stage], [data-globe], [data-sim], [class*="hero"]';
+/* the reader turns Motion off part way down a page: every block still waiting is shown where it stands */
+window.addEventListener('motionchange', (e) => { if (e.detail && e.detail.off) document.querySelectorAll('.rv-wait').forEach((el) => el.classList.remove('rv-wait')); });
+export function initFlow(scope = document) {
+  if (reduced || !('IntersectionObserver' in window)) return;
+  const covered = html.classList.contains('has-intro');
+  const fresh = (el) => covered || el.getBoundingClientRect().top > innerHeight * .92;
+  const blocks = [];
+  const walk = (root) => {
+    for (const el of root.children) {
+      if (el.matches(STILLED)) continue;
+      if (el.matches(FLOW) && !el.querySelector(STILLED)) { blocks.push(el); continue; }
+      walk(el);
+    }
+  };
+  scope.querySelectorAll('main > section, main > article, main > div > section').forEach((sec) => { if (!sec.matches(STILLED)) walk(sec); });
+  const waiting = blocks.filter((el) => fresh(el) && el.getClientRects().length);
+  waiting.forEach((el) => { el.classList.add('rv-wait'); el.dataset.rv = 'item'; });
+  if (!waiting.length) return;
+  const k = ENTER.item;
+  introDone.then(() => {
+    /* one watcher for the whole page: blocks that come on screen together (a row of cards, a list beside its heading,
+       a fast scroll) step in one after another in reading order, 70ms apart; a block arriving alone rises at once */
+    const io = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).map((e) => e.target)
+        .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+        .forEach((el, n) => {
+          io.unobserve(el);
+          el.classList.remove('rv-wait');
+          if (el.animate && !html.classList.contains('motion-off')) el.animate(k.frames, { duration: k.duration, delay: Math.min(n, 4) * 70, easing: EXPO, fill: 'backwards' });
+        });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    waiting.forEach((el) => io.observe(el));
+  });
 }
 export function initEntrances(scope = document) {
   if (reduced || !('IntersectionObserver' in window)) return;
@@ -405,6 +449,7 @@ export async function boot(pageInit, heroInit) {
   initReveal();
   initEntrances();
   initWow({ reduced, shown: pageRevealed });
+  initFlow();
   html.classList.add('is-ready');
   if (typeof heroInit === 'function') {
     try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]); heroInit(); }

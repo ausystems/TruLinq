@@ -285,10 +285,31 @@ The shared layer, `src/js/wow.js` and `src/styles/wow.css`, gives every page:
   is exactly as its page styles it. `refreshMoves()` serves lists a page draws after its data arrives.
 - **The Motion switch** (footer, and the menu on phones) stops every loop at once and is remembered on the device;
   loops also rest off screen. With it off the next page opens like reduced motion.
-- **The hand-over**: a navy sheet with the seal covers the page when an internal link is followed and lifts on the next
-  page straight away (it never waits for data or images).
+- **The hand-over** (since 2026-12-09): following an internal link slides the desk's three sheets up one after
+  another (ice, cream, navy, each tilted a little and settling flat). The navy sheet carries a card for where you are
+  going: the seal is pressed, the destination's name rises through a mask (a member's name, a room, a guide's title,
+  or the page's own name from `PLACES` in `src/js/wow.js`) with its address underneath in mono (`trulinq/pricing`),
+  and the guide pops up from the bottom edge holding the stamp. The browser moves on at 560ms. On arrival,
+  `partials/nav.html` writes the same card before the first paint, so the sheets lift away in the opposite order and
+  the page's own entrances start as the last one leaves. It never waits for data or images, a 3s safety lifts it
+  regardless, and it is skipped for links that open a new tab, download a file, stay on the same page or leave
+  the site, for clicks with a modifier key, and whenever motion is reduced or switched off. Nothing heavy may start
+  while the sheets cover the screen: WebGL start-up (a context and its shaders, which also stalls the browser's own
+  frames) waits for `handOverDone()` from `src/js/wow.js`, so the 3D stamps (`src/js/stamp3d.js`) and the homepage
+  ink (`heroWash` in `src/js/pages/home.js`) begin once the last sheet has gone and arrive a beat later; on a direct
+  visit it resolves at once. Measured on the Mac's own graphics chip (2026-12-09): on all 47 pages the sheets start
+  lifting 0.18 to 0.23s after arrival with no long task before they finish, and the hand-over plays at 60 frames a
+  second.
+- **Every block arrives** (`initFlow` in `src/js/main.js`, since 2026-12-09): after the signature moves, headline rises
+  and entrances have claimed their elements, every remaining block below the first view (paragraphs, lists, tables,
+  pictures, small headings, button rows, whole cards) rises 22px and fades in as it comes on screen, in reading
+  order, with siblings stepping 70ms apart (capped at three steps). It takes the outermost block that holds nothing
+  already animated, so nothing moves twice. Heroes, forms, table header rows, stickers, the walkthrough desk, the
+  stamp stage, the globe and the score simulator are left alone. Turning Motion off part way down a page shows every
+  waiting block at once.
 - **The menu** is a full-screen navy sheet whose links rise one after another, with the guide waving.
-- **The closing call** on every page: the seal comes down, its ink rings spread, the guide cheers.
+- **The closing call** on every page: the seal comes down, its ink rings spread, the guide cheers, and the buttons
+  and the three facts rise in after it.
 - **The footer** signs off with the wordmark across the full width, rising letter by letter, the guide peeking over it
   and the seal pressed on its corner.
 - **Tape banners** (from the Promote.fun board): a blue tape and a navy one crossing at a seam, running opposite ways,
@@ -299,7 +320,13 @@ The guide and his stickers: an original sticker-style character (curly hair, rou
 an ID lanyard) made with Figma AI on 2026-12-02 and cut out by `~/Skybound Clients/Trulinq/avatar-art/cutout.cjs` into
 `public/stickers/`. Each pose lands with an overshoot and then floats (the one kind of loop allowed besides the hero
 wash and the tapes); a tap gives it a wiggle; speech bubbles are decoration. He never covers text or controls
-(`covered.py` checks it) and is never presented as a member.
+(`covered.py` checks it) and is never presented as a member. A pose shows once per page: where a page already peeks
+over an edge (privacy, terms, 404) the footer's peeking guide stays away. Since 2026-12-09 he also turns up further down
+six pages, each time in a section's empty top-right corner on wide screens and under its heading on phones (`.sec-stk`):
+reading the score ruler with the magnifier ("Every point has a reason."), at the laptop in the Protection Studio ("It
+never leaves your device."), shrugging beside the terms in short ("The short version."), with the magnifier under the
+price comparison ("Every line, side by side."), over the Match people list ("Everyone here is checked.") and with the
+thumbs-up and ID beside a member's endorsements ("One per person, always public.").
 
 Page moments include the hero's checks ticking in before the 3D stamp presses and sends a ripple through the ink wash,
 hand-drawn underlines writing themselves under each industry, the film scanned in, "Zero doubt." filling from

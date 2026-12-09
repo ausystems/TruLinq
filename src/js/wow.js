@@ -1,7 +1,7 @@
 /* The shared motion layer, "pressed in ink": what every section of every page gets.
    Headlines rise word by word behind masks, a line at a time, and their blue words fill with ink as they land; numbers
    count up; the avatar's stickers land, float and give a wiggle when tapped; tape banners run; one page hands over to
-   the next under a navy sheet carrying the seal. Loops rest off screen, and the reader's Motion switch stops them all.
+   the next under the desk's three sheets, which name where you are going and carry the seal. Loops rest off screen, and the reader's Motion switch stops them all.
    Start states live in CSS under html.anim (set in partials/head.html before the first paint) and this file only adds
    classes, so nothing flashes. Nothing is tied to the scroll position, nothing follows the pointer and nothing moves
    on hover. With reduced motion, ?nomotion or Motion off none of it runs, and everything is simply there.
@@ -227,25 +227,63 @@ function menuOrder() {
   document.querySelectorAll('.menu__links a, .menu__foot .btn, .menu__prefs').forEach((a, i) => a.style.setProperty('--i', i));
 }
 
-/* ── One page hands over to the next under a navy sheet with the seal ────────────────────────────────────────── */
-/* Set up the moment this module runs, before the page's data loads: an arriving page lifts its sheet on the next
-   frames (once the first paint of the page is under it), without waiting for data or images. */
+/* ── One page hands over to the next: the desk's three sheets, the seal, and the name of where you are going ───── */
+/* Set up the moment this module runs, before the page's data loads. Leaving: the sheets (ice, cream, navy) slide up
+   one after another, the navy one names the destination, the seal is pressed and the guide pops up with the stamp;
+   the browser moves on at 560ms. Arriving: partials/nav.html has already written this page's name on the sheet
+   before the first paint (from tq-wipe), so the sheets lift away in the opposite order and the page's own entrances
+   start as the last one leaves. Nothing waits for data or images. */
 const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('nomotion') || html.classList.contains('motion-off');
+const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const GUIDE = `${BASE}/stickers/av-stamp.webp`;
+const PLACES = {
+  '/': 'Trulinq', '/directory/': 'The directory', '/match/': 'Match', '/rooms/': 'Rooms', '/feed/': 'The feed',
+  '/podcast/': 'The PEMF Podcast', '/pricing/': 'Pricing', '/trust/': 'Trust Centre', '/verify/': 'Get verified',
+  '/contact/': 'Contact', '/blog/': 'Guides', '/protect/': 'Protection Studio', '/identity-demo/': 'Identity check demo',
+  '/score-demo/': 'Score samples', '/profile-sample/': 'A live profile', '/auth/': 'Sign in', '/reset-password/': 'Set a new password',
+  '/dashboard/': 'Your dashboard', '/network/': 'Your network', '/messages/': 'Messages', '/notifications/': 'Notifications',
+  '/admin/': 'Review desk', '/privacy/': 'Privacy policy', '/terms/': 'Terms of service', '/join/': 'Your invitation'
+};
+const words = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+/* what to call the page a link leads to: the site's own name for it, or what the link itself says */
+function placeOf(url, a) {
+  let path = url.pathname;
+  if (BASE && path.startsWith(BASE)) path = path.slice(BASE.length) || '/';
+  if (!path.endsWith('/') && !/\.[a-z0-9]+$/i.test(path)) path += '/';
+  let name = PLACES[path];
+  if (path === '/auth/' && url.searchParams.get('mode') === 'signup') name = 'Create an account';
+  if (!name && /^\/members\/[^/]+\/$/.test(path)) name = (a.getAttribute('aria-label') || '').split(',')[0].trim() || words(a.querySelector('b, .idcard__name, .person__text b')) || 'A verified profile';
+  if (!name && /^\/rooms\/[^/]+\/$/.test(path)) name = words(a.querySelector('b')) || 'Rooms';
+  if (!name && /^\/blog\/[^/]+\/$/.test(path)) name = (a.dataset.place || '').trim() || words(a.querySelector('.gcard__title, h3, b')) || words(a) || 'A guide';
+  if (!name) name = words(a) || 'Trulinq';
+  if (name.length > 48) name = name.slice(0, 46).replace(/\s+\S*$/, '') + '…';
+  return { name, path: `trulinq${path === '/' ? '' : path.replace(/\/$/, '')}`, guide: GUIDE };
+}
 let wipeShown = Promise.resolve();
+/* resolves once an arriving page's sheets have lifted away (at once when there was no hand-over) */
+let wipeDone = Promise.resolve();
+export const handOverDone = () => wipeDone;
 function pageWipe() {
   const arriving = html.classList.contains('wipe-in');
   if (arriving) {
     try { sessionStorage.removeItem('tq-wipe'); } catch (e) { /* storage off */ }
+    let done;
+    wipeDone = new Promise((resolve) => (done = resolve));
     wipeShown = new Promise((resolve) => {
+      /* the name is held a breath so it can be read, then the sheets lift: navy, cream, ice */
       requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => {
         html.classList.add('wipe-out'); html.classList.remove('wipe-in');
-        setTimeout(resolve, 220);
-        setTimeout(() => html.classList.remove('wipe-out'), 1000);
-      }, 60)));
+        setTimeout(resolve, 420);
+        setTimeout(() => { html.classList.remove('wipe-out'); done(); }, 1200);
+      }, 140)));
     });
   }
+  /* back and forward from the browser's page cache: nothing stays covered */
   window.addEventListener('pageshow', (e) => { if (e.persisted) html.classList.remove('is-leaving', 'wipe-in', 'wipe-out'); });
   if (STILL) return;
+  /* the guide's picture is fetched once the page has settled, so it is already there when a link is followed */
+  const warm = () => { const i = new Image(); i.decoding = 'async'; i.src = GUIDE; };
+  window.addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(warm, { timeout: 4000 }) : setTimeout(warm, 2500)), { once: true });
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -255,7 +293,12 @@ function pageWipe() {
     if (url.pathname === location.pathname && url.search === location.search) return;
     if (/\.(pdf|xml|txt|zip|png|jpe?g|webp|svg|mp4)$/i.test(url.pathname)) return;
     e.preventDefault();
-    try { sessionStorage.setItem('tq-wipe', '1'); } catch (err) { location.href = url.href; return; }
+    const place = placeOf(url, a);
+    try { sessionStorage.setItem('tq-wipe', JSON.stringify(place)); } catch (err) { location.href = url.href; return; }
+    const set = (sel, fn) => { const el = document.querySelector(sel); if (el) fn(el); };
+    set('[data-wipe-name]', (el) => { el.textContent = place.name; });
+    set('[data-wipe-path]', (el) => { el.textContent = place.path; });
+    set('[data-wipe-guide]', (el) => { if (el.getAttribute('src') !== place.guide) el.src = place.guide; });
     html.classList.add('is-leaving');
     setTimeout(() => { location.href = url.href; }, 560);
   });

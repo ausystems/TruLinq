@@ -5,7 +5,8 @@
   .mhero__inner { display: grid; gap: clamp(28px, 4vw, 56px); padding-top: clamp(40px, 5vw, 88px); }
   .mhero__grid { display: grid; gap: clamp(28px, 4vw, 56px); align-items: end; }
   @media (min-width: 900px) { .mhero__grid { grid-template-columns: minmax(220px, 360px) minmax(0, 1fr); } }
-  .mhero__photo { position: relative; width: min(100%, 360px); margin: 0; }
+  /* square from the first paint, before the portrait arrives, so the name and the lines below never move */
+  .mhero__photo { position: relative; width: min(100%, 360px); aspect-ratio: 1; margin: 0; }
   .mhero__photo .portrait { border-radius: var(--r-object); box-shadow: var(--sh-lifted); }
   .mhero__photo .portrait--mono span { font-size: 30cqi; }
   .mhero__photo .seal { position: absolute; right: -18px; bottom: -18px; --seal-size: clamp(88px, 9vw, 116px); }

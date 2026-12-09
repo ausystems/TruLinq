@@ -3,7 +3,8 @@
 
 export const RING = 'TRULINQ · VERIFIED · ENTREPRENEUR ·';
 /* Site base path ('/' locally, '/TruLinq/' on GitHub Pages). Every JS-built internal link goes through href(). */
-export const BASE = import.meta.env.BASE_URL || '/';
+/* `?.`: scripts/gen-members.mjs runs this module in Node at build time, where there is no import.meta.env */
+export const BASE = import.meta.env?.BASE_URL || '/';
 export const href = (path) => BASE + String(path).replace(/^\//, '');
 
 /* escaping and dates are shared with the build (src/js/html.js), so static and live markup agree */
@@ -151,3 +152,22 @@ export function postHTML(p, author) {
   </article>`;
 }
 
+/* ── The top of a member's page ───────────────────────────────── */
+/* The lines under the name: the headline, the tags, the verified line and the actions. src/js/pages/member.js draws
+   them from the live record and scripts/gen-members.mjs writes the same markup into each static page at build time,
+   so the page has its final shape from the first paint and nothing below it moves when the record arrives. */
+export function memberHeroParts(m) {
+  const verified = isVerified(m);
+  const score = m.score ?? scoreOf(m.factors), g = gradeOf(score);
+  const role = [m.role, m.company].filter(Boolean).join(' · ');
+  const place = [m.city, m.region].filter(Boolean).join(', ') || m.country;
+  const site = (m.website || '').replace(/^https?:\/\//, '').replace(/\/+$/, '');
+  return {
+    headline: m.headline && m.headline !== m.company && m.headline !== role ? m.headline : '',
+    tags: [m.industry, place].filter(Boolean).map((t) => `<li class="tag">${esc(t)}</li>`).join('') + `<li class="tag tag--ink">${g.grade} · ${score}</li>`
+      + (verified ? '' : `<li class="tag tag--pending">${esc(statusOf(m).label)}</li>`),
+    verifiedLine: verified ? `${seal({ size: 'xs' })}<span>Verified by the Trulinq review team on <time datetime="${esc(m.verifiedOn)}">${fmtDate(m.verifiedOn)}</time></span>` : '',
+    actions: '<button class="btn btn--primary" type="button" data-endorse><span>Write an endorsement</span></button>'
+      + (site ? `<a class="btn btn--ghost" href="https://${esc(site)}" target="_blank" rel="noopener nofollow"><span>Visit ${esc(site.length > 34 ? site.replace(/\/.*$/, '') : site)}</span></a>` : '')
+  };
+}

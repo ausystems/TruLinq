@@ -3,6 +3,7 @@
    clicks it), and it renders only while it moves. The caller tweens `press.t` (0 = resting, 1 = pressed onto the
    desk) and calls `play()` for the duration of the tween. */
 import { isTouch } from './main.js';
+import { handOverDone } from './wow.js';
 
 function sealTexture(T) {
   const size = 1024, c = document.createElement('canvas'); c.width = c.height = size;
@@ -32,6 +33,10 @@ function sealTexture(T) {
 
 export async function createStamp(canvas, host, o = {}) {
   const T = await import('./three-stamp.js');
+  /* arriving through the page hand-over, the WebGL start-up (about half a second, and it stalls the compositor too)
+     waits until the sheets have lifted away, so it never stutters them or holds them on the screen; the stamp then
+     lands a beat after the page is revealed */
+  await handOverDone();
   const opt = {
     fov: 28, camPos: [0, .9, 9.4], look: [0, .45, 0],
     rest: { x: -.55, y: -.5, z: .12 }, restY: .55, dropY: 1.7,
