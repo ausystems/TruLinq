@@ -86,6 +86,19 @@ const crumbs = (a) => `<nav class="breadcrumb guide-hero__crumbs" aria-label="Br
 
 /* Who wrote it, how and why: Google asks publishers to make this plain, and the EU's AI Act (Article 50) asks that
    AI-assisted text on matters of public interest say so. */
+/* The guide's own next step: the reader came to learn how to check someone; here the checking is already done. */
+const next = () => `<aside class="guide__next" aria-labelledby="next-title" data-inview>
+          <span class="seal seal--md guide__next-seal" aria-hidden="true"></span>
+          <div class="guide__next-copy">
+            <h2 id="next-title" class="guide__next-title">Rather not run every check yourself?</h2>
+            <p>On Trulinq a person checks the ID and the business behind every member before the stamp appears. Look someone up, or put your own business on the record.</p>
+          </div>
+          <div class="btn-row guide__next-actions">
+            <a class="btn btn--primary" href="/verify/"><span>Get verified</span></a>
+            <a class="arrow-link" href="/directory/"><span>Browse the directory</span></a>
+          </div>
+        </aside>`;
+
 const about = (a) => `<aside class="guide__about" aria-labelledby="about-title">
           <h2 id="about-title" class="guide__about-title">About this guide</h2>
           <p>Trulinq is a network for entrepreneurs in which a person checks the identity and the business behind every member before the Trulinq Verified stamp appears. We publish these guides because the same checks help anyone deciding whom to trust.</p>
@@ -100,6 +113,6 @@ export const RENDERS = {
   'guide-crumbs': (html, path) => { const a = articleAt(path); return a ? crumbs(a) : ''; },
   'guide-byline': (html, path) => { const a = articleAt(path); return a ? byline(a, html) : ''; },
   'guide-toc': (html) => contents(html),
-  'guide-about': (html, path) => { const a = articleAt(path); return a ? about(a) : ''; },
+  'guide-about': (html, path) => { const a = articleAt(path); return a ? `${next()}\n        ${about(a)}` : ''; },
   'footer-guides': () => ARTICLES.map((a) => `<a href="${articlePath(a)}">${esc(a.short)}</a>`).join('\n          ')
 };

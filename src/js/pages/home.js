@@ -683,7 +683,7 @@ function simulator(m, gauge) {
     <p class="sr-only" aria-live="polite" data-sim-live></p>`;
   mount.appendChild(box);
   const section = mount.closest('.score'), dial = document.querySelector('[data-gauge-mount]');
-  if (dial) dial.insertAdjacentHTML('beforeend', `<span class="stk sim__av" aria-hidden="true"><img src="${import.meta.env.BASE_URL}stickers/av-starstruck.webp" width="308" height="348" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:-4%;--by:-40%;--br:5deg;--tail-x:32%">Top grade.</span></span>`);
+  if (dial) dial.insertAdjacentHTML('beforeend', `<span class="stk sim__av" aria-hidden="true"><img src="${import.meta.env.BASE_URL}stickers/av-starstruck.webp" width="308" height="348" alt="" loading="lazy" decoding="async"><span class="bubble" style="--br:5deg">Top grade.</span></span>`);
   const chips = [...box.querySelectorAll('[data-f]')], say = box.querySelector('[data-sim-say]'), reset = box.querySelector('[data-sim-reset]');
   const live = box.querySelector('[data-sim-live]'), caption = document.querySelector('.score__caption');
   const rows = [...list.querySelectorAll('.factor')];

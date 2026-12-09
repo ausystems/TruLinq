@@ -185,9 +185,9 @@ premium product page: few elements per viewport, very large light type, generous
     members who already carry the stamp (faces and first names of `FEATURED.world`, and how many more, read from the
     members when the call comes near; the build's verified count until then), and three facts that answer the last
     doubts: the price, that the ID is never public, and the review time. The markup is `partials/cta-seal.html` and
-    `partials/cta-actions.html` inside a `section.panel.panel--blue.cta`; the style is `.cta` in `components.css`. Pages
-    that are themselves the sign-up (auth, verify, the dashboard) and the 404 do not have one; on the contact page it
-    steps aside when someone has come to request an invitation.
+    `partials/cta-actions.html` (which includes `partials/cta-proof.html`) inside a `section.panel.panel--blue.cta`;
+    the style is `.cta` in `components.css`. Pages that are themselves the sign-up (auth, verify, the dashboard) and
+    the 404 do not have one; the invitation page ends on its own version (Already have a code?).
 16. **One guide, no animals.** The only character is the guide (see "The guide and his stickers" under Motion), a sticker-style person, never a member and never an animal.
 17. **The guides' objects.** Each guide has the thing it is about lying on the desk, drawn in HTML from the same
     vocabulary as the scenes (paper, redaction bars, ticks, silhouettes, the seal): a registry extract, a browser with
@@ -198,14 +198,38 @@ premium product page: few elements per viewport, very large light type, generous
 
 ## Conversion
 
-Every page earns the next step honestly. One primary action, everywhere: Get verified (to `/verify/`), in the header,
-the hero, at the point a page has made its case, and in the closing call. Membership is invite only, so wherever Get
-verified is the main ask, Request an invitation (`/contact/?topic=invite`, which opens the contact page as an invitation
-request) is beside it. The facts that remove doubt sit next to the action they are about: the price (from the billing
-configuration), that the ID is never public, that a person reviews it and how long that takes, what to have ready.
-Proof is only ever real: the members themselves, their real counts, exact excerpts of their own words. Forms ask for
-the least they need (sign-up is code, name, email, password); passwords can be shown before they are sent. Never:
-fake urgency or scarcity, invented numbers or testimonials, popups, sticky bars, countdowns, dark patterns.
+Every page earns the next step honestly. One primary action, everywhere, under one label: Get verified (to
+`/verify/`), in the header, the hero, at the point a page has made its case, and in the closing call. Membership is
+invite only, so wherever Get verified is the main ask, Request an invitation (`/invite/`) is beside it, and the menu
+says it in words (No code yet? Request an invitation). The facts that remove doubt sit next to the action they are
+about: the price (from the billing configuration), that the ID is never public, that nothing is charged when you
+apply (card payments are not connected), that a person reviews it, what to have ready. Proof is only ever real: the
+members themselves, their real counts, exact excerpts of their own words. Forms ask for the least they need; passwords
+can be shown before they are sent. Never: fake urgency or scarcity, invented numbers or testimonials, popups, sticky
+bars, countdowns, dark patterns.
+
+Since 2026-12-09 the path to joining is its own design:
+
+- **Every section that makes a case ends on its own next step**, so nobody has to scroll to the bottom to act. Home:
+  the hero carries both buttons; One stamp, zero doubt closes on a ruled row (Both checks, one application); each of
+  the three steps says what to have ready (`.how__ready`); the score says that verification is 45 of its 100 points;
+  the app says who it is for; the quotes close on Yours could be next. Pricing: a line under each plan's button says
+  what it needs or costs to press it (`.plan__note`), the receipt and the comparison each end on Get verified. Trust:
+  the anatomy carries the button. Every guide ends on `guide__next` (built in `src/build/blog.js`): the seal, Rather
+  not run every check yourself?, Get verified and Browse the directory. The closing rows share one shape (a rule, a
+  line of text on the left, the two actions on the right, stacked on phones) and arrive on view.
+- **The invitation page** (`/invite/`, `src/js/pages/invite.js`): the request is a paper slip on a gold desk with the
+  postage stamp from the contact letter (`partials/post-stamp.html`), in the first view, with three steps and their
+  honest times beside it. It posts to the same `/contact` endpoint as the contact form. When email delivery is not
+  configured the page says the request was saved and offers to send the same text by email as well; it never claims
+  a reply is on its way. Below: the members who can share a code, and four questions next to a gold ticket whose stub
+  tears off as it arrives. `/contact/?topic=invite` redirects here before the first paint.
+- **The application** (`/verify/`): step one offers both ways in side by side (I have a code, I need a code). On
+  phones the form comes before the checklist, under a one-line progress bar. A visitor who is not signed in makes
+  the account on the last step, in place (email and password, the password never stored in the tab); the server
+  still decides everything (invitation code, password rules, who is verified).
+- **One wording for the review time**: Most reviews finish within {{review.businessDays}} business days. Never an
+  absolute promise (not Reviewed in 2 business days), anywhere: tapes, discs, proof lines, step lists.
 
 ## Search
 
@@ -309,6 +333,14 @@ The shared layer, `src/js/wow.js` and `src/styles/wow.css`, gives every page:
   already animated, so nothing moves twice. Heroes, forms, table header rows, stickers, the walkthrough desk, the
   stamp stage, the globe and the score simulator are left alone. Turning Motion off part way down a page shows every
   waiting block at once.
+- **The head of an inner page arrives in order** (`initHead` in `src/js/main.js`, since 2026-12-09): when a page comes
+  in under cover (the loader, or the hand-over's sheets: `html.has-intro` or `html.wipe-in`), the line under its
+  headline, its buttons and whatever else the head holds rise one after another, 90ms apart, starting as the sheets
+  clear and the headline's words rise. The blocks are marked at the very start of `boot()`, before the page asks for
+  its data, while the cover is still down, so nothing is ever seen to hide. A page opened directly keeps its head
+  still. The homepage's hero keeps its own choreography; forms, stickers, stamps and anything with a signature move
+  are skipped. Blocks just below a head that show in the first view rise the same way (`initFlow` treats a covered
+  page as fresh).
 - **The menu** is a full-screen navy sheet whose links rise one after another, with the guide waving.
 - **The closing call** on every page: the seal comes down, its ink rings spread, the guide cheers, and the buttons
   and the three facts rise in after it.
@@ -322,7 +354,9 @@ The guide and his stickers: an original sticker-style character (curly hair, rou
 an ID lanyard) made with Figma AI on 2026-12-02 and cut out by `~/Skybound Clients/Trulinq/avatar-art/cutout.cjs` into
 `public/stickers/`. Each pose lands with an overshoot and then floats (the one kind of loop allowed besides the hero
 wash and the tapes); a tap gives it a wiggle; speech bubbles are decoration. He never covers text or controls
-(`covered.py` checks it) and is never presented as a member. A pose shows once per page: where a page already peeks
+(`stkclear.cjs` checks him and his bubbles against every line of text on every page from 320 to 2560px wide,
+`covered.py` checks controls); where a width leaves no free corner his bubble is hidden rather than moved onto words,
+and under 360px he says nothing at all. He is never presented as a member. A pose shows once per page: where a page already peeks
 over an edge (privacy, terms, 404) the footer's peeking guide stays away. Since 2026-12-09 he also turns up further down
 six pages, each time in a section's empty top-right corner on wide screens and under its heading on phones (`.sec-stk`):
 reading the score ruler with the magnifier ("Every point has a reason."), at the laptop in the Protection Studio ("It
@@ -356,7 +390,11 @@ is also checked over ten minutes of the wash's motion. Logotype text (the seal's
 Check every page at 280 (a folded phone's cover), 320, 360, 390, 430, 540 (one screen of a dual-screen phone), 768,
 820, 884 (an unfolded phone), 1024 upright, 1114 (both screens), 1280, 1440, 1920, 2560, 3440 and 3840px wide, and
 phones on their side (667 by 375, 844 by 390): no horizontal overflow, no clipped text, no orphaned headings, no
-readable text under 11px, touch targets at least 36px (primary actions 44px). Phones get their own compositions, not a
+readable text under 11px. On touch screens every control offers at least 44px to hit: one block at the end of
+`src/styles/utilities.css` (`@media (pointer: coarse)`, the last layer, so it holds over page styles) grows small
+buttons, switches, chips and list links to 44px and gives lone text links their reach through padding that a negative
+margin takes back out of the layout; a mouse never sees it (`taps.cjs` in the QA kit measures the real hit area of
+every control on 37 pages). Phones get their own compositions, not a
 squeezed desktop: the hero headline re-breaks for the width, the small feature tiles pair up, margin notes that would
 crowd a small screen are left out, and the header becomes a menu dialog below 1024px (a navy cover around a paper
 sheet) with a focus trap, Escape to close and its own close button. Headings follow the document outline; every
@@ -422,6 +460,10 @@ three placeholder profiles pinned on it, then draw the five factors to scale as 
 nobody. The review desk (/admin/) presses the seal when an application is approved, the one place a stamp is issued.
 New move: strike (what a thing doesn’t do is crossed out, line after line, in the words’ own ink so they keep full contrast).
 
+The invitation page (/invite/, 2026-12-09) has its own two objects: the request slip (white day paper in both themes,
+the postage stamp on its corner, the guide waving from its top edge) and the gold invitation ticket beside the
+questions (eight code squares and a stub that tears away as it comes on screen).
+
 ## Colour (since 2026-12-02)
 
 The owner asked for "a little bit, some colours" and found the pale backgrounds bland, so two warm notes from the
@@ -445,3 +487,14 @@ the film stands across the change from the tint to passport navy, running on int
   on screen, both pausable (pause button, Motion switch).
 - Not used, by the owner's rules: smooth scroll, scroll-linked depth and a header that hides on scroll (the Framer
   defaults), because nothing on TruLinq is pinned, scrubbed or sticky.
+
+## Speed
+
+Measured on 2026-12-09 with `vitals.cjs` in the QA kit (a phone, the processor slowed four times, a slow 4G line, an
+empty cache): on the homepage the first and largest paint is the hero's lead at about 0.9s, no layout shift, about
+200ms of blocking work (the 3D stamp and the wash starting up); inner pages paint their lead at 0.7 to 0.8s with no
+blocking work worth counting; member, trust and Match pages finish their largest paint (a seal or a photo) by 1.8s.
+Two rules keep it there. Anything that appears late in the first view must not become the page's largest paint: an
+unpressed seal is painted at a thousandth of opacity from the start (at zero the browser counted the seal's press,
+rotated and enlarged, as the main content arriving 4.4s in). And the 3D stamp's library is its own file, loaded only
+by pages that press a stamp.

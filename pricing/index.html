@@ -16,7 +16,7 @@
           <h1 id="pricing-title" class="display">One stamp. Priced like a stamp.</h1>
           <p class="lead">A free stamp is a worthless stamp. Paid review funds real human checks on documents and business registries. No tiers of trust, no add-ons.</p>
           <div class="btn-row phero-p__cta">
-            <a class="btn btn--primary btn--lg" href="/verify/"><span>Start verification</span></a>
+            <a class="btn btn--primary btn--lg" href="/verify/"><span>Get verified</span></a>
             <a class="arrow-link arrow-link--lg" href="#plans"><span>Compare plans</span></a>
           </div>
           <div class="phero-p__toggle">
@@ -64,6 +64,7 @@
             </div>
             <p class="plan__price"><span class="plan__amount">Free</span></p>
             <a class="btn btn--tint btn--block" href="/auth/?mode=signup"><span>Create account</span></a>
+            <p class="plan__note">Needs an invitation code. <a class="link" href="/invite/">Request one</a></p>
             <h3 class="plan__included">What’s included</h3>
             <ul class="plan__list">
               <li>Public Trulinq profile</li>
@@ -84,7 +85,8 @@
               <span class="plan__amount" data-price>{{price.yearlyPerMonth}}</span>
               <span class="plan__per"><span data-per-line>per month, billed yearly</span><small data-per-sub>{{price.yearlyPerYear}} a year · about {{price.yearlyPerDay}} a day</small></span>
             </p>
-            <a class="btn btn--white btn--block" href="/verify/"><span>Start verification</span></a>
+            <a class="btn btn--white btn--block" href="/verify/"><span>Get verified</span></a>
+            <p class="plan__note">Nothing is charged when you apply.</p>
             <h3 class="plan__included">What’s included</h3>
             <ul class="plan__list">
               <li>Everything in Member</li>
@@ -103,6 +105,7 @@
             </div>
             <p class="plan__price"><span class="plan__amount">Custom</span></p>
             <a class="btn btn--ink btn--block" href="/contact/?topic=enterprise"><span>Talk to us</span></a>
+            <p class="plan__note">A person reads every message.</p>
             <h3 class="plan__included">What’s included</h3>
             <ul class="plan__list">
               <li>Team-wide verification</li>
@@ -121,6 +124,10 @@
         <div class="pays__copy">
           <h2 id="pays-title" class="display">What the {{price.yearlyPerMonth}} pays for.</h2>
           <p class="lead">Nothing on this list is automated away. Every stamp has a person behind it, and that is the entire product.</p>
+          <div class="pays__next">
+            <a class="btn btn--primary btn--lg" href="/verify/"><span>Get verified</span></a>
+            <p>Nothing is charged when you apply. Card payments aren’t connected on this site yet.</p>
+          </div>
         </div>
         <div class="receipt-wrap">
         <div class="receipt">
@@ -167,6 +174,13 @@
           </table>
         </div>
         <span class="stk sec-stk compare__guide" data-sticker aria-hidden="true" style="--r:-4deg;--sd:300ms"><img src="/stickers/av-magnifier.webp" width="419" height="475" alt="" loading="lazy" decoding="async"><span class="bubble" style="--brx:74%;--by:-4%;--br:-5deg;--tail-x:80%">Every line, side by side.</span></span>
+        <div class="compare__next" data-inview>
+          <p><b>The stamp sits in one column.</b> One application gets you there, and a person reads it.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary btn--lg" href="/verify/"><span>Get verified</span></a>
+            <a class="arrow-link arrow-link--lg" href="/invite/"><span>Request an invitation</span></a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -184,7 +198,7 @@
           </div>
           <div class="acc__item">
             <h3><button class="acc__btn" type="button"><span>Do I need an invitation?</span><span class="acc__plus" aria-hidden="true"></span></button></h3>
-            <div class="acc__panel"><div><p class="acc__body">Yes. Membership is invite only. Ask any verified member for their code, or <a class="link" href="/contact/?topic=invite">request an invitation</a> and a person replies, most within one business day.</p></div></div>
+            <div class="acc__panel"><div><p class="acc__body">Yes. Membership is invite only. Ask any verified member for their code, or <a class="link" href="/invite/">request an invitation</a> and a person replies, most within one business day.</p></div></div>
           </div>
           <div class="acc__item">
             <h3><button class="acc__btn" type="button"><span>What if I’m rejected?</span><span class="acc__plus" aria-hidden="true"></span></button></h3>

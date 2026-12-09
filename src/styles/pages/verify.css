@@ -1,12 +1,32 @@
 @layer pages {
   .vhero__inner, .dossier__inner, .vwhy__inner { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: var(--sect-y) var(--gutter); }
-  .vhero__inner { display: grid; gap: 22px; padding-top: clamp(48px, 6vw, 104px); padding-bottom: clamp(36px, 4vw, 64px); }
+  .vhero__inner { display: grid; gap: 22px; padding-top: clamp(40px, 4.6vw, 76px); padding-bottom: clamp(32px, 3.4vw, 52px); }
   .vhero h1 { font-size: var(--fs-1); max-width: 12ch; }
   .vhero .lead { max-width: 50ch; }
+  /* three answers to the three doubts, before the first field */
+  .vhero__assure { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: var(--fs-meta); color: #EDF4FF; }
+  .vhero__assure li + li { padding-left: 22px; border-left: 1px solid rgba(255, 255, 255, .35); }
+  /* Phones: the form is the point, so the head is short. The guide stands beside the title (no bubble, there is no
+     room for one) instead of taking a row of its own, and the three answers stack. */
+  @media (max-width: 899px) {
+    .vhero__inner { gap: 16px; padding-top: 30px; padding-bottom: 30px; }
+    .vhero h1 { max-width: 9ch; }
+    .vhero .vhero__av { position: absolute; right: var(--gutter); top: 26px; margin: 0; --sw: clamp(86px, 25vw, 112px); }
+    .vhero .vhero__av .bubble { display: none; }
+    .vhero__assure { flex-direction: column; gap: 6px; }
+    .vhero__assure li + li { padding-left: 0; border-left: 0; }
+  }
 
   /* ── The application ──────────────────────────────────────────── */
-  .dossier__inner { display: grid; gap: clamp(24px, 4vw, 56px); padding-top: clamp(28px, 4vw, 56px); }
-  @media (min-width: 1024px) { .dossier__inner { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; } }
+  .dossier__inner { display: grid; gap: clamp(24px, 4vw, 56px); padding-top: clamp(28px, 3.2vw, 46px); }
+  /* Wide screens: progress and the list of what to have ready down the left, the form on the right. The list is its
+     own block in the page (after the form), so on phones the form comes first; the second row takes any spare height. */
+  @media (min-width: 1024px) {
+    .dossier__inner { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto 1fr; row-gap: 22px; align-items: start; }
+    .dossier__side { grid-column: 1; grid-row: 1; }
+    .dossier__need { grid-column: 1; grid-row: 2; }
+    .dossier__stage { grid-column: 2; grid-row: 1 / 3; }
+  }
   .dossier__side { display: grid; gap: 22px; justify-items: start; }
   .dossier__progress { position: relative; width: 152px; }
   .dossier__progress svg { width: 100%; height: auto; transform: rotate(-90deg); }
@@ -29,18 +49,19 @@
   .dossier__need ul { display: grid; }
   .dossier__need li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-meta); line-height: 1.45; color: var(--fg-soft); }
   .dossier__why { font-size: var(--fs-meta); line-height: 1.45; color: var(--fg-soft); }
-  /* the door for anyone without a code */
-  .dossier__invite { display: grid; gap: 12px; justify-items: start; padding: 2px 0 2px 18px; border-left: 2px solid var(--blue); }
-  .dossier__invite p { font-size: var(--fs-sm); line-height: 1.5; color: var(--fg-soft); }
-  .dossier__invite b { font-weight: 600; color: var(--fg); }
+  /* Phones and tablets: progress is one line and four segments, so the first field is in the first screen */
+  .dossier__now { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; font-size: var(--fs-meta); color: var(--fg-soft); }
+  .dossier__now > b { font-weight: 600; color: var(--fg); }
+  .dossier__now span b { font-weight: 600; color: var(--fg); }
+  .dossier__bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; }
+  .dossier__bar i { height: 4px; border-radius: 2px; background: var(--surface-3); transition: background var(--t-reveal) var(--e-out); }
+  .dossier__bar i.is-done, .dossier__bar i.is-now { background: var(--blue-ink); }
+  .dossier__bar i.is-now { opacity: .45; }
+  @media (min-width: 1024px) { .dossier__now, .dossier__bar { display: none; } }
   @media (max-width: 1023px) {
-    .dossier__side { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 20px; }
-    .dossier__progress { width: 96px; grid-row: 1 / 3; }
-    .dossier__progress-num b { font-size: 1.5rem; }
-    .dossier__progress-num { font-size: .6875rem; }
-    .dossier__steps { display: none; }
-    .dossier__eta { grid-column: 2; }
-    .dossier__need { grid-column: 1 / -1; }
+    .dossier__inner { padding-top: 28px; }
+    .dossier__side { gap: 10px; }
+    .dossier__progress, .dossier__steps, .dossier__eta { display: none; }
   }
   @media (min-width: 560px) and (max-width: 1023px) { .dossier__need ul { grid-template-columns: 1fr 1fr; column-gap: 24px; } }
 
@@ -52,6 +73,34 @@
   .dossier__row { display: grid; gap: 20px; }
   @media (min-width: 640px) { .dossier__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .dossier__code { height: 60px; font-size: 1.375rem; letter-spacing: .06em; }
+  /* The first step's two ways in, given the same weight: a code to enter, or a code to ask for. Side by side with a
+     rule between them on wide screens, one after the other on phones. */
+  .dossier__paths { display: grid; gap: 28px; }
+  .dossier__path { display: grid; gap: 16px; align-content: start; justify-items: start; }
+  .dossier__path .field { width: 100%; }
+  .dossier__path h3 { font-family: var(--f-mono); font-size: var(--fs-micro); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-soft); }
+  .dossier__path > p { font-size: var(--fs-sm); line-height: 1.55; color: var(--fg-soft); max-width: 36ch; }
+  .dossier__path--ask { padding-top: 28px; border-top: 1px solid var(--line-2); }
+  @media (min-width: 760px) {
+    .dossier__paths { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 3.4vw, 52px); }
+    .dossier__path--ask { padding: 0 0 0 clamp(28px, 3.4vw, 52px); border-top: 0; border-left: 1px solid var(--line-2); }
+  }
+  @media (max-width: 520px) { .dossier__path .btn { width: 100%; } }
+  /* each step comes in from the side it lies on: forward from the right, back from the left, its rows a beat apart */
+  html.anim .dossier__card.is-arriving > * { animation: dossier-in .56s var(--ease-x) both; }
+  html.anim .dossier__card.is-arriving > :nth-child(2) { animation-delay: 45ms; }
+  html.anim .dossier__card.is-arriving > :nth-child(3) { animation-delay: 90ms; }
+  html.anim .dossier__card.is-arriving > :nth-child(4) { animation-delay: 135ms; }
+  html.anim .dossier__card.is-arriving > :nth-child(5) { animation-delay: 180ms; }
+  html.anim .dossier__card.is-arriving > :nth-child(n+6) { animation-delay: 225ms; }
+  @keyframes dossier-in { from { opacity: 0; translate: calc(var(--dir, 1) * 26px) 0; } }
+  /* the account, made with the application */
+  .dossier__account { display: grid; gap: 14px; min-width: 0; margin: 0; padding: 18px 0 0; border: 0; border-top: 1.5px solid var(--fg); }
+  .dossier__account[hidden] { display: none; }
+  .dossier__account legend { float: left; width: 100%; padding: 0; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.014em; }
+  .dossier__account legend + * { clear: both; }
+  .dossier__account-note { margin-top: -8px; font-size: var(--fs-sm); color: var(--fg-soft); }
+  .form-note b { font-weight: 600; color: var(--fg); }
   .dossier__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; }
   .dossier__alt { font-size: .9375rem; color: var(--fg-soft); }
   .dossier__fieldset .segmented { max-width: 100%; }

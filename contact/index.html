@@ -4,6 +4,10 @@
   <!--@include(partials/head.html)-->
   <title>Contact Trulinq · A person reads every message</title>
   <meta name="description" content="Contact Trulinq. A person reads every message, and most replies land within one business day. Verification help, fraud reports, privacy requests, enterprise.">
+  <script>
+    /* Request an invitation has its own page now; an old link to /contact/?topic=invite is sent on before anything paints */
+    if (/[?&]topic=invite(&|$)/.test(location.search)) location.replace(new URL('../invite/', location.href.split('?')[0]));
+  </script>
   <script type="module" src="/src/js/pages/contact.js"></script>
 </head>
 <body>
@@ -35,7 +39,7 @@
       <div class="sheet write__sheet">
       <div class="write__inner">
         <div class="letter">
-          <span class="letter__stamp" aria-hidden="true" data-inview><svg class="letter__perf" viewBox="0 0 100 120"><path d="M0 0 L1.80 0 A3.2 3.2 0 0 0 8.20 0 L11.80 0 A3.2 3.2 0 0 0 18.20 0 L21.80 0 A3.2 3.2 0 0 0 28.20 0 L31.80 0 A3.2 3.2 0 0 0 38.20 0 L41.80 0 A3.2 3.2 0 0 0 48.20 0 L51.80 0 A3.2 3.2 0 0 0 58.20 0 L61.80 0 A3.2 3.2 0 0 0 68.20 0 L71.80 0 A3.2 3.2 0 0 0 78.20 0 L81.80 0 A3.2 3.2 0 0 0 88.20 0 L91.80 0 A3.2 3.2 0 0 0 98.20 0 L100 0 L100 1.80 A3.2 3.2 0 0 0 100 8.20 L100 11.80 A3.2 3.2 0 0 0 100 18.20 L100 21.80 A3.2 3.2 0 0 0 100 28.20 L100 31.80 A3.2 3.2 0 0 0 100 38.20 L100 41.80 A3.2 3.2 0 0 0 100 48.20 L100 51.80 A3.2 3.2 0 0 0 100 58.20 L100 61.80 A3.2 3.2 0 0 0 100 68.20 L100 71.80 A3.2 3.2 0 0 0 100 78.20 L100 81.80 A3.2 3.2 0 0 0 100 88.20 L100 91.80 A3.2 3.2 0 0 0 100 98.20 L100 101.80 A3.2 3.2 0 0 0 100 108.20 L100 111.80 A3.2 3.2 0 0 0 100 118.20 L100 120 L98.20 120 A3.2 3.2 0 0 0 91.80 120 L88.20 120 A3.2 3.2 0 0 0 81.80 120 L78.20 120 A3.2 3.2 0 0 0 71.80 120 L68.20 120 A3.2 3.2 0 0 0 61.80 120 L58.20 120 A3.2 3.2 0 0 0 51.80 120 L48.20 120 A3.2 3.2 0 0 0 41.80 120 L38.20 120 A3.2 3.2 0 0 0 31.80 120 L28.20 120 A3.2 3.2 0 0 0 21.80 120 L18.20 120 A3.2 3.2 0 0 0 11.80 120 L8.20 120 A3.2 3.2 0 0 0 1.80 120 L0 120 L0 118.20 A3.2 3.2 0 0 0 0 111.80 L0 108.20 A3.2 3.2 0 0 0 0 101.80 L0 98.20 A3.2 3.2 0 0 0 0 91.80 L0 88.20 A3.2 3.2 0 0 0 0 81.80 L0 78.20 A3.2 3.2 0 0 0 0 71.80 L0 68.20 A3.2 3.2 0 0 0 0 61.80 L0 58.20 A3.2 3.2 0 0 0 0 51.80 L0 48.20 A3.2 3.2 0 0 0 0 41.80 L0 38.20 A3.2 3.2 0 0 0 0 31.80 L0 28.20 A3.2 3.2 0 0 0 0 21.80 L0 18.20 A3.2 3.2 0 0 0 0 11.80 L0 8.20 A3.2 3.2 0 0 0 0 1.80 Z"/></svg><span class="letter__face"><span class="seal seal--sm"></span><span class="letter__post">Trulinq post</span></span></span>
+          <!--@include(partials/post-stamp.html)-->
           <form class="letter__form" data-letter novalidate>
             <div class="letter__head">
               <h2 id="write-title">Write to us</h2>

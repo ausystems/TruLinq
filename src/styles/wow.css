@@ -43,6 +43,8 @@
 
   /* speech bubbles: white paper, navy ink, a flat offset shadow like a printed sticker; they pop after the landing */
   .bubble { position: absolute; z-index: 2; left: var(--bx, auto); right: var(--brx, auto); top: var(--by, auto); bottom: var(--bby, auto); padding: .5em .85em .56em; border: 2.5px solid #0A1633; border-radius: 16px; background: var(--gold); color: #0A1633; box-shadow: 0 4px 0 #0A1633; font: 600 clamp(.875rem, .78rem + .38vw, 1.125rem)/1.15 var(--f-sans); letter-spacing: -.02em; white-space: nowrap; rotate: var(--br, -4deg); pointer-events: none; }
+  /* On the smallest phones (under 360px) there is no free corner left beside a sticker, so the guide stays quiet there. */
+  @media (max-width: 359px) { .stk .bubble { display: none; } }
   .bubble::after { content: ""; position: absolute; left: var(--tail-x, 22%); bottom: -9px; width: 14px; height: 14px; background: var(--gold); border-right: 2.5px solid #0A1633; border-bottom: 2.5px solid #0A1633; rotate: 45deg; }
   .bubble--up::after { bottom: auto; top: -9px; rotate: -135deg; }
   .bubble--left::after { left: -9px; top: calc(50% - 7px); bottom: auto; rotate: 135deg; }
@@ -174,7 +176,8 @@
   .page-stk--peek { --sw: clamp(118px, 12vw, 186px); }
   @media (min-width: 900px) { .page-stk--peek { bottom: -2px; } }
   @media (max-width: 899px) { .page-stk--peek { margin-bottom: calc(-1 * clamp(44px, 6vw, 80px)); } .page-stk--peek .bubble { display: none; } }
-  .plan__badge { position: absolute; z-index: 3; left: -24px; top: -26px; --sw: clamp(60px, 5.6vw, 92px); }
+  /* set back by its own size, so at full size its handle stays off the plan's name */
+  .plan__badge { position: absolute; z-index: 3; --sw: clamp(60px, 5.6vw, 92px); left: calc(var(--sw) * -.42); top: calc(var(--sw) * -.5); }
   .pcast-follow__copy { position: relative; }
   .pcast-follow__av { position: absolute; right: 2%; top: -14%; --sw: clamp(96px, 9vw, 150px); }
   @media (max-width: 1023px) { .pcast-follow__av { right: 0; top: -40px; --sw: 92px; } .pcast-follow__av .bubble { display: none; } }
@@ -183,11 +186,19 @@
   .auth__av { position: absolute; z-index: 2; right: clamp(8px, 1.4vw, 28px); top: 14px; --sw: clamp(86px, 6.8vw, 118px); }
   @media (max-width: 1259px) { .auth__av { display: none; } }
 
+  .dhero__av .bubble { --bx: -70%; --by: -2%; }
   /* where a head has something on its right, the guide moves to the empty corner instead */
   @media (min-width: 900px) {
     .xhero .page-stk, .bhero .page-stk { top: clamp(28px, 3.4vw, 60px); bottom: auto; --sw: clamp(130px, 12vw, 196px); }
     .dhero__faces { position: relative; }
     .dhero__av { right: var(--gutter); bottom: 6px; --sw: clamp(120px, 10.5vw, 172px); }
+    /* his line sits under the ledger's last row and ends at his shoulder, off his face (the faces row keeps room for
+       him and it, and the note goes under the faces: directory.css) */
+    .dhero__av .bubble { --bx: auto; --brx: 88%; --by: 22%; }
+  }
+  /* under 1024 the faces fill the row up to him: he points, and keeps quiet */
+  @media (min-width: 900px) and (max-width: 1023px) {
+    .dhero__av .bubble { display: none; }
   }
 
   /* a head followed by tapes keeps clear room at its foot, so the tapes never sit on its controls */

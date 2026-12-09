@@ -21,9 +21,9 @@
           <p class="lead hero__lead">A trusted network for entrepreneurs, built around verified identities and verified businesses. One stamp, checked by a person, before anyone gets to pitch you.</p>
           <div class="btn-row hero__cta">
             <a class="btn btn--primary btn--lg" href="/verify/"><span>Get verified</span></a>
-            <a class="arrow-link arrow-link--lg" href="#how"><span>How it works</span></a>
+            <a class="btn btn--ghost btn--lg" href="/invite/"><span>Request an invitation</span></a>
           </div>
-          <p class="hero__fine">Invite only · From {{price.yearlyPerMonth}} a month · <span class="hero__ask">No code? <a class="link" href="/contact/?topic=invite">Request one</a></span></p>
+          <p class="hero__fine">Invite only · From {{price.yearlyPerMonth}} a month · <a class="link hero__ask" href="#how">See how it works</a></p>
         </div>
         <figure class="hero__stage" data-hero-stage>
           <div class="hero__desk" aria-hidden="true">
@@ -56,7 +56,7 @@
     <!-- The tape across the seam, as on a parcel that has been checked: a blue tape and a navy one crossing behind it,
          running opposite ways. True lines only; decoration, so hidden from screen readers. -->
     <div class="tapes" aria-hidden="true">
-      <div class="tape tape--deep" data-tape="Invite only|Checked by a person|Reviewed in {{review.businessDays}} business days|Your ID is never public"></div>
+      <div class="tape tape--deep" data-tape="Invite only|Checked by a person|Most reviews done in {{review.businessDays}} business days|Your ID is never public"></div>
       <div class="tape" data-tape="Real people|Real businesses|Checked by a person|One stamp|Zero doubt"></div>
     </div>
 
@@ -143,6 +143,14 @@
             </figure>
           </article>
         </div>
+        <!-- the section's own next step: both checks are one application -->
+        <div class="doubt__next" data-inview>
+          <p><b>Both checks, one application.</b> A reviewer signs off before the stamp is issued.</p>
+          <div class="btn-row">
+            <a class="btn btn--white btn--lg" href="/verify/"><span>Get verified</span></a>
+            <a class="arrow-link arrow-link--lg" href="/invite/"><span>Request an invitation</span></a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -155,7 +163,7 @@
         </div>
         <ol class="how__steps" data-steps>
           <li class="how__step" data-step="0">
-            <div class="how__text"><h3>Prove it’s you</h3><p>Government-issued ID and identity verification help confirm that the person behind the profile is real.</p></div>
+            <div class="how__text"><h3>Prove it’s you</h3><p>Government-issued ID and identity verification help confirm that the person behind the profile is real.</p><p class="how__ready"><b>Have ready</b>A passport, driver’s licence or national ID.</p></div>
             <div class="how__scene" aria-hidden="true">
               <span class="stk how__av1" data-sticker aria-hidden="true" style="--r:4deg;--sd:600ms"><img src="/stickers/av-laptop.webp" width="478" height="442" alt="" loading="lazy" decoding="async"></span>
               <p class="scribble scribble--label how__label"><span class="scribble__text">A sample application, redacted</span><svg class="scribble__pen" style="--pen-w:3.625rem" viewBox="0 0 80 48" aria-hidden="true"><path pathLength="1" d="M6 6c16 2 36 12 52 32"/><path pathLength="1" d="M45 36l13 3 0-13"/></svg></p>
@@ -175,7 +183,7 @@
             </div>
           </li>
           <li class="how__step" data-step="1">
-            <div class="how__text"><h3>Verify the business</h3><p>Business information is checked against trusted data sources to confirm the company and its connection to the person claiming it.</p></div>
+            <div class="how__text"><h3>Verify the business</h3><p>Business information is checked against trusted data sources to confirm the company and its connection to the person claiming it.</p><p class="how__ready"><b>Have ready</b>Your business registration number.</p></div>
             <div class="how__scene" aria-hidden="true">
               <div class="registry">
                 <div class="registry__head"><span class="tag">Business registry</span><span>Public record</span></div>
@@ -190,7 +198,7 @@
             </div>
           </li>
           <li class="how__step" data-step="2">
-            <div class="how__text"><h3>Earn the stamp</h3><p>Profiles that complete Trulinq’s requirements receive the Trulinq Verified™ stamp, a clear signal that verification has been completed.</p></div>
+            <div class="how__text"><h3>Earn the stamp</h3><p>Profiles that complete Trulinq’s requirements receive the Trulinq Verified™ stamp, a clear signal that verification has been completed.</p><p class="how__ready"><b>How long</b>Most reviews finish within {{review.businessDays}} business days.</p></div>
             <div class="how__scene" aria-hidden="true">
               <span class="stk how__av3" aria-hidden="true" style="--r:-6deg"><img src="/stickers/av-thumbs-id.webp" width="448" height="479" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:56%;--by:-6%;--br:5deg;--tail-x:16%">Verified.</span></span>
               <div class="idcard idcard--object idcard--sample" data-how-card>
@@ -207,8 +215,8 @@
           </li>
         </ol>
         <div class="how__cta">
-          <a class="btn btn--primary btn--lg" href="/verify/"><span>Start your application</span></a>
-          <p class="how__cta-note">It takes a few minutes. No invitation code? <a class="link" href="/contact/?topic=invite">Request one</a>.</p>
+          <a class="btn btn--primary btn--lg" href="/verify/"><span>Get verified</span></a>
+          <p class="how__cta-note">It takes a few minutes. No invitation code? <a class="link" href="/invite/">Request one</a>.</p>
         </div>
       </div>
     </section>
@@ -232,8 +240,8 @@
             </div>
             <figcaption class="world__caption" data-globe-caption>Members who list a city, pinned where they work.</figcaption>
           </figure>
-          <a class="disc world__disc" data-inview href="/verify/" aria-label="Get verified. A person reviews your application within {{review.businessDays}} business days.">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="disc-ring" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#disc-ring" textLength="276" lengthAdjust="spacing">GET VERIFIED · REVIEWED IN {{review.businessDays}} BUSINESS DAYS ·</textPath></text></svg>
+          <a class="disc world__disc" data-inview href="/verify/" aria-label="Get verified. A person reviews every application.">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="disc-ring" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#disc-ring" textLength="276" lengthAdjust="spacing">GET VERIFIED · A PERSON REVIEWS EVERY ONE ·</textPath></text></svg>
         <span class="disc__word" aria-hidden="true">Apply</span>
       </a>
         </div>
@@ -250,6 +258,7 @@
           <a class="arrow-link score__more" href="/score-demo/"><span>See it at three stages</span></a>
         </div>
         <div class="score__factors" data-factors-mount></div>
+        <p class="score__next">Verification is 45 of the 100 points behind the number. <a class="arrow-link" href="/verify/"><span>Get verified</span></a></p>
       </div>
     </section>
 
@@ -359,6 +368,7 @@
             <li><span class="app__num" aria-hidden="true">01</span><span><b>Verified on the go</b>Your identity and trust score in one place.</span></li>
             <li><span class="app__num" aria-hidden="true">02</span><span><b>Members only</b>A private network built around real people.</span></li>
           </ul>
+          <p class="app__next">It’s for verified members. <a class="arrow-link" href="/verify/"><span>Get verified</span></a></p>
           <p class="app__fine">Mobile app coming soon. iPhone 18 Pro Max concept visual. Final app appearance may vary.</p>
         </div>
         <figure class="app__stage" data-app>
@@ -397,6 +407,13 @@
           <p class="quotes__note">Excerpts from the public profiles of verified members.</p>
         </div>
         <div class="quotes__grid" data-quotes></div>
+        <div class="quotes__next" data-inview>
+          <p class="display">Yours could be next.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary btn--lg" href="/verify/"><span>Get verified</span></a>
+            <a class="arrow-link arrow-link--lg" href="/invite/"><span>Request an invitation</span></a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -415,7 +432,7 @@
           </div>
           <div class="acc__item">
             <h3><button class="acc__btn" type="button"><span>How do I get an invitation code?</span><span class="acc__plus" aria-hidden="true"></span></button></h3>
-            <div class="acc__panel"><div><p class="acc__body">Every verified member has a code to share from their dashboard, so ask someone who knows your work. No one to ask? <a class="link" href="/contact/?topic=invite">Request an invitation</a> and a person replies, most within one business day.</p></div></div>
+            <div class="acc__panel"><div><p class="acc__body">Every verified member has a code to share from their dashboard, so ask someone who knows your work. No one to ask? <a class="link" href="/invite/">Request an invitation</a> and a person replies, most within one business day.</p></div></div>
           </div>
           <div class="acc__item">
             <h3><button class="acc__btn" type="button"><span>How long does verification take?</span><span class="acc__plus" aria-hidden="true"></span></button></h3>

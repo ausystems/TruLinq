@@ -54,6 +54,9 @@
   .plan__list { display: grid; border-top: 1px solid var(--line); }
   .plan__list li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .9375rem; }
   .plan--hero .plan__list, .plan--hero .plan__list li { border-color: rgba(255, 255, 255, .22); }
+  /* what the button needs, or what it costs to press it */
+  .plan__note { margin-top: -6px; font-size: var(--fs-meta); line-height: 1.45; color: var(--fg-soft); }
+  .plan--hero .plan__note { color: #EDF4FF; }
   .plans__note { max-width: 70ch; margin: clamp(20px, 2.4vw, 28px) auto 0; font-size: var(--fs-meta); color: var(--fg-soft); text-align: center; }
 
   /* ── What the price pays for ──────────────────────────────────── */
@@ -61,6 +64,9 @@
   @media (min-width: 960px) { .pays__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
   .pays__copy h2 { font-size: var(--fs-2); }
   .pays__copy .lead { margin-top: 20px; }
+  .pays__next { display: grid; justify-items: start; gap: 14px; margin-top: clamp(26px, 3vw, 38px); }
+  .pays__next p { max-width: 38ch; font-size: var(--fs-meta); line-height: 1.5; color: var(--fg-soft); }
+  @media (max-width: 560px) { .pays__next .btn { width: 100%; justify-content: space-between; } }
   /* the list is a receipt: printer paper, registry mono, dashed rules, a torn foot and the seal at the bottom */
   .receipt-wrap { justify-self: center; width: min(100%, 470px); filter: drop-shadow(0 26px 30px rgba(10, 22, 51, .16)) drop-shadow(0 2px 3px rgba(10, 22, 51, .08)); rotate: 1.2deg; }
   .receipt { --fg: #0A1633; --fg-soft: #48566F; --line: rgba(10, 22, 51, .14); --line-2: rgba(10, 22, 51, .3); --blue-ink: #1464DC; padding: 26px 28px 46px; background: #FFFFFF; color: var(--fg); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), 98.214% 100%, 96.429% calc(100% - 9px), 94.643% 100%, 92.857% calc(100% - 9px), 91.071% 100%, 89.286% calc(100% - 9px), 87.500% 100%, 85.714% calc(100% - 9px), 83.929% 100%, 82.143% calc(100% - 9px), 80.357% 100%, 78.571% calc(100% - 9px), 76.786% 100%, 75.000% calc(100% - 9px), 73.214% 100%, 71.429% calc(100% - 9px), 69.643% 100%, 67.857% calc(100% - 9px), 66.071% 100%, 64.286% calc(100% - 9px), 62.500% 100%, 60.714% calc(100% - 9px), 58.929% 100%, 57.143% calc(100% - 9px), 55.357% 100%, 53.571% calc(100% - 9px), 51.786% 100%, 50.000% calc(100% - 9px), 48.214% 100%, 46.429% calc(100% - 9px), 44.643% 100%, 42.857% calc(100% - 9px), 41.071% 100%, 39.286% calc(100% - 9px), 37.500% 100%, 35.714% calc(100% - 9px), 33.929% 100%, 32.143% calc(100% - 9px), 30.357% 100%, 28.571% calc(100% - 9px), 26.786% 100%, 25.000% calc(100% - 9px), 23.214% 100%, 21.429% calc(100% - 9px), 19.643% 100%, 17.857% calc(100% - 9px), 16.071% 100%, 14.286% calc(100% - 9px), 12.500% 100%, 10.714% calc(100% - 9px), 8.929% 100%, 7.143% calc(100% - 9px), 5.357% 100%, 3.571% calc(100% - 9px), 1.786% 100%, 0 calc(100% - 9px)); }
@@ -79,6 +85,15 @@
   .section-head h2 { font-size: var(--fs-2); max-width: 14ch; }
   @media (min-width: 900px) { .section-head--split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: var(--gutter); } }
   .register-wrap { overflow: hidden; }
+  /* the register's own next step, on the rule that closes it */
+  .compare__next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: clamp(32px, 4vw, 56px); padding-top: clamp(24px, 2.6vw, 36px); border-top: 1.5px solid var(--fg); }
+  .compare__next p { max-width: 38ch; font-size: var(--fs-lead); line-height: 1.45; color: var(--fg-soft); }
+  .compare__next b { font-weight: 600; color: var(--fg); }
+  .compare__next .btn-row { gap: 14px 26px; }
+  html.anim .compare__next:not(.is-in) > * { opacity: 0; translate: 0 22px; }
+  html.anim .compare__next.is-in > * { transition: opacity .5s var(--ease-x) .1s, translate .9s var(--ease-x) .1s; }
+  html.anim .compare__next.is-in > .btn-row { transition-delay: .22s; }
+  @media (max-width: 560px) { .compare__next .btn { flex: 1 1 100%; justify-content: space-between; } }
   .register { width: 100%; border-collapse: collapse; font-size: .9375rem; }
   .register th, .register td { padding: 14px 20px; text-align: center; border-bottom: 1px solid var(--line); }
   .register th:first-child { text-align: left; }

@@ -13,6 +13,9 @@
   .dhero__ledger { padding: 8px 0 0; border-top: 1.5px solid var(--fg); }
   .dhero__ledger b { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
   .dhero__faces { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) clamp(36px, 4vw, 60px); }
+  /* from 900px the guide stands at the end of this row and speaks to his left: the faces and the note keep that room,
+     and the note drops under the faces when the row runs out (wow.css places him) */
+  @media (min-width: 900px) { .dhero__faces { padding-right: calc(var(--gutter) + clamp(120px, 10.5vw, 172px) * 1.75); } .dhero__note { flex-basis: 100%; } }
   .dhero__faceset { display: flex; flex-wrap: wrap; min-height: 60px; padding-left: 10px; }
   .face { position: relative; width: 60px; flex: none; margin-left: -10px; }
   .face .portrait { border-radius: 50%; box-shadow: 0 0 0 3px var(--ice-2), 0 10px 18px -12px rgba(10, 22, 51, .45); }

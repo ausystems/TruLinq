@@ -3,7 +3,7 @@
 <head>
   <!--@include(partials/head.html)-->
   <title>Get verified: identity and business verification · Trulinq</title>
-  <meta name="description" content="Apply for the Trulinq Verified stamp: enter your invitation code, prove it’s you, verify your business, and a person reviews it within {{review.businessDays}} business days.">
+  <meta name="description" content="Apply for the Trulinq Verified stamp: enter your invitation code, prove it’s you, verify your business, and a person reviews it, most within {{review.businessDays}} business days.">
   <script type="module" src="/src/js/pages/verify.js"></script>
 </head>
 <body>
@@ -13,8 +13,13 @@
     <section class="panel panel--blue vhero" aria-labelledby="verify-title">
       <div class="vhero__inner">
         <h1 id="verify-title" class="display">Join the verified network.</h1>
-        <p class="lead">Membership is invite only. Enter your invitation code, then prove it’s you and your business. A person reviews every application within {{review.businessDays}} business days.</p>
-        <span class="stk page-stk" data-sticker aria-hidden="true" style="--r:-4deg;--sd:500ms"><img src="/stickers/av-stamp.webp" width="406" height="478" alt="" decoding="async"><span class="bubble" style="--bx:-82%;--by:2%;--br:-5deg;--tail-x:86%">Let’s get you stamped.</span></span>
+        <p class="lead">Membership is invite only. Prove it’s you and your business, and a person reads every application.</p>
+        <ul class="vhero__assure" aria-label="Before you start">
+          <li>The application takes a few minutes</li>
+          <li>Nothing is charged when you apply</li>
+          <li>Your ID is never public</li>
+        </ul>
+        <span class="stk page-stk vhero__av" data-sticker aria-hidden="true" style="--r:-4deg;--sd:500ms"><img src="/stickers/av-stamp.webp" width="406" height="478" alt="" decoding="async"><span class="bubble" style="--bx:-82%;--by:2%;--br:-5deg;--tail-x:86%">Let’s get you stamped.</span></span>
       </div>
     </section>
 
@@ -31,41 +36,38 @@
             </svg>
             <p class="dossier__progress-num" data-progress-text>Step <b data-step-num>1</b> of 4</p>
           </div>
+          <!-- phones: the same progress as one line and four segments, so the form starts higher -->
+          <p class="dossier__now"><span>Step <b data-step-num>1</b> of 4</span><b data-step-name>Invitation</b></p>
+          <span class="dossier__bar" aria-hidden="true"><i data-bar="0"></i><i data-bar="1"></i><i data-bar="2"></i><i data-bar="3"></i></span>
           <ol class="dossier__steps">
             <li data-step-item="0" aria-current="step"><b>Invitation</b><span>Your code</span></li>
             <li data-step-item="1"><b>Prove it’s you</b><span>Government ID</span></li>
             <li data-step-item="2"><b>Verify the business</b><span>Registration</span></li>
             <li data-step-item="3"><b>Review and submit</b><span>One last look</span></li>
           </ol>
-          <p class="dossier__eta">Review takes up to {{review.businessDays}} business days.</p>
-          <div class="dossier__need">
-            <h2>What you’ll need</h2>
-            <ul>
-              <li>Your invitation code</li>
-              <li>A passport, driver’s licence or national ID</li>
-              <li>Your business registration number</li>
-              <li>Your website, if you have one</li>
-            </ul>
-            <p class="dossier__why">What happens to them? <a class="link" href="/blog/what-is-kyc-and-kyb/">How identity and business checks work</a>.</p>
-          </div>
+          <p class="dossier__eta">Most reviews finish within {{review.businessDays}} business days.</p>
         </aside>
 
         <div class="dossier__stage" data-stage>
 
           <form class="dossier__card card" data-step="0" novalidate aria-labelledby="step0-title">
-            <div class="dossier__card-head"><h2 id="step0-title" tabindex="-1">Your invitation code</h2><p>Enter the code a verified member gave you.</p></div>
-            <div class="field">
-              <label class="field__label" for="v-code">Invitation code</label>
-              <input class="input mono dossier__code" id="v-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" aria-describedby="v-code-hint">
-              <p class="field__hint" id="v-code-hint" data-code-hint>6 to 12 letters and numbers, exactly as the member gave it to you.</p>
-              <p class="field__err">Enter the full code: 6 to 12 letters and numbers.</p>
-            </div>
-            <div class="dossier__actions">
-              <button type="submit" class="btn btn--primary"><span>Continue</span></button>
-            </div>
-            <div class="dossier__invite">
-              <p><b>No code yet?</b> Every verified member has one to share. No one to ask? A person answers invitation requests, most within one business day.</p>
-              <a class="btn btn--tint btn--sm" href="/contact/?topic=invite"><span>Request an invitation</span></a>
+            <div class="dossier__card-head"><h2 id="step0-title" tabindex="-1">Your invitation</h2><p>Enter the code a verified member gave you, or ask us for one.</p></div>
+            <div class="dossier__paths">
+              <div class="dossier__path">
+                <h3>I have a code</h3>
+                <div class="field">
+                  <label class="field__label" for="v-code">Invitation code</label>
+                  <input class="input mono dossier__code" id="v-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" aria-describedby="v-code-hint">
+                  <p class="field__hint" id="v-code-hint" data-code-hint>6 to 12 letters and numbers, exactly as the member gave it to you.</p>
+                  <p class="field__err">Enter the full code: 6 to 12 letters and numbers.</p>
+                </div>
+                <button type="submit" class="btn btn--primary btn--lg"><span>Continue</span></button>
+              </div>
+              <div class="dossier__path dossier__path--ask">
+                <h3>I need a code</h3>
+                <p>Every verified member has one to share. No one to ask? Send a short request and a person replies, most within one business day.</p>
+                <a class="btn btn--ink btn--lg" href="/invite/"><span>Request an invitation</span></a>
+              </div>
             </div>
             <p class="dossier__alt">Already a member? <a class="link" href="/auth/?next=/verify/">Sign in</a></p>
           </form>
@@ -133,9 +135,25 @@
               <span class="seal seal--sm"></span>
               <div><b>Verified Business</b><span>{{price.yearlyPerMonth}} a month, billed yearly ({{price.yearlyPerYear}} a year)</span></div>
             </div>
-            <p class="form-note">Billing isn’t connected yet, so nothing is charged when you submit. A person still reviews your application.</p>
+            <p class="form-note"><b>Nothing is charged when you apply.</b> Card payments aren’t connected on this site yet. A person still reviews your application.</p>
+            <!-- Signed-out applicants make their account here, with the application, so nothing is lost on a detour. The
+                 password field has no name on purpose: the page keeps named fields in this tab while you write, and a
+                 password must never be kept anywhere. -->
+            <fieldset class="dossier__account" data-account hidden>
+              <legend>Your account</legend>
+              <p class="dossier__account-note">How you’ll sign in to follow your review, and where the decision is sent.</p>
+              <div class="dossier__row">
+                <div class="field"><label class="field__label" for="v-email">Work email</label><input class="input" id="v-email" name="email" type="email" autocomplete="email" placeholder="you@yourbusiness.com" maxlength="200"><p class="field__err">Enter a working email address.</p></div>
+                <div class="field">
+                  <label class="field__label" for="v-pass">Create a password <small>10 or more characters</small></label>
+                  <div class="pass"><input class="input" id="v-pass" type="password" autocomplete="new-password" data-pass maxlength="200"><button type="button" class="pass__show" data-reveal><span data-reveal-word>Show</span><span class="sr-only"> password</span></button></div>
+                  <p class="field__err">Use at least 10 characters.</p>
+                </div>
+              </div>
+              <p class="dossier__alt">Already have an account? <a class="link" href="/auth/?next=/verify/">Sign in</a>. Your answers stay in this tab.</p>
+            </fieldset>
             <div class="field">
-              <label class="check"><input type="checkbox" name="terms" data-terms><i></i><span>I agree to the <a href="/terms/">Terms of Service</a> and understand what the stamp <a href="/trust/">does and doesn’t mean</a>.</span></label>
+              <label class="check"><input type="checkbox" name="terms" data-terms><i></i><span>I agree to the <a href="/terms/">Terms of Service</a> and the <a href="/privacy/">Privacy Policy</a>, and understand what the stamp <a href="/trust/">does and doesn’t mean</a>.</span></label>
               <p class="field__err">Agree to the terms to submit your application.</p>
             </div>
             <p class="form-error" data-submit-error role="alert" hidden></p>
@@ -156,6 +174,18 @@
             </div>
           </div>
 
+        </div>
+
+        <!-- what to have ready: beside the form on wide screens, after it on phones -->
+        <div class="dossier__need">
+          <h2>What you’ll need</h2>
+          <ul>
+            <li>Your invitation code</li>
+            <li>A passport, driver’s licence or national ID</li>
+            <li>Your business registration number</li>
+            <li>Your website, if you have one</li>
+          </ul>
+          <p class="dossier__why">What happens to them? <a class="link" href="/blog/what-is-kyc-and-kyb/">How identity and business checks work</a>.</p>
         </div>
       </div>
     </section>

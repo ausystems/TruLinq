@@ -11,10 +11,11 @@ Membership is by invitation. Verified profiles show a 300 to 850 Trulinq Score b
 - [Match](https://tru-linq.vercel.app/match/): Find verified members by what they offer and what they need. Mutual fits rise to the top, and everyone you meet has passed identity and business checks.
 - [Rooms](https://tru-linq.vercel.app/rooms/): Topic rooms where every person posting has passed Trulinq verification. Anyone can read the conversation; only verified entrepreneurs can speak in it.
 - [Feed](https://tru-linq.vercel.app/feed/): A chronological, ad-free feed of updates, opportunities and wins from verified entrepreneurs. No algorithm and no engagement farming, newest first.
-- [Get verified](https://tru-linq.vercel.app/verify/): Apply for the Trulinq Verified stamp: enter your invitation code, prove it’s you, verify your business, and a person reviews it within 2 business days.
+- [Get verified](https://tru-linq.vercel.app/verify/): Apply for the Trulinq Verified stamp: enter your invitation code, prove it’s you, verify your business, and a person reviews it, most within 2 business days.
 - [Pricing](https://tru-linq.vercel.app/pricing/): A free Member profile, the Verified Business stamp at $19 a month billed yearly, and Enterprise verification for teams and marketplaces.
 - [Trust Centre](https://tru-linq.vercel.app/trust/): What the Trulinq Verified stamp means and what it doesn’t: identity, business, presence and human review, how your data is handled, how to report a fake.
 - [Contact](https://tru-linq.vercel.app/contact/): Contact Trulinq. A person reads every message, and most replies land within one business day. Verification help, fraud reports, privacy requests, enterprise.
+- [Request an invitation](https://tru-linq.vercel.app/invite/): Trulinq is invite only. Tell us who you are and what your business does. A person reads every request, and most replies land within one business day.
 - [Privacy policy](https://tru-linq.vercel.app/privacy/): How Trulinq collects, uses, stores and deletes your data. Identity documents stay private, nothing is sold, and deleting your account takes one email.
 - [Terms of service](https://tru-linq.vercel.app/terms/): The Trulinq terms of service in plain language: accounts, verification, honest use, revocation, fees, content, liability and how changes are made.
 - [The PEMF Podcast](https://tru-linq.vercel.app/podcast/): The PEMF Podcast, featured on Trulinq: real conversations from a founder who is who he says he is. Follow its official Instagram for clips and updates.

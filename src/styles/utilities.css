@@ -1,4 +1,23 @@
 @layer utilities {
   .hide-mobile { display: none !important; }
   @media (min-width: 900px) { .hide-mobile { display: revert !important; } .hide-desktop { display: none !important; } }
+
+  /* ── Thumbs ────────────────────────────────────────────────────────────────────────────────────────────────────
+     On touch screens every control offers at least 44px to hit (final-audit: tap targets). Buttons, switches and
+     fields grow by a few pixels; text links keep their look and gain reach through padding that a negative margin
+     takes back out of the layout. A mouse or trackpad never sees any of this. It lives in the last layer so it holds
+     over each page's own sizes. */
+  @media (pointer: coarse) {
+    .btn--sm, .nav__menu-btn, .menu__close, .theme, .pass__show, .segmented button, .room__input { height: 44px; }
+    .chip, .sim__chip, .room-link, .guide__toc a, .legal__index a, .arrow-link, .footer__cols a, .footer__legal a { min-height: 44px; }
+    .studio__range { height: 44px; }
+    :is(.breadcrumb, .ledger__row, .fits__grid .empty, .mnext__mid, .composer, .auth__form, .auth__alt, .dossier__account, .slip__foot, .cta__proof) :is(a, button):not(.btn, .arrow-link),
+    .footer__legal a, .footer__credit a, .hero__fine a, .score__caption a, .how__cta-note a, .plan__note a, .menu__ask a, .form-note a, .guide-hero__by a, .auth__alt .auth__inline {
+      padding-block: 13px; margin-block: -13px;
+    }
+    .breadcrumb a, .footer__legal a, .guide-hero__by a { padding-inline: 9px; margin-inline: -9px; }
+    .guide-hero__by a, .score__caption a { padding-block: 14px; margin-block: -14px; }
+    /* "Forgot password?" sits right above the password field: it reaches up, and down only as far as the gap */
+    .field__label .auth__inline { padding-block: 17px 6px; margin-block: -17px -6px; }
+  }
 }

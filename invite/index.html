@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <!--@include(partials/head.html)-->
+  <title>Request an invitation to the verified network · Trulinq</title>
+  <meta name="description" content="Trulinq is invite only. Tell us who you are and what your business does. A person reads every request, and most replies land within one business day.">
+  <script type="module" src="/src/js/pages/invite.js"></script>
+</head>
+<body>
+  <!--@include(partials/nav.html)-->
+  <main id="main" class="page">
+
+    <!-- ── The request, on the gold field: the slip is in the first view, what happens next beside it ── -->
+    <section class="panel panel--gold ihero" aria-labelledby="invite-title">
+      <div class="ihero__inner">
+        <div class="ihero__head">
+          <h1 id="invite-title" class="display">Request an invitation.</h1>
+          <p class="lead">Trulinq is invite only. Tell us who you are and what your business does. A person reads every request, and most replies land within one business day.</p>
+        </div>
+
+        <div class="ihero__desk">
+          <!-- The avatar, the site's guide (not a member), standing on the slip; the bubble is decoration. -->
+          <span class="stk ihero__av" data-sticker aria-hidden="true" style="--r:4deg;--sd:500ms"><img src="/stickers/av-wave.webp" width="466" height="480" alt="" decoding="async"><span class="bubble">A person replies.</span></span>
+          <div class="slip">
+            <form class="slip__form" data-request novalidate aria-labelledby="slip-title">
+              <div class="slip__head">
+                <!--@include(partials/post-stamp.html)-->
+                <h2 id="slip-title">Your request</h2>
+                <p class="slip__to">To <b>{{email.support}}</b></p>
+              </div>
+              <div class="slip__grid">
+                <div class="field"><label class="field__label" for="i-name">Your name</label><input class="input" id="i-name" name="name" autocomplete="name" maxlength="80"><p class="field__err">Add your name so we know who to reply to.</p></div>
+                <div class="field"><label class="field__label" for="i-email">Work email</label><input class="input" id="i-email" name="email" type="email" autocomplete="email" placeholder="you@yourbusiness.com"><p class="field__err">Enter a working email so the reply can reach you.</p></div>
+                <div class="field"><label class="field__label" for="i-biz">Business name</label><input class="input" id="i-biz" name="business" autocomplete="organization" maxlength="120"><p class="field__err">Add the name of your business.</p></div>
+                <div class="field"><label class="field__label" for="i-site">Website <small>optional</small></label><input class="input" id="i-site" name="website" type="text" placeholder="yourbusiness.com" inputmode="url" autocomplete="url" maxlength="200"><p class="field__err">That doesn’t look like a web address. Try yourbusiness.com.</p></div>
+              </div>
+              <div class="field"><label class="field__label" for="i-about">What does your business do? <small>optional</small></label><textarea class="input slip__about" id="i-about" name="about" placeholder="One line is enough. A person is reading." maxlength="1200"></textarea></div>
+              <p class="form-error" data-request-error role="alert" hidden></p>
+              <div class="slip__foot">
+                <label class="check"><input type="checkbox" name="copy" checked><i></i><span>Email me a copy</span></label>
+                <button type="submit" class="btn btn--primary btn--lg"><span>Send request</span></button>
+              </div>
+            </form>
+            <div class="slip__sealed" data-sealed hidden tabindex="-1">
+              <span class="seal seal--lg" data-manual role="img" aria-label="Sealed"></span>
+              <h2 class="display" data-sealed-title>Sealed and sent.</h2>
+              <p class="slip__next" data-sealed-next>A person reads it next. Most replies land within one business day.</p>
+              <ul class="ledger" data-sealed-ledger></ul>
+              <div class="btn-row slip__after">
+                <a class="btn btn--primary" href="mailto:{{email.support}}" data-sealed-mail hidden><span>Email it as well</span></a>
+                <a class="btn btn--primary" href="/directory/" data-sealed-browse><span>Browse the directory</span></a>
+                <a class="btn btn--ghost" href="/trust/"><span>What the stamp means</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ihero__after">
+          <ol class="ihero__next" aria-label="What happens next">
+            <li><span class="ihero__num" aria-hidden="true">01</span><span><b>You send the request</b>A few lines about you and your business.</span></li>
+            <li><span class="ihero__num" aria-hidden="true">02</span><span><b>A person replies</b>Most replies land within one business day.</span></li>
+            <li><span class="ihero__num" aria-hidden="true">03</span><span><b>With a code, you apply</b>It takes a few minutes. Most reviews finish within {{review.businessDays}} business days.</span></li>
+          </ol>
+          <p class="ihero__meta">{{site.place}} · replies during Hawaiʻi business hours</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Who is already in: real members, and the shortcut of knowing one ── -->
+    <section class="panel panel--navy iwho" aria-labelledby="iwho-title">
+      <div class="iwho__inner">
+        <div class="iwho__copy">
+          <h2 id="iwho-title" class="display">Know a member? Ask for their code.</h2>
+          <p class="lead">Every verified member has a code to share from their dashboard. No one to ask? That is what the request above is for.</p>
+          <ul class="ledger iwho__ledger" aria-label="The network in numbers">
+            <li class="ledger__row"><span>People on Trulinq</span><i></i><b data-stat="people">{{stats.people}}</b></li>
+            <li class="ledger__row"><span>Verified profiles</span><i></i><b data-stat="verified">{{stats.verified}}</b></li>
+            <li class="ledger__row"><span>Stamps revoked</span><i></i><b data-stat="revoked">{{stats.revoked}}</b></li>
+          </ul>
+          <a class="arrow-link arrow-link--lg" href="/directory/"><span>See every member</span></a>
+        </div>
+        <div class="iwho__desk">
+          <div class="auth__stack iwho__stack" data-stack></div>
+          <p class="scribble scribble--inline iwho__note" aria-hidden="true"><svg class="scribble__pen" style="--pen-w:2.5rem" viewBox="0 0 80 48"><path pathLength="1" d="M8 44c14-4 30-16 44-36"/><path pathLength="1" d="M40 12l13-5 3 13"/></svg><span class="scribble__text">every card here is a verified member</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── The questions people ask before they ask ── -->
+    <section class="panel panel--cream iq" aria-labelledby="iq-title">
+      <div class="iq__inner">
+        <div class="iq__side">
+          <h2 id="iq-title" class="display">Before you ask.</h2>
+          <p class="iq__sub">Anything else? Put it in the request. A person reads every one.</p>
+          <!-- the invitation, drawn: a gold ticket with eight blank squares for the code; decoration -->
+          <div class="iq__ticket" data-inview aria-hidden="true">
+            <span class="iq__ticket-main"><b>Invitation</b><span>Admit one business</span><span class="iq__ticket-code"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+            <span class="iq__ticket-stub"><span class="seal seal--sm"></span><span>Trulinq</span></span>
+          </div>
+        </div>
+        <div class="acc iq__acc" data-single>
+          <div class="acc__item is-open">
+            <h3><button class="acc__btn" type="button"><span>How do I get an invitation code?</span><span class="acc__plus" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel"><div><p class="acc__body">Every verified member has a code to share from their dashboard, so ask someone who knows your work. No one to ask? Send the request above and a person replies, most within one business day.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <h3><button class="acc__btn" type="button"><span>What happens after I have a code?</span><span class="acc__plus" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel"><div><p class="acc__body">You apply: your ID, then your business registration number. It takes a few minutes. Most reviews finish within {{review.businessDays}} business days once your documents are readable and complete, and a reviewer signs off before the stamp is issued.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <h3><button class="acc__btn" type="button"><span>Do I need to pay?</span><span class="acc__plus" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel"><div><p class="acc__body">A free profile includes a basic identity check. The Verified Business stamp is {{price.yearlyPerMonth}} a month, billed yearly, and pays for real human review of documents and business registries. <a class="link" href="/pricing/">See the pricing</a>.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <h3><button class="acc__btn" type="button"><span>Is my ID document public?</span><span class="acc__plus" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel"><div><p class="acc__body">Never. ID documents, registration numbers and reviewer notes are readable only by you and the Trulinq review team. Your public profile shows only the business details you choose to publish.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── The closing call, for the reader who already holds a code (shared seal and proof) ── -->
+    <section class="panel panel--blue cta" id="join" aria-labelledby="cta-title">
+      <!--@include(partials/cta-seal.html)-->
+      <div class="cta__inner">
+        <h2 id="cta-title" class="display">Already have a code?</h2>
+        <p class="cta__lead">Skip the request. The application takes a few minutes. Have your ID and your business registration number ready.</p>
+        <div class="btn-row cta__row">
+          <a class="btn btn--white btn--lg" href="/verify/"><span>Get verified</span></a>
+          <a class="btn btn--ghost-light btn--lg" href="/pricing/"><span>See the pricing</span></a>
+        </div>
+        <!--@include(partials/cta-proof.html)-->
+      </div>
+    </section>
+
+  </main>
+  <!--@include(partials/footer.html)-->
+</body>
+</html>

@@ -130,6 +130,8 @@ const CHOREO = [
   ['.means__cols', 'flip'], ['.tdata__promises', 'redact'], ['.matrix tbody', 'ledger'], ['.report__box', 'drawer'], ['.tshort__grid', 'stack'],
   /* verify, contact */
   ['.vwhy__list', 'redact'], ['.channels__grid', 'deal'], ['.letter', 'unfold'], ['.cemail__ledger', 'print'],
+  /* request an invitation */
+  ['.ihero__next', 'print-rows'], ['.iwho__stack', 'deal'], ['.iwho__ledger', 'ledger'], ['.iq__acc', 'fold'],
   /* blog and guides */
   ['.guides__grid', 'deal'], ['.gstd__list', 'ledger'], ['.guide__checks', 'ledger'], ['.guide__callout', 'drawer'], ['.gmore__grid', 'stack'],
   /* podcast, legal, member */
@@ -239,7 +241,7 @@ const GUIDE = `${BASE}/stickers/av-stamp.webp`;
 const PLACES = {
   '/': 'Trulinq', '/directory/': 'The directory', '/match/': 'Match', '/rooms/': 'Rooms', '/feed/': 'The feed',
   '/podcast/': 'The PEMF Podcast', '/pricing/': 'Pricing', '/trust/': 'Trust Centre', '/verify/': 'Get verified',
-  '/contact/': 'Contact', '/blog/': 'Guides', '/protect/': 'Protection Studio', '/identity-demo/': 'Identity check demo',
+  '/contact/': 'Contact', '/invite/': 'Request an invitation', '/blog/': 'Guides', '/protect/': 'Protection Studio', '/identity-demo/': 'Identity check demo',
   '/score-demo/': 'Score samples', '/profile-sample/': 'A live profile', '/auth/': 'Sign in', '/reset-password/': 'Set a new password',
   '/dashboard/': 'Your dashboard', '/network/': 'Your network', '/messages/': 'Messages', '/notifications/': 'Notifications',
   '/admin/': 'Review desk', '/privacy/': 'Privacy policy', '/terms/': 'Terms of service', '/join/': 'Your invitation'
@@ -263,6 +265,8 @@ let wipeShown = Promise.resolve();
 /* resolves once an arriving page's last sheet has stopped moving (at once when there was no hand-over) */
 let wipeDone = Promise.resolve(), handedIn = false;
 export const handOverDone = () => wipeDone;
+/* resolves as an arriving page's sheets start to clear (at once without a hand-over): the moment its headline rises */
+export const sheetsLifting = () => wipeShown;
 /* whether this page arrived through the hand-over: it has then been on screen a while before its scenes start, so
    they play without their usual opening pause */
 export const arrivedByHandOver = () => handedIn;

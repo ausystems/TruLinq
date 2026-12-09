@@ -84,6 +84,8 @@
   .menu__links em { font-style: normal; font-size: var(--fs-meta); font-weight: 400; letter-spacing: -.005em; color: var(--fg-soft); text-align: right; }
   .menu__foot { padding: 0 clamp(16px, 4vw, 28px) clamp(16px, 4vw, 28px); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
   .menu__foot .btn { justify-content: center; }
+  .menu__ask { grid-column: 1 / -1; margin-top: 4px; font-size: var(--fs-sm); color: var(--fg-soft); text-align: center; }
+  .menu__ask .link { font-weight: 500; }
   .menu__prefs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
   .menu__pref { display: inline-flex; align-items: center; gap: 2px; font-size: var(--fs-sm); color: var(--fg-soft); }
   .menu__pref:last-child .theme { margin-right: -8px; }
@@ -183,7 +185,10 @@
   .seal--md { --seal-size: 64px; }
   .seal--lg { --seal-size: 112px; }
   .seal--xl { --seal-size: clamp(168px, 18vw, 272px); }
-  html.js .seal[data-manual]:not(.is-stamped) { opacity: 0; }
+  /* A thousandth, not nothing: an unpressed seal is still painted with the first view, invisibly. At opacity 0 the browser
+     only counts its ring text when the press begins (4.4s into the homepage on a slow phone), and takes that late,
+     rotated, enlarged seal as the page's main content arriving; painted from the start, the headline's lead counts. */
+  html.js .seal[data-manual]:not(.is-stamped) { opacity: .001; }
   html.reduced-motion .seal[data-manual] { opacity: 1; }
   /* Trulinq Verified, written out: the seal with its words, used in records and headers */
   .verified-mark { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-meta); font-weight: 500; color: var(--blue-ink); }
@@ -516,6 +521,17 @@
   .vouch-card figcaption b { display: block; color: var(--fg); font-weight: 500; }
   .vouch-card figcaption .avatar { width: 32px; height: 32px; }
   .vouch-card time { margin-left: auto; font-family: var(--f-mono); }
+
+  /* ── The postage stamp (partials/post-stamp.html): perforated paper, the passport-navy face, the seal printed on it.
+        Pressed on as it comes into view. The page that wears it says where it sits. ── */
+  .letter__stamp { z-index: 2; display: grid; place-items: center; width: 92px; aspect-ratio: 100 / 120; rotate: 7deg; filter: drop-shadow(0 6px 10px rgba(10, 22, 51, .22)); }
+  .letter__perf { position: absolute; inset: 0; width: 100%; height: 100%; fill: #FFFFFF; }
+  .letter__face { position: relative; display: grid; place-items: center; align-content: center; gap: 6px; width: 76%; height: 80%; background: var(--deep); }
+  .letter__face .seal { --seal-size: 44px; }
+  .letter__post { font-family: var(--f-mono); font-size: .5625rem; line-height: 1.25; letter-spacing: .08em; text-align: center; text-transform: uppercase; color: var(--gold); }
+  html.anim .letter__stamp:not(.is-in) { opacity: 0; scale: 1.6; rotate: -10deg; }
+  html.anim .letter__stamp.is-in { transition: opacity .2s linear .5s, scale .55s var(--ease-pop) .5s, rotate .55s var(--ease-pop) .5s; }
+  @media (max-width: 640px) { .letter__stamp { width: 58px; } .letter__face .seal { --seal-size: 32px; } .letter__post { display: none; } }
 
   /* ── The closing call: a blue sheet with the stamp pressed half off its edge ─────────
      The same on every page that asks for the sign-up (partials/cta-seal.html and partials/cta-actions.html): a big

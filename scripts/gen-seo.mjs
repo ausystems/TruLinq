@@ -36,6 +36,7 @@ const PAGES = [
   ['/pricing/', ['pricing/index.html', 'src/data/billing.js']],
   ['/trust/', ['trust/index.html']],
   ['/contact/', ['contact/index.html']],
+  ['/invite/', ['invite/index.html']],
   ['/privacy/', ['privacy/index.html', 'src/data/legal.js']],
   ['/terms/', ['terms/index.html', 'src/data/legal.js']],
   ['/podcast/', ['podcast/index.html', 'src/data/podcast.js']],
@@ -98,7 +99,7 @@ const describe = (file) => {
   const html = readFileSync(join(root, file), 'utf8');
   return fillShared((/<meta name="description" content="([^"]*)"/.exec(html) || [])[1] || '').replace(/&amp;/g, '&').replace(/&#39;/g, '\'').replace(/&quot;/g, '"');
 };
-const NAMES = { '/': 'Home', '/directory/': 'Directory', '/match/': 'Match', '/rooms/': 'Rooms', '/feed/': 'Feed', '/verify/': 'Get verified', '/pricing/': 'Pricing', '/trust/': 'Trust Centre', '/contact/': 'Contact', '/privacy/': 'Privacy policy', '/terms/': 'Terms of service', '/podcast/': 'The PEMF Podcast', '/protect/': 'Protection Studio', '/score-demo/': 'Trulinq Score samples', '/identity-demo/': 'Verification walkthrough', '/profile-sample/': 'A live profile' };
+const NAMES = { '/': 'Home', '/directory/': 'Directory', '/match/': 'Match', '/rooms/': 'Rooms', '/feed/': 'Feed', '/verify/': 'Get verified', '/pricing/': 'Pricing', '/trust/': 'Trust Centre', '/contact/': 'Contact', '/invite/': 'Request an invitation', '/privacy/': 'Privacy policy', '/terms/': 'Terms of service', '/podcast/': 'The PEMF Podcast', '/protect/': 'Protection Studio', '/score-demo/': 'Trulinq Score samples', '/identity-demo/': 'Verification walkthrough', '/profile-sample/': 'A live profile' };
 const llms = `# ${SITE.name}
 
 > ${SITE.name} is a network for entrepreneurs in which a person checks the identity and the business behind every member before the Trulinq Verified stamp appears on their profile. Made in ${SITE.place}.

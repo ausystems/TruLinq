@@ -31,11 +31,13 @@
   @media (max-height: 520px) and (min-aspect-ratio: 3 / 2) { .hero__title { font-size: min(clamp(3rem, 1.1rem + 6.4vw, 7.75rem), 12.5vh); } .hero__inner { padding-top: 20px; gap: 16px 40px; } .hero__lead { font-size: 1rem; } }
   .hero__copy { grid-area: copy; display: grid; gap: clamp(22px, 2.6vw, 34px); justify-items: start; }
   .hero__lead { max-width: 39ch; }
-  .hero__cta { gap: 14px 28px; }
+  .hero__cta { gap: 12px 14px; }
   /* what it costs and how to get in, under the buttons, the way a price sits under a Buy button */
   .hero__fine { margin-top: calc(clamp(8px, 1.2vw, 16px) * -1); font-size: var(--fs-meta); color: var(--fg-soft); }
   .hero__fine .link { font-weight: 500; }
   .hero__ask { white-space: nowrap; }
+  /* the second way in, for the visitor without a code: paper white on the wash, so it reads as a button from the first glance */
+  .hero__cta .btn--ghost { --btn-bg: var(--surface-2); }
   @media (max-width: 560px) { .hero__cta .btn { flex: 1 1 100%; justify-content: space-between; } }
 
   /* The desk: a member card lies in perspective; the stamp presses the seal onto it. The card is placed by script so
@@ -54,6 +56,13 @@
   .hero__card .idcard { column-gap: 32px; }
   .hero__note { left: 13%; top: calc(100% + 12px); flex-direction: row-reverse; align-items: flex-end; --tilt: -5deg; }
   .hero__note .scribble__pen { margin-bottom: 18px; }
+  /* On phones the guide stands at the stage's bottom left, so the note moves to the right edge to stay clear of him;
+     on the smallest phones the arrow and the peeking eyes give up their room to the words. */
+  @media (max-width: 429px) { .hero__note { left: auto; right: 0; } }
+  @media (max-width: 359px) { .hero__note .scribble__pen, .hero__eyes { display: none; } .hero__card .idcard__name { white-space: normal; } }
+  /* By day the note lies on the wash's deeper blue once the stage sits lower (phones, since the second button): the
+     lighter ink measured 4.28:1 there, the deeper one holds 5.4:1. At night the token is already the light ink. */
+  :root:not([data-theme="dark"]) .hero__note { color: var(--blue-ink-2); }
   .hero__stage.is-pressable { cursor: pointer; }
   .hero__caption { position: absolute; left: 0; right: 0; bottom: 0; min-height: 20px; font-size: var(--fs-meta); color: var(--fg-soft); text-align: center; }
   @media (max-width: 1023px) { .hero__stage { min-height: 440px; } .hero__card { width: min(80%, 360px); } }
@@ -92,6 +101,8 @@
   html.anim .who__line a .who__ul { clip-path: inset(-50% 100% -50% 0); transition: clip-path .6s cubic-bezier(.65, 0, .35, 1) calc(.25s + var(--u, 0) * 130ms); }
   html.anim .who__line.is-in a .who__ul { clip-path: inset(-50% -2% -50% 0); }
   .who__shake { display: inline-block; vertical-align: middle; margin: -.4em 0 -.3em .12em; --sw: clamp(64px, 7vw, 116px); --r: -8deg; }
+  /* on phones the handshake wraps onto a line of its own; pulled up, it touched the underline above it */
+  @media (max-width: 559px) { .who__shake { margin-top: .15em; } }
   .who__line .who__any:hover { text-decoration: underline; text-decoration-thickness: .06em; }
   .who__inner { max-width: min(var(--max), 1240px); margin-inline: auto; }
   @media (min-width: 1024px) { .who__inner { text-wrap: balance; } }
@@ -103,7 +114,7 @@
   /* the film stands across a change of colour: the opening tint above, passport navy below, running on into "One
      stamp. Zero doubt.", so the two read as one scene */
   .film::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 36%; background: var(--deep); }
-  .film__inner { position: relative; z-index: 1; display: grid; gap: clamp(36px, 4.4vw, 64px); justify-items: center; text-align: center; }
+  .film__inner { position: relative; z-index: 1; display: grid; gap: clamp(36px, 4.4vw, 64px); justify-items: center; text-align: center; padding-bottom: clamp(52px, 5.4vw, 92px); }
   .film__title { font-size: var(--fs-2); }
   .film__stage, .film__play { --disc: clamp(116px, 9vw + 40px, 150px); }
   .film__stage { position: relative; width: 100%; margin: 0; text-align: left; }
@@ -129,11 +140,13 @@
   @media (max-width: 767px) {
     .film__stage, .film__play { --disc: 104px; }
     .film__frame { aspect-ratio: 4 / 5; }
-    .film__play { right: 16px; }
+    /* the title is centred above the frame here, so the disc only peeks over the frame's edge and stays clear of it */
+    .film__play { right: 16px; top: -18px; }
   }
 
   /* ── One stamp. Zero doubt. ───────────────────────────────────── */
-  .doubt__inner { display: grid; gap: clamp(36px, 5vw, 64px); }
+  /* the film sinks into the same navy just above, so the top padding is shorter than a section's usual */
+  .doubt__inner { display: grid; gap: clamp(36px, 5vw, 64px); padding-top: clamp(64px, 7vw, 120px); }
   @media (min-width: 1024px) { .doubt__inner { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: end; } .doubt__pillars { grid-column: 1 / -1; } }
   .doubt__title { display: grid; gap: .08em; font-weight: 600; }
   .doubt__one { font-size: var(--fs-2); letter-spacing: -.03em; color: var(--fg-soft); }
@@ -144,6 +157,17 @@
   .doubt__card p { color: #EEF4FF; }
   .doubt__card .arrow-link { margin-top: 4px; color: #FFFFFF; }
   .doubt__pillars { display: grid; gap: clamp(40px, 4vw, 56px) clamp(32px, 3.6vw, 64px); }
+  /* the section's own next step, on the rule that closes it */
+  .doubt__next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding-top: clamp(24px, 2.6vw, 36px); border-top: 1px solid var(--line-2); }
+  @media (min-width: 1024px) { .doubt__next { grid-column: 1 / -1; } }
+  .doubt__next p { max-width: 34ch; font-size: var(--fs-lead); line-height: 1.45; color: var(--fg-soft); }
+  .doubt__next b { font-weight: 600; color: var(--fg); }
+  .doubt__next .btn-row { gap: 14px 26px; }
+  .doubt__next .arrow-link { color: #FFFFFF; }
+  html.anim .doubt__next:not(.is-in) > * { opacity: 0; translate: 0 22px; }
+  html.anim .doubt__next.is-in > * { transition: opacity .5s var(--ease-x) .1s, translate .9s var(--ease-x) .1s; }
+  html.anim .doubt__next.is-in > .btn-row { transition-delay: .22s; }
+  @media (max-width: 560px) { .doubt__next .btn { flex: 1 1 100%; justify-content: space-between; } }
   @media (min-width: 760px) { .doubt__pillars { grid-template-columns: 1fr 1fr; } }
   .doubt__pillar { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 20px; padding: 28px 0 0; border-top: 1px solid var(--line-2); }
   .doubt__pillar-text { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: 4px; }
@@ -168,6 +192,9 @@
   .how__step.is-lit::after { background: var(--blue); box-shadow: inset 0 0 0 2px var(--blue), 0 0 0 5px var(--blue-soft); }
   .how__text h3 { font-size: var(--fs-3); font-weight: 400; }
   .how__text p { margin-top: 10px; max-width: 38ch; font-size: .9375rem; color: var(--fg-soft); }
+  /* what to have in hand for this step (or how long it takes), so nobody stops halfway to look for a document */
+  .how__text .how__ready { display: grid; gap: 3px; margin-top: 18px; padding-left: 14px; border-left: 2px solid var(--blue); font-size: var(--fs-meta); line-height: 1.45; color: var(--fg); }
+  .how__ready b { font-family: var(--f-mono); font-size: var(--fs-micro); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-soft); }
   .how__scene { position: relative; display: grid; place-items: center; min-height: 280px; padding: 56px 20px 32px; border-radius: var(--r-card); background: var(--blue-desk); }
   .how__label { left: 18px; top: 14px; --tilt: -4deg; font-size: 1.375rem; }
   .how__label .scribble__pen { margin-top: 26px; stroke: #FFFFFF; }
@@ -291,6 +318,9 @@
   .score__copy h2 { font-size: var(--fs-2); max-width: 13ch; }
   .score__copy .lead { margin-top: 22px; }
   .score__factors { align-self: start; }
+  .score__next { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding-top: 18px; border-top: 1px solid var(--line-2); font-size: var(--fs-sm); color: var(--fg-soft); }
+  @media (min-width: 1024px) { .score__next { grid-column: 2; margin-top: -8px; } }
+  @media (max-width: 1023px) { .score__next { order: 4; } }
 
   /* ── Features: the tabs on the desk, then what each one does ──── */
   .feats__board { position: relative; display: grid; justify-items: center; gap: clamp(28px, 3.4vw, 44px); text-align: center; margin-bottom: clamp(64px, 8vw, 120px); }
@@ -478,6 +508,7 @@
   .app__points b { display: block; margin-bottom: 4px; font-size: .9375rem; font-weight: 500; color: var(--fg); }
   .app__points li > span:last-child { font-size: .875rem; line-height: 1.5; color: var(--fg-soft); }
   .app__num { flex: none; min-width: 2.2ch; padding-top: 1px; font-family: var(--f-mono); font-size: .8125rem; font-weight: 500; letter-spacing: .02em; color: var(--sky); }
+  .app__next { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: var(--fs-sm); color: var(--fg-soft); }
   .app__fine { margin-top: 8px; font-size: var(--fs-meta); line-height: 1.5; color: var(--fg-mute); max-width: 44ch; }
   .app__stage { --pw: min(clamp(244px, 15vw + 132px, 360px), max(220px, (100svh - 120px) * .4615)); position: relative; display: grid; place-items: center; margin: 0; padding: clamp(8px, 2vw, 24px) 0; }
   /* the phone stands on a flat disc of lighter navy, a printed shape rather than a glow */
@@ -573,6 +604,14 @@
   .quotes__head h2 { font-size: var(--fs-2); }
   .quotes__note { font-size: var(--fs-meta); color: var(--fg-soft); }
   .quotes__grid { display: grid; gap: clamp(40px, 5vw, 64px) clamp(40px, 6vw, 96px); }
+  /* the section's own next step: the next profile quoted here could be the reader's */
+  .quotes__next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding-top: clamp(26px, 3vw, 40px); border-top: 1.5px solid var(--fg); }
+  .quotes__next p { font-size: var(--fs-3); }
+  .quotes__next .btn-row { gap: 14px 26px; }
+  /* the line rises word by word like every display line; the buttons follow it */
+  html.anim .quotes__next:not(.is-in) > .btn-row { opacity: 0; translate: 0 22px; }
+  html.anim .quotes__next.is-in > .btn-row { transition: opacity .5s var(--ease-x) .3s, translate .9s var(--ease-x) .3s; }
+  @media (max-width: 560px) { .quotes__next .btn { flex: 1 1 100%; justify-content: space-between; } }
   @media (min-width: 960px) { .quotes__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .quote:first-child { grid-row: span 2; } }
   .quote { display: grid; grid-template-rows: 1fr auto; gap: 26px; margin: 0; padding-top: 24px; border-top: 1.5px solid var(--fg); }
   .quote blockquote { margin: 0; font-size: clamp(1.25rem, 1.05rem + .6vw, 1.5625rem); font-weight: 400; letter-spacing: -.022em; line-height: 1.36; }
@@ -605,7 +644,7 @@
   @media (max-width: 1023px) { .hero__av { left: 0; top: auto; bottom: 16%; } .hero__checks li:nth-child(2) { right: 0; } }
   /* room under the numbers for the tapes that cross the seam below */
   .hero__ledger { padding-bottom: clamp(52px, 5.6vw, 84px); }
-  @media (max-width: 560px) { .hero__checks li { font-size: .75rem; padding: 7px 11px 7px 7px; } .hero__checks .seal { --seal-size: 18px; } .hero__checks li:nth-child(3) { display: none; } .hero__av { --sw: 104px; } .hero__av .bubble { display: none; } .hero__eyes { --sw: 56px; } }
+  @media (max-width: 560px) { .hero__checks li { font-size: .75rem; padding: 7px 11px 7px 7px; } .hero__checks .seal { --seal-size: 18px; } .hero__checks li:nth-child(3) { display: none; } .hero__av { --sw: 104px; } .hero__av .bubble { display: none; } .hero__eyes { --sw: 56px; top: 0; } }
 
   /* ── "One stamp. Zero doubt.": the first line rises, the second arrives as an outline and fills with ink from the
         left, the seal is pressed into the blue card, and the documents are read ─────────────────────────────────── */
@@ -630,6 +669,9 @@
   .doubt__card { position: relative; }
   .doubt__av { position: absolute; z-index: 3; left: clamp(-130px, -9vw, -84px); bottom: -14%; --sw: clamp(112px, 10vw, 164px); }
   @media (max-width: 1023px) { .doubt__av { display: none; } }
+  /* Between 1024 and 1399 the left column runs right up to the card, so the bubble would sit on the paragraph and the
+     card's text; the guide still points at the stamp, he just says nothing there. */
+  @media (max-width: 1399px) { .doubt__av .bubble { display: none; } }
 
   /* ── The guide appears through the page ─────────────────────────────────────────────────────────────────────── */
   .film__stage { position: relative; }
@@ -694,8 +736,16 @@
   .factors.is-example .factor p { visibility: hidden; }
   .factor__bar i { transition: width .9s var(--ease-x); }
   .score__gauge { position: relative; }
-  @media (max-width: 760px) { .sim__av { display: none; } }
+  /* one column (phones and tablets): the factors follow the gauge directly, so there is no free corner for the guide */
+  @media (max-width: 1023px) { .sim__av { display: none; } }
   .sim__av { position: absolute; right: -14%; bottom: -16%; --sw: clamp(84px, 8vw, 128px); --r: 8deg; pointer-events: none; }  /* clear of the 850 label and the caption */
+  .sim__av .bubble { --bx: -4%; --by: -40%; --tail-x: 32%; }
+  /* Beside the factors there is no room for a bubble at any desktop width (it covered the start of a row), so there
+     the guide stands under the gauge, in the column's own spare space, and speaks up and to the left. */
+  @media (min-width: 1024px) {
+    .sim__av { right: 6%; bottom: auto; top: calc(100% + 40px); }
+    .sim__av .bubble { --bx: auto; --brx: 86%; --by: 8%; --tail-x: 80%; }
+  }
   html.anim .sim__av > img, html.anim .sim__av .bubble { opacity: 0; scale: .4; transition: opacity .25s, scale .5s var(--ease-pop); }
   html.anim .score.is-aa .sim__av > img, html.anim .score.is-aa .sim__av .bubble { opacity: 1; scale: 1; }
   html:not(.anim) .score:not(.is-aa) .sim__av { display: none; }
