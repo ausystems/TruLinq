@@ -756,16 +756,21 @@ function features() {
   idx.append(list, stage);
   bento.replaceWith(idx);
   const pauseBtn = stage.querySelector('[data-fx-pause]');
-  let cur = -1, timer = 0, paused = reduced, held = false, seen = false;
+  let cur = -1, timer = 0, paused = reduced, held = false, seen = false, looked = false;
+  /* the chosen scene plays from rest; the one leaving keeps its finished state while it fades and goes back to rest
+     once it is out of sight, so no scene is ever seen playing backwards */
+  const play = () => { const p = panels[cur]; p.classList.remove('is-live'); void p.offsetWidth; p.classList.add('is-live'); };
   const select = (i, { focus = false } = {}) => {
     i = (i + tabs.length) % tabs.length;
-    tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; panels[k].classList.toggle('is-on', on); panels[k].classList.toggle('is-live', false); });
-    void panels[i].offsetWidth; // restart the chosen scene from rest
-    panels[i].classList.add('is-live');
+    const prev = cur;
+    tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; panels[k].classList.toggle('is-on', on); });
+    if (prev >= 0 && prev !== i) setTimeout(() => { if (cur !== prev) panels[prev].classList.remove('is-live'); }, 560);
+    cur = i;
+    if (looked) play();
     if (focus) tabs[i].focus();
-    cur = i; schedule();
+    schedule();
   };
-  const running = () => !paused && !held && seen;
+  const running = () => !paused && !held && seen && looked;
   const schedule = () => {
     clearTimeout(timer);
     idx.classList.toggle('is-running', running());
@@ -798,6 +803,13 @@ function features() {
     e.preventDefault(); select(k); idx.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); tabs[k].focus({ preventScroll: true });
   }));
   select(0);
+  /* nothing plays before the reader gets there: the first scene, and the index moving on by itself, wait until the
+     stage is well in view, so the first thing seen there is a scene acting out its feature */
+  const firstLook = () => { if (looked) return; looked = true; play(); schedule(); };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); firstLook(); } }, { threshold: .45 });
+    io.observe(stage);
+  } else firstLook();
 }
 
 /* The audience line: every industry is underlined in ink by hand, the strokes written one after another as the line

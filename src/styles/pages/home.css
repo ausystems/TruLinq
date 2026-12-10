@@ -362,7 +362,9 @@
      scrolls into view): a new post arrives at the top of the feed, an offer meets a need, every room's voices are
      stamped, a vouch is written and signed, a stamp is struck out, the year of a stamp comes round again. Nothing
      follows the pointer; the card only knows whether it is being looked at. */
-  .bento { --live: cubic-bezier(.2, .9, .1, 1); --pop: cubic-bezier(.34, 1.56, .64, 1); --draw: cubic-bezier(.7, 0, .2, 1); }
+  /* the curves live on the section, not on .bento: the feature index replaces the tile grid at load, and its scenes
+     lost them with it, so every scene snapped to its end instead of playing (2026-12-09) */
+  .feats { --live: cubic-bezier(.2, .9, .1, 1); --pop: cubic-bezier(.34, 1.56, .64, 1); --draw: cubic-bezier(.7, 0, .2, 1); }
   .bento__card { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; min-height: 280px; padding: clamp(26px, 2.6vw, 40px); box-shadow: 0 0 0 0 rgba(10, 22, 51, 0); transition: box-shadow .7s var(--live), transform .7s var(--live); }
   .bento__card { border-top: 0; }
   .bento__card:not(.card--navy, .card--blue) { background: var(--surface-2); }
@@ -375,39 +377,44 @@
   .bento__text p { margin-top: 8px; max-width: 42ch; font-size: .9375rem; color: var(--fg-soft); }
   .bento__ui { flex: 1; display: grid; place-items: center; min-height: 170px; padding: 16px 4px; overflow: hidden; }
 
-  /* The feed: the newest post drops in on top, the others make room, the oldest leaves at the bottom */
+  /* The feed: a ruled column, newest first. The algorithm's tab is struck out, the newest post drops in on top, the
+     others make room and the oldest leaves at the bottom. Names are redacted and the words are set as marks: the shape
+     of a real feed, with nothing in it that anyone posted. */
   .bento__ui--feed, .bento__ui--match { overflow: visible; }
-  .feedmock { --post: 64px; --gap: 10px; --rows: 4; position: relative; display: block; width: min(100%, 520px); height: calc(var(--post) * var(--rows) + var(--gap) * (var(--rows) - 1) + 32px); padding: 16px 12px; overflow: hidden; }
-  @media (max-width: 759px) { .feedmock { --rows: 3; --post: 58px; } }
-  .feedmock__col { display: grid; gap: var(--gap); transform: translateY(calc(-1 * (var(--post) + var(--gap)))); transition: transform .95s var(--live); }
-  /* each post steps back a little further: fainter and smaller the older it is */
-  .mini-post { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 14px; align-items: start; height: var(--post); padding: 14px 16px; border-radius: var(--r-object); background: color-mix(in srgb, var(--paper) calc(min(var(--fade), 1) * 100%), transparent); box-shadow: 0 0 0 1px rgba(10, 22, 51, .05), 0 14px 30px -18px rgba(10, 22, 51, .35); --fade: calc(1.2 - var(--n) * .2); transform: scale(calc(1.03 - var(--n) * .03)); transition: --fade .8s var(--live), transform .95s var(--live), box-shadow .6s var(--live); }
-  /* older posts step back: their marks fade and the card thins, but the timestamps keep enough ink to read (AA) */
-  .mini-post__avatar, .mini-post__lines, .mini-post__side .seal { opacity: var(--fade); }
-  .mini-post--new { opacity: 0; transform: scale(.9); }
-  .mini-post__avatar { width: 34px; height: 34px; border-radius: 50%; background: #0B2459; }
-  .mini-post__avatar[data-tone="1"] { background: #1766E6; }
-  .mini-post__avatar[data-tone="2"] { background: #A9CDFD; }
-  .mini-post__avatar[data-tone="3"] { background: #283347; }
-  .mini-post__lines { display: grid; gap: 7px; padding-top: 3px; }
-  .mini-post__lines i { display: block; width: var(--w); height: 7px; border-radius: 4px; background: var(--surface-3); transform-origin: left center; }
-  .mini-post__lines i:first-child { height: 8px; background: var(--skel); }
-  .mini-post__side { display: grid; justify-items: end; gap: 7px; }
-  .mini-post__side .seal { --seal-size: 14px; }
-  .mini-post__when { display: grid; font-family: var(--f-mono); font-size: .6875rem; color: var(--fg-soft); white-space: nowrap; opacity: max(var(--fade), .85); }
+  .feedmock { --post: 64px; --rows: 4; position: relative; display: grid; width: min(100%, 500px); }
+  @media (max-width: 759px) { .feedmock { --rows: 3; --post: 60px; } }
+  /* the stage is at its shortest between 900 and 1200px, where the scene is also enlarged: three posts there */
+  @media (min-width: 900px) and (max-width: 1199px) { .feedmock { --rows: 3; } }
+  .feedmock__head { display: flex; align-items: end; gap: 22px; padding: 0 2px; border-bottom: 1px solid var(--line-2); font-family: var(--f-mono); font-size: .6875rem; letter-spacing: .01em; }
+  .feedmock__tab { position: relative; padding-bottom: 9px; color: var(--fg-mute); white-space: nowrap; }
+  .feedmock__tab--on { color: var(--fg); font-weight: 500; }
+  .feedmock__tab--on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--blue-ink); }
+  /* struck in its own ink, so the word and its strike are one mark (kit: contrast.cjs read a red strike as the word's ground) */
+  .feedmock__tab--off::before { content: ""; position: absolute; left: -3px; right: -3px; top: calc(50% - 5.5px); height: 1.5px; border-radius: 1px; background: currentColor; transform: scaleX(0); transform-origin: left center; transition: transform .45s var(--draw); }
+  .feedmock__view { display: block; height: calc(var(--post) * var(--rows)); overflow: hidden; }
+  .feedmock__col { display: grid; transform: translateY(calc(-1 * var(--post))); transition: transform .95s var(--live); }
+  /* each post steps back a little further: fainter the older it is, the timestamps keeping enough ink to read (AA) */
+  .mini-post { --fade: calc(1.15 - var(--n) * .2); display: grid; align-content: center; gap: 9px; height: var(--post); padding: 0 2px; border-bottom: 1px solid var(--line); transition: --fade .8s var(--live); }
+  .mini-post__by { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .mini-post__name { flex: none; height: 9px; vertical-align: 0; border-radius: 1.5px; transform-origin: left center; }
+  .mini-post__by .seal { --seal-size: 14px; }
+  .mini-post__name, .mini-post__line, .mini-post .seal { opacity: min(1, var(--fade)); }
+  .mini-post__when { display: grid; margin-left: auto; font-family: var(--f-mono); font-size: .6875rem; color: var(--fg-soft); white-space: nowrap; opacity: max(var(--fade), .85); }
   .mini-post__when b { grid-area: 1 / 1; justify-self: end; font-weight: 400; transition: opacity .35s var(--e-out), transform .5s var(--live); }
   .mini-post--new .mini-post__when b { color: var(--blue-ink); font-weight: 500; }
   .mini-post__when--swap b + b { opacity: 0; transform: translateY(7px); }
-  .mini-post--new .mini-post__lines i { transform: scaleX(0); transition: transform .6s var(--e-out); }
+  .mini-post__line { display: flex; gap: 5px; }
+  .mini-post__line i { display: block; flex: 0 0 var(--w); height: 5px; border-radius: 1px; background: color-mix(in srgb, var(--fg) 17%, transparent); transform-origin: left center; }
+  .mini-post--new :is(.mini-post__name, .mini-post__line i) { transform: scaleX(0); transition: transform .55s var(--e-out); }
   .mini-post--new .seal { transform: scale(0) rotate(-45deg); transition: transform .5s var(--pop); }
+  .bento__card:is(:focus-visible, .is-live) .feedmock__tab--off::before { transform: none; transition-delay: .15s; }
   .bento__card:is(:focus-visible, .is-live) .feedmock__col { transform: none; }
-  .bento__card:is(:focus-visible, .is-live) .mini-post--new { opacity: 1; transform: none; transition-delay: .1s; box-shadow: 0 0 0 1.5px rgba(20, 100, 220, .32), 0 18px 34px -20px rgba(4, 16, 46, .3); }
-  .bento__card:is(:focus-visible, .is-live) .mini-post:not(.mini-post--new) { --fade: calc(1 - var(--n) * .2); transform: scale(calc(1 - var(--n) * .03)); }
-  .bento__card:is(:focus-visible, .is-live) .mini-post--new .mini-post__lines i { transform: none; }
-  .bento__card:is(:focus-visible, .is-live) .mini-post--new .mini-post__lines i:nth-child(1) { transition-delay: .38s; }
-  .bento__card:is(:focus-visible, .is-live) .mini-post--new .mini-post__lines i:nth-child(2) { transition-delay: .48s; }
-  .bento__card:is(:focus-visible, .is-live) .mini-post--new .mini-post__lines i:nth-child(3) { transition-delay: .58s; }
-  .bento__card:is(:focus-visible, .is-live) .mini-post--new .seal { transform: none; transition-delay: .78s; }
+  .bento__card:is(:focus-visible, .is-live) .mini-post:not(.mini-post--new) { --fade: calc(1 - var(--n) * .2); }
+  .bento__card:is(:focus-visible, .is-live) .mini-post--new :is(.mini-post__name, .mini-post__line i) { transform: none; }
+  .bento__card:is(:focus-visible, .is-live) .mini-post--new .mini-post__name { transition-delay: .42s; }
+  .bento__card:is(:focus-visible, .is-live) .mini-post--new .mini-post__line:nth-of-type(2) i { transition-delay: calc(.5s + var(--k, 0) * 40ms); }
+  .bento__card:is(:focus-visible, .is-live) .mini-post--new .mini-post__line:nth-of-type(3) i { transition-delay: calc(.68s + var(--k, 0) * 40ms); }
+  .bento__card:is(:focus-visible, .is-live) .mini-post--new .seal { transform: none; transition-delay: .62s; }
   .bento__card:is(:focus-visible, .is-live) .mini-post__when--swap b:first-child { opacity: 0; transform: translateY(-7px); transition-delay: .3s; }
   .bento__card:is(:focus-visible, .is-live) .mini-post__when--swap b + b { opacity: 1; transform: none; transition-delay: .36s; }
 
@@ -437,26 +444,28 @@
   .bento__card:is(:focus-visible, .is-live) .room-list li { transform: translateX(6px); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line), 0 12px 24px -18px rgba(10, 22, 51, .4); transition-duration: .7s, .5s, .5s; transition-delay: calc(var(--i, 0) * 55ms); }
   .bento__card:is(:focus-visible, .is-live) .room-list .seal { opacity: 1; transform: none; transition-duration: .2s, .55s; transition-timing-function: var(--e-out), var(--pop); transition-delay: calc(.14s + var(--i, 0) * 75ms); }
 
-  /* Endorsements: the vouch is written again, line by line, then signed and stamped */
-  .vouch-mock { display: grid; gap: 12px; width: min(100%, 420px); padding: 22px 24px; border-radius: var(--r-object); background: rgba(243, 247, 252, .06); box-shadow: inset 0 0 0 1px var(--line); transition: transform .8s var(--live), background .6s var(--e-out), box-shadow .6s var(--e-out); }
-  .vouch-mock__q { justify-self: start; height: 18px; font-size: 2.5rem; line-height: .7; color: var(--sky); transform-origin: left top; transition: transform .7s var(--pop), color .5s; }
-  .vouch-mock__lines { display: grid; gap: 8px; }
-  .vouch-mock i { display: block; width: var(--w); height: 9px; border-radius: 5px; background: rgba(243, 247, 252, .22); transform-origin: left center; }
-  .vouch-mock__by { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
-  .vouch-mock__by i { flex: 0 0 var(--w); height: 8px; }
-  .vouch-mock__avatar { width: 28px; height: 28px; border-radius: 50%; background: rgba(127, 203, 255, .35); }
-  .vouch-mock__seal { display: grid; margin-left: auto; }
-  .vouch-mock__seal .seal { --seal-size: 30px; }
-  .bento__card:is(:focus-visible, .is-live) .vouch-mock { transform: translateY(-4px) rotate(-.8deg); background: rgba(243, 247, 252, .09); box-shadow: inset 0 0 0 1px var(--line-2), 0 24px 44px -26px rgba(0, 0, 0, .6); }
-  .bento__card:is(:focus-visible, .is-live) .vouch-mock__q { transform: scale(1.18); color: #A8DCFF; }
-  .bento__card:is(:focus-visible, .is-live) .vouch-mock__lines i { animation: vm-write .62s var(--draw) both; }
-  .bento__card:is(:focus-visible, .is-live) .vouch-mock__lines i:nth-child(2) { animation-delay: .14s; }
-  .bento__card:is(:focus-visible, .is-live) .vouch-mock__lines i:nth-child(3) { animation-delay: .28s; }
-  .bento__card:is(:focus-visible, .is-live) .vouch-mock__avatar { animation: vm-pop .5s var(--pop) .42s both; }
-  .bento__card:is(:focus-visible, .is-live) .vouch-mock__by i { animation: vm-write .5s var(--draw) .5s both; }
-  .bento__card:is(:focus-visible, .is-live) .vouch-mock__seal { animation: vm-stamp .6s var(--e-out) .78s both; }
+  /* Endorsements: a vouch slip on the navy desk (paper in both themes, as the desk's other documents, tokens.css) is
+     written line by line, signed in blue pen and stamped */
+  .vouch-mock { display: grid; gap: 14px; width: min(100%, 390px); padding: 22px 24px 18px; border-radius: var(--r-object); background: var(--paper); color: var(--fg); box-shadow: 0 34px 54px -30px rgba(0, 0, 0, .7), 0 2px 5px rgba(0, 0, 0, .22); rotate: -1.6deg; transition: transform .8s var(--live), box-shadow .6s var(--e-out); }
+  .vouch-mock__q { justify-self: start; height: 22px; font-size: 3rem; font-weight: 600; line-height: .78; color: var(--blue-ink); }
+  .vouch-mock__lines { display: grid; gap: 9px; }
+  .vouch-mock__line { display: flex; gap: 5px; }
+  .vouch-mock__line i { display: block; flex: 0 0 var(--w); height: 6px; border-radius: 1px; background: rgba(10, 22, 51, .2); transform-origin: left center; }
+  .vouch-mock__by { display: flex; align-items: end; gap: 14px; margin-top: 6px; }
+  .vouch-mock__sign { display: grid; gap: 4px; flex: 1; min-width: 0; }
+  .vouch-mock__sign svg { display: block; width: 132px; height: auto; overflow: visible; fill: none; stroke: var(--blue-ink); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .vouch-mock__sign path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .vouch-mock__sign small { padding-top: 6px; border-top: 1px solid var(--line-2); font-family: var(--f-mono); font-size: .6875rem; letter-spacing: .01em; color: var(--fg-soft); }
+  .vouch-mock__seal { display: grid; margin: 0 0 2px auto; }
+  .vouch-mock__seal .seal { --seal-size: 40px; rotate: -8deg; }
+  /* unsigned until the scene plays; with motion off the slip is simply signed */
+  :root.anim:not(.motion-off) .bento__card:not(:focus-visible, .is-live) .vouch-mock__sign path { stroke-dashoffset: 1; }
+  .bento__card:is(:focus-visible, .is-live) .vouch-mock { transform: translateY(-4px) rotate(1deg); box-shadow: 0 40px 60px -30px rgba(0, 0, 0, .75), 0 2px 5px rgba(0, 0, 0, .22); }
+  .bento__card:is(:focus-visible, .is-live) .vouch-mock__line i { animation: vm-write .5s var(--draw) both; animation-delay: calc(var(--row, 0) * .16s + var(--k, 0) * 34ms); }
+  .bento__card:is(:focus-visible, .is-live) .vouch-mock__sign path { transition: stroke-dashoffset .95s var(--e-pen) .62s; }
+  .bento__card:is(:focus-visible, .is-live) .vouch-mock__sign .vouch-mock__flourish { transition-duration: .4s; transition-delay: 1.5s; }
+  .bento__card:is(:focus-visible, .is-live) .vouch-mock__seal { animation: vm-stamp .6s var(--e-out) 1.8s both; }
   @keyframes vm-write { from { transform: scaleX(0); } }
-  @keyframes vm-pop { from { transform: scale(0); } }
   @keyframes vm-stamp { 0% { opacity: 0; transform: scale(1.9) rotate(-28deg); } 55% { opacity: 1; transform: scale(.9) rotate(-6deg); } 100% { transform: none; } }
 
   /* Report & revoke: two strokes of red cross the stamp out; it greys, and the report becomes a revocation */
@@ -715,6 +724,9 @@
   .findex__panel.card--blue { background: var(--blue-desk); }
   .findex__panel.is-on { opacity: 1; visibility: visible; transition: opacity .5s var(--ease-x); }
   .findex__panel .bento__ui { min-height: 0; overflow: visible; }
+  /* the scenes act only while motion is welcome: in ?nomotion reviews, with reduced motion or with the Motion switch
+     off they show their finished state at once */
+  :root:is(:not(.anim), .motion-off) .findex__panel :is(*, *::before, *::after) { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; }
   /* each scene is shown at 1.32 times its tile size, and held to the stage's width divided by that, so the enlarged
      scene always ends inside the stage instead of being trimmed at its edges (the room list used to lose its first
      letters and its stamps; kit: scenes.cjs) */

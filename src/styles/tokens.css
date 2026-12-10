@@ -224,7 +224,7 @@
   }
   /* Documents drawn on the blue and navy desks (an ID, a registry extract, the sample card) are paper in both themes:
      the desks they lie on do not change, so neither do they. */
-  .passport, .extract, .iddoc, .registry, .idcard--sample, .auth__stack .idcard {
+  .passport, .extract, .iddoc, .registry, .idcard--sample, .auth__stack .idcard, .vouch-mock {
     --fg: #0A1633; --fg-2: #1C2944; --fg-soft: #48566F; --fg-mute: #5C6980; --on-fg: #FFFFFF;
     --line: rgba(10, 22, 51, .08); --line-2: rgba(10, 22, 51, .14); --line-3: rgba(10, 22, 51, .28);
     --surface-2: #FFFFFF; --surface-3: #E9EEF5; --ice: #E6EFFD; --blue: #2981FB; --blue-ink: #1464DC; --blue-soft: rgba(41, 129, 251, .12);
