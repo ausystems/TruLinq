@@ -73,7 +73,9 @@ export function countUp(el, { duration = 1300 } = {}) {
   el.classList.add('is-counting');
   const t0 = performance.now();
   const tick = (t) => {
-    const p = Math.min(1, (t - t0) / duration), e = 1 - Math.pow(1 - p, 4);
+    /* a frame's timestamp can fall a moment before the clock read at the start, so the progress is held at zero there,
+       or the first frame would show a minus sign ("-0") */
+    const p = Math.min(1, Math.max(0, (t - t0) / duration)), e = 1 - Math.pow(1 - p, 4);
     el.textContent = p < 1 ? fmt(target * e) : raw;
     if (p < 1) requestAnimationFrame(tick); else el.classList.remove('is-counting');
   };

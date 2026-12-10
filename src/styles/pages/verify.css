@@ -4,8 +4,10 @@
   .vhero h1 { font-size: var(--fs-1); max-width: 12ch; }
   .vhero .lead { max-width: 50ch; }
   /* three answers to the three doubts, before the first field */
-  .vhero__assure { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: var(--fs-meta); color: #EDF4FF; }
-  .vhero__assure li + li { padding-left: 22px; border-left: 1px solid rgba(255, 255, 255, .35); }
+  /* each answer carries its rule on its left and the list is clipped by one rule, so a wrapped line never opens with a
+     stray rule (the closing call's facts work the same way, components.css) */
+  .vhero__assure { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-left: -23px; clip-path: inset(0 0 0 23px); font-size: var(--fs-meta); color: #EDF4FF; }
+  .vhero__assure li { padding-left: 22px; border-left: 1px solid rgba(255, 255, 255, .35); }
   /* Phones: the form is the point, so the head is short. The guide stands beside the title (no bubble, there is no
      room for one) instead of taking a row of its own, and the three answers stack. */
   @media (max-width: 899px) {
@@ -13,8 +15,8 @@
     .vhero h1 { max-width: 9ch; }
     .vhero .vhero__av { position: absolute; right: var(--gutter); top: 26px; margin: 0; --sw: clamp(86px, 25vw, 112px); }
     .vhero .vhero__av .bubble { display: none; }
-    .vhero__assure { flex-direction: column; gap: 6px; }
-    .vhero__assure li + li { padding-left: 0; border-left: 0; }
+    .vhero__assure { flex-direction: column; gap: 6px; margin-left: 0; clip-path: none; }
+    .vhero__assure li { padding-left: 0; border-left: 0; }
   }
 
   /* ── The application ──────────────────────────────────────────── */

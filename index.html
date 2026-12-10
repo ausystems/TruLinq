@@ -46,7 +46,7 @@
         <ul class="hero__stats" aria-label="The network in numbers">
           <li><b data-stat="people" data-countup>{{stats.people}}</b><span data-stat-label="people">people on Trulinq</span></li>
           <li><b data-stat="verified" data-countup>{{stats.verified}}</b><span data-stat-label="verified">verified profiles</span></li>
-          <li><b data-stat="posts" data-countup>{{stats.posts}}</b><span data-stat-label="posts">posts shared</span></li>
+          <li><b data-stat="{{stats.activityKey}}" data-stat-activity data-countup>{{stats.activity}}</b><span data-stat-label="{{stats.activityKey}}">{{stats.activityWord}}</span></li>
           <li><b data-stat="revoked" data-countup>{{stats.revoked}}</b><span data-stat-label="revoked">stamps revoked</span></li>
         </ul>
         <p class="hero__motto">We never faked momentum. <em>We built it.</em></p>

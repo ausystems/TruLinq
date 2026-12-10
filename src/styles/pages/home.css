@@ -439,7 +439,7 @@
 
   /* Endorsements: the vouch is written again, line by line, then signed and stamped */
   .vouch-mock { display: grid; gap: 12px; width: min(100%, 420px); padding: 22px 24px; border-radius: var(--r-object); background: rgba(243, 247, 252, .06); box-shadow: inset 0 0 0 1px var(--line); transition: transform .8s var(--live), background .6s var(--e-out), box-shadow .6s var(--e-out); }
-  .vouch-mock__q { height: 18px; font-size: 2.5rem; line-height: .7; color: var(--sky); transform-origin: left top; transition: transform .7s var(--pop), color .5s; }
+  .vouch-mock__q { justify-self: start; height: 18px; font-size: 2.5rem; line-height: .7; color: var(--sky); transform-origin: left top; transition: transform .7s var(--pop), color .5s; }
   .vouch-mock__lines { display: grid; gap: 8px; }
   .vouch-mock i { display: block; width: var(--w); height: 9px; border-radius: 5px; background: rgba(243, 247, 252, .22); transform-origin: left center; }
   .vouch-mock__by { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
@@ -715,7 +715,10 @@
   .findex__panel.card--blue { background: var(--blue-desk); }
   .findex__panel.is-on { opacity: 1; visibility: visible; transition: opacity .5s var(--ease-x); }
   .findex__panel .bento__ui { min-height: 0; overflow: visible; }
-  @media (min-width: 900px) { .findex__panel .bento__ui > * { scale: 1.32; } }
+  /* each scene is shown at 1.32 times its tile size, and held to the stage's width divided by that, so the enlarged
+     scene always ends inside the stage instead of being trimmed at its edges (the room list used to lose its first
+     letters and its stamps; kit: scenes.cjs) */
+  @media (min-width: 900px) { .findex__panel .bento__ui > * { scale: 1.32; max-width: calc(100% / 1.32); } }
   .findex__foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 22px; padding-right: 96px; }
   .findex__foot p { max-width: 42ch; color: var(--fg-soft); }
   .findex__pause { position: absolute; right: 14px; bottom: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 0; border-radius: var(--r-tag); background: var(--surface-3); color: var(--fg-2); font: 500 .8125rem var(--f-sans); cursor: pointer; }

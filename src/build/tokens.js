@@ -6,10 +6,11 @@ import { SITE, SITE_HOST } from '../data/site.js';
 import { BILLING } from '../data/billing.js';
 import { MEMBERS } from '../data/members.js';
 import { POSTS } from '../data/feed.js';
-import { statsOf } from '../data/stats.js';
+import { statsOf, statWord, activityStat } from '../data/stats.js';
 import { PODCAST } from '../data/podcast.js';
 
 const STATS = statsOf(MEMBERS, POSTS);
+const ACTIVITY = activityStat(STATS);
 export const TOKENS = {
   'site.url': SITE.url, 'site.host': SITE_HOST, 'site.place': SITE.place, 'site.name': SITE.name,
   'email.support': SITE.email.support, 'email.trust': SITE.email.trust, 'email.privacy': SITE.email.privacy, 'email.sales': SITE.email.sales,
@@ -18,6 +19,7 @@ export const TOKENS = {
   'price.monthlyPerMonth': BILLING.monthlyPerMonth, 'price.monthlyPerYear': BILLING.monthlyPerYear,
   'price.yearlySaves': BILLING.yearlySaves, 'price.yearlyPerDay': BILLING.yearlyPerDay,
   ...Object.fromEntries(Object.entries(STATS).map(([k, v]) => [`stats.${k}`, String(v)])),
+  'stats.activityKey': ACTIVITY, 'stats.activity': String(STATS[ACTIVITY]), 'stats.activityWord': statWord(ACTIVITY, STATS[ACTIVITY]),
   'podcast.name': PODCAST.name, 'podcast.handle': PODCAST.handle, 'podcast.user': PODCAST.user, 'podcast.url': PODCAST.url, 'podcast.format': PODCAST.format,
   year: String(new Date().getFullYear())
 };

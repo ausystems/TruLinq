@@ -556,10 +556,11 @@
      4px, so the face in front never reaches the second letter of the one behind it */
   .cta__faces .portrait, :root[data-theme] .cta__faces .portrait { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 2px #FFFFFF; }
   .cta__faces .portrait + .portrait { margin-left: -4px; }
-  .cta__assure { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: var(--fs-meta); color: #EDF4FF; }
-  /* three plain facts, set apart by thin rules instead of ticks */
-  .cta__assure li { display: inline-flex; align-items: center; }
-  .cta__assure li + li { padding-left: 22px; border-left: 1px solid rgba(255, 255, 255, .35); }
+  /* three plain facts, set apart by thin rules instead of ticks. Every fact carries its rule on its left, and the list
+     is shifted left by a rule and its padding and clipped there, so the first fact of every line, the one that wraps
+     included, starts clean instead of opening with a stray rule (kit: leaddiv.cjs) */
+  .cta__assure { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-left: -23px; clip-path: inset(0 0 0 23px); font-size: var(--fs-meta); color: #EDF4FF; }
+  .cta__assure li { display: inline-flex; align-items: center; padding-left: 22px; border-left: 1px solid rgba(255, 255, 255, .35); }
   @media (max-width: 900px) {
     .cta__inner { padding-bottom: clamp(220px, 60vw, 300px); }
     /* on narrow screens the stamp sits in the bottom corner, half on the sheet, whatever the copy above it runs to */
@@ -567,7 +568,7 @@
   }
   /* where the stamp sits beside the copy but the screen is still narrow, the proof keeps to the copy's width */
   @media (min-width: 901px) and (max-width: 1099px) { .cta__proof { width: min(100%, 30rem); } }
-  @media (max-width: 560px) { .cta__row .btn { flex: 1 1 100%; } .cta__assure { flex-direction: column; } .cta__assure li + li { padding-left: 0; border-left: 0; } }
+  @media (max-width: 560px) { .cta__row .btn { flex: 1 1 100%; } .cta__assure { flex-direction: column; margin-left: 0; clip-path: none; } .cta__assure li { padding-left: 0; border-left: 0; } }
 
   /* ── Footer: the last field, in grey, edge to edge ───────────── */
   .footer { margin: 0 var(--page-pad) var(--page-pad); }

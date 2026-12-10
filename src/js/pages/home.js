@@ -8,6 +8,7 @@ import { gaugeHTML, factorsHTML, runGauge } from '../gauge.js';
 import { createStamp } from '../stamp3d.js';
 import { createWash, rgb } from '../wash.js';
 import { LAND } from '../../data/land.js';
+import { STAT_WORDS, statWord, activityStat } from '../../data/stats.js';
 import { motionOff, refreshMoves, handOverDone, arrivedByHandOver } from '../wow.js';
 
 let members = [], byId = {};
@@ -15,18 +16,18 @@ let members = [], byId = {};
 const HERO_NOTE = `<p class="scribble hero__note" aria-hidden="true" data-manual><span class="scribble__text">checked by a person</span><svg class="scribble__pen" style="--pen-w:3.25rem" viewBox="0 0 80 48"><path pathLength="1" d="M8 44c14-4 30-16 44-36"/><path pathLength="1" d="M40 12l13-5 3 13"/></svg></p>`;
 const job = (m) => [m.role, m.company].filter(Boolean).join(', ') || m.headline || '';
 
-const STAT_LABELS = {
-  people: ['person on Trulinq', 'people on Trulinq'],
-  verified: ['verified profile', 'verified profiles'],
-  posts: ['post shared', 'posts shared'],
-  revoked: ['stamp revoked', 'stamps revoked']
-};
+/* the counts under the hero, refreshed from the live numbers; the third follows the feed (src/data/stats.js) */
 function paintStats(st) {
-  Object.entries(STAT_LABELS).forEach(([k, [one, many]]) => {
+  const act = document.querySelector('[data-stat-activity]');
+  if (act && st.posts != null && st.cities != null) {
+    const k = activityStat(st);
+    act.dataset.stat = k; act.nextElementSibling.dataset.statLabel = k;
+  }
+  Object.keys(STAT_WORDS).forEach((k) => {
     const b = document.querySelector(`[data-stat="${k}"]`), l = document.querySelector(`[data-stat-label="${k}"]`);
     if (!b || st[k] == null) return;
     b.textContent = st[k];
-    if (l) l.textContent = st[k] === 1 ? one : many;
+    if (l) l.textContent = statWord(k, st[k]);
   });
 }
 
@@ -640,7 +641,7 @@ function globe() {
       const t0 = performance.now();
       const step = (now) => {
         if (spun) return;
-        const k = Math.min(1, (now - t0) / 2100), e = 1 - Math.pow(1 - k, 4);
+        const k = Math.min(1, Math.max(0, (now - t0) / 2100)), e = 1 - Math.pow(1 - k, 4); // held at 0, as in countUp
         view.lng = restLng + 150 * (1 - e); draw();
         if (k < 1) requestAnimationFrame(step); else spun = true;
       };
