@@ -123,5 +123,8 @@ export async function createStamp(canvas, host, o = {}) {
   const v = new T.Vector3();
   const project = (x = opt.position[0], y = 0, z = opt.position[2]) => { v.set(x, y, z).project(camera); return { x: (v.x * .5 + .5) * host.clientWidth, y: (-v.y * .5 + .5) * host.clientHeight }; };
 
-  return { T, renderer, scene, camera, group, shadow, press, lift, render, play, resize, project };
+  /* how high it rests and how far it drops, for a layout that changes them (the hero's card grows on wider screens) */
+  const setRest = (restY, dropY) => { opt.restY = restY; opt.dropY = dropY; render(); };
+
+  return { T, renderer, scene, camera, group, shadow, press, lift, render, play, resize, project, setRest };
 }

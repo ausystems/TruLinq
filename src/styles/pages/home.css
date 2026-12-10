@@ -49,11 +49,17 @@
   .hero__card { position: absolute; left: 0; top: 0; z-index: 1; width: min(80%, 380px); visibility: hidden; }
   .hero__card.is-placed { visibility: visible; }
   .hero__card .idcard { box-shadow: 0 34px 64px -30px rgba(10, 22, 51, .36), 0 2px 4px rgba(10, 22, 51, .05); }
-  .hero__card .idcard__photo .seal { --seal-size: 64px; right: -26px; bottom: -26px; }
-  /* the seal sits large on the hero card's corner: the initials make room for it, and the text column starts past its
-     overhang, so nothing on the card is ever under it */
-  .hero__card .portrait--mono span { transform: translate(-15%, -14%); }
-  .hero__card .idcard { column-gap: 32px; }
+  /* The seal is pressed large on the corner of the photo, centred on the corner itself, and the photo is large enough
+     that it never reaches the face: in every portrait the face stays at least 40% of the photo's width from the corner
+     (measured 2026-12-10), so a seal whose radius is under about 30% of the photo leaves the face clear. The initials of
+     a member without a photo make room for it, and the text column starts past its overhang. */
+  .hero__card .idcard { --ph: 112px; grid-template-columns: var(--ph) minmax(0, 1fr); column-gap: calc(var(--ph) * .375); }
+  .hero__card .idcard__photo { width: var(--ph); }
+  .hero__card .idcard__photo .seal { --seal-size: calc(var(--ph) * .57); right: calc(var(--ph) * -.285); bottom: calc(var(--ph) * -.285); }
+  /* beside the copy the desk narrows with the window: the photo grows from 84px at 1024 to 112px by 1440, so the name
+     always fits on one line (it was cut to "Tyler Shira…" at 1024, 2026-12-10) */
+  @media (min-width: 1024px) { .hero__card .idcard { --ph: clamp(84px, calc(84px + (100vw - 1024px) * .0673), 112px); } }
+  .hero__card .portrait--mono span { transform: translate(-12%, -12%); }
   .hero__note { left: 13%; top: calc(100% + 12px); flex-direction: row-reverse; align-items: flex-end; --tilt: -5deg; }
   .hero__note .scribble__pen { margin-bottom: 18px; }
   /* On phones the guide stands at the stage's bottom left, so the note moves to the right edge to stay clear of him;
@@ -66,7 +72,8 @@
   .hero__stage.is-pressable { cursor: pointer; }
   .hero__caption { position: absolute; left: 0; right: 0; bottom: 0; min-height: 20px; font-size: var(--fs-meta); color: var(--fg-soft); text-align: center; }
   @media (max-width: 1023px) { .hero__stage { min-height: 440px; } .hero__card { width: min(80%, 360px); } }
-  @media (max-width: 600px) { .hero__stage { min-height: 410px; } .hero__card { width: min(84%, 330px); } .hero__card .idcard__photo .seal { --seal-size: 56px; right: -22px; bottom: -22px; } .hero__card .idcard { column-gap: 28px; } .hero__note { top: calc(100% + 24px); left: 0; } }
+  @media (max-width: 600px) { .hero__stage { min-height: 410px; } .hero__card { width: min(84%, 330px); } .hero__card .idcard { --ph: 84px; } .hero__note { top: calc(100% + 24px); left: 0; } }
+  @media (max-width: 420px) { .hero__card .idcard { --ph: 76px; } }
 
   /* the network in numbers: set large, ruled like a record */
   .hero__ledger { position: relative; z-index: 1; width: 100%; max-width: var(--max); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; padding: 24px var(--gutter) clamp(26px, 3vw, 40px); }
@@ -261,7 +268,45 @@
   .world__sheet[data-tone="gold"] { background: var(--gold); }
   .world__title { font-size: var(--fs-1); }
   .world__copy .lead { margin-top: 24px; }
-  .world__list { display: grid; gap: 18px; margin: clamp(28px, 3vw, 40px) 0 34px; }
+  /* The wall: the members whose photos are published, printed large under the globe, Tyler first. Each print is a
+     physical object (paper's slight round, a lifted shadow) on the gold, with its seal pressed inside the corner, clear
+     of the face (every face sits at least 40% of the print's width from its corners, measured 2026-12-10). */
+  .wall { position: relative; grid-column: 1 / -1; display: grid; gap: clamp(28px, 3vw, 44px); }
+  .wall__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 32px); margin: 0; padding: 0; list-style: none; }
+  /* the score sits on one line across the row, however many lines a role takes */
+  .wall__item { display: flex; }
+  .wall__link { flex: 1; display: grid; grid-template-rows: auto auto auto auto 1fr; gap: 3px; min-width: 0; color: var(--fg); }
+  .wall__print { position: relative; display: block; aspect-ratio: 1; margin-bottom: 16px; border-radius: var(--r-object); background: #0B1A3E; box-shadow: 0 30px 60px -34px rgba(10, 22, 51, .55), 0 2px 4px rgba(10, 22, 51, .08); }
+  /* the photo sits in its own window: it waits a touch larger than the print and settles as it develops, and the
+     window keeps that extra edge out of sight (the seal stays outside it, so its stamp is never cut) */
+  .wall__photo { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; isolation: isolate; }
+  .wall__print .portrait { display: block; width: 100%; height: 100%; border-radius: inherit; }
+  .wall__print .portrait--mono span { font-size: 30cqi; }
+  .wall__print .seal { position: absolute; z-index: 2; right: clamp(10px, 1.1vw, 16px); bottom: clamp(10px, 1.1vw, 16px); --seal-size: clamp(46px, 4.6vw, 66px); }
+  /* the developer: the backdrop's own navy, lifted off each print in turn */
+  .wall__dev { position: absolute; inset: 0; z-index: 1; border-radius: inherit; background: #0B1A3E; opacity: 0; pointer-events: none; }
+  html.js:not(.reduced-motion) .wall:not(.is-developed):not(.is-developing) .wall__dev { opacity: 1; }
+  html.js:not(.reduced-motion) .wall:not(.is-developed):not(.is-developing) .wall__print .portrait { transform: scale(1.045); }
+  .wall.is-developing .wall__dev { opacity: 0; transition: opacity 1500ms cubic-bezier(.33, 0, .2, 1) calc(var(--wi, 0) * 240ms); }
+  .wall.is-developing .wall__print .portrait { transform: none; transition: transform 2200ms cubic-bezier(.16, 1, .3, 1) calc(var(--wi, 0) * 240ms); }
+  .wall__name { font-size: clamp(1.0625rem, 1rem + .3vw, 1.3125rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.2; transition: color var(--t-hover); }
+  .wall__role { font-size: .875rem; color: var(--fg-soft); line-height: 1.35; }
+  .wall__meta { font-size: var(--fs-meta); color: var(--fg-mute); line-height: 1.35; }
+  .wall .idcard__score { align-self: end; margin-top: 10px; }
+  a.wall__link:hover .wall__name { color: var(--blue-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  a.wall__link:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 6px; border-radius: var(--r-object); }
+  /* the note points at Tyler from the gap above the wall: never on a face, never on the words */
+  .wall__note { left: calc(25% - 58px); top: calc(clamp(40px, 5vw, 72px) * -.86); flex-direction: row-reverse; align-items: flex-end; --tilt: -3deg; }
+  .wall__note .scribble__pen { margin-bottom: -6px; }
+  .wall__next { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+  .wall__count { font-size: var(--fs-meta); color: var(--fg-soft); }
+  @media (max-width: 767px) {
+    .wall__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 16px; }
+    .wall__print { margin-bottom: 12px; }
+    .wall__role, .wall__meta { font-size: .8125rem; }
+    /* on phones the note takes its own line above the prints, starting past Tyler's, its pen pointing down at him */
+    .wall__note { position: relative; left: auto; top: auto; justify-self: start; margin: 0 0 -14px calc(50% - 64px); white-space: normal; max-width: calc(50% + 64px); }
+  }
   .world__globe { display: grid; gap: 16px; justify-items: center; margin: 0; }
   .world__sphere { position: relative; width: 100%; max-width: 660px; aspect-ratio: 1; }
   .world__canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
@@ -304,6 +349,8 @@
     .world__sphere { width: calc(100% + var(--gutter) * 2); max-width: none; margin-inline: calc(var(--gutter) * -1); }
     .world__arc { display: none; }
     .pin { --face: 30px; } .pin--hq { --face: 32px; }
+    /* three faces at most: Hawaiʻi's five ran off the screen's edge, Tyler's first (2026-12-10); the label keeps the count */
+    .pin__faces .portrait:nth-child(n+4) { display: none; }
     .pin--hq .pin__faces .portrait + .portrait { margin-left: calc(var(--face) * -.12); }
     .pin__label { padding: 3px 9px; font-size: .6875rem; }
     .pin__label em { display: none; }

@@ -1,7 +1,7 @@
 import '../../styles/main.css';
 import '../../styles/pages/member.css';
 import { boot, busy, toast, setInvalid, clearOnEdit } from '../main.js';
-import { idCard, portrait, seal, postHTML, esc, href, scoreOf, gradeOf, isVerified, memberHeroParts } from '../ui.js';
+import { idCard, portrait, seal, postHTML, esc, href, scoreOf, gradeOf, isVerified, memberHeroParts, memberPhotoHTML, memberPhotoKey } from '../ui.js';
 import { gaugeHTML, factorsHTML, runGauge } from '../gauge.js';
 import { api, ApiError } from '../api.js';
 import { loadMember, loadMembers, loadSession } from '../data.js';
@@ -43,7 +43,8 @@ async function build() {
   const hero = memberHeroParts(m);
   const headline = $('[data-headline]');
   headline.textContent = hero.headline; headline.hidden = !hero.headline;
-  $('[data-photo]').innerHTML = portrait(m, { size: 360, decorative: false }) + (verified ? seal({ size: 'lg', label: 'Trulinq Verified' }) : '');
+  const photo = $('[data-photo]');
+  if (photo.dataset.key !== memberPhotoKey(m)) { photo.innerHTML = memberPhotoHTML(m); photo.dataset.key = memberPhotoKey(m); }
   $('[data-tags]').innerHTML = hero.tags;
   $('[data-verified-line]').innerHTML = hero.verifiedLine;
   $('[data-actions]').innerHTML = hero.actions;

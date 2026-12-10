@@ -17,7 +17,7 @@ async function build() {
   if (!data || !data.member) { card.innerHTML = '<p class="anat__loading">This profile couldn’t be loaded just now. Try again in a moment.</p>'; return; }
   const m = data.member, verified = isVerified(m);
   const score = m.score ?? scoreOf(m.factors), g = gradeOf(score);
-  card.innerHTML = idCard(m, { link: false, stamp: 'manual', sealSize: 'md', cls: 'idcard--object paper anat__idcard' });
+  card.innerHTML = idCard(m, { link: false, stamp: 'manual', sealSize: 'md', photoSize: 112, cls: 'idcard--object paper anat__idcard' });
   set('stamp', verified ? `Verified on ${fmtDate(m.verifiedOn)}` : 'Not verified');
   set('score', `${score} · ${g.grade} ${g.band}`);
   set('business', [m.company, m.role].filter(Boolean).join(' · ') || 'Not given');

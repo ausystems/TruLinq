@@ -55,17 +55,24 @@ export function photoSrc(photo, w) {
   const size = PORTRAIT_SIZES.find((s) => s >= w) || 960;
   return href(`${photo}-${size}.webp`);
 }
-/* A member's portrait: their photo when one is published, otherwise a monogram in one of the four tones. */
-export function portrait(m, { size = 96, cls = '', decorative = true } = {}) {
+/* A member's portrait: their photo when one is published, otherwise a monogram in one of the four tones. `eager` is for
+   the one face a page opens on (the hero card, a member's own page): it loads at once, ahead of other pictures. */
+export function portrait(m, { size = 96, cls = '', decorative = true, eager = false } = {}) {
   const label = decorative ? 'aria-hidden="true"' : `role="img" aria-label="${esc(m.name)}"`;
   /* a placeholder belongs to no one: a neutral figure, never initials that could read as a real person's */
   if (m.placeholder) return `<span class="portrait portrait--sample ${cls}" aria-hidden="true"><span class="silhouette"></span></span>`;
   if (m.photo) {
     const src2 = photoSrc(m.photo, size * 2);
-    return `<img class="portrait ${cls}" src="${photoSrc(m.photo, size)}" srcset="${photoSrc(m.photo, size)} 1x, ${src2} 2x" width="${size}" height="${size}" alt="${decorative ? '' : esc(m.name)}" loading="lazy" decoding="async" data-fade>`;
+    return `<img class="portrait ${cls}" src="${photoSrc(m.photo, size)}" srcset="${photoSrc(m.photo, size)} 1x, ${src2} 2x" width="${size}" height="${size}" alt="${decorative ? '' : esc(m.name)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" data-fade>`;
   }
   return `<span class="portrait portrait--mono ${cls}" data-tone="${toneOf(m.id || m.name)}" ${label}><span>${esc(initials(m.name))}</span></span>`;
 }
+
+/* A member page's photo and its seal. scripts/gen-members.mjs writes it into each static page, so the face starts
+   loading with the page (it is the largest thing above the fold); src/js/pages/member.js redraws it only when the live
+   record differs, keyed by photo and standing, so it never blinks. */
+export const memberPhotoKey = (m) => `${m.photo || initials(m.name)}|${isVerified(m) ? 'v' : 'u'}`;
+export const memberPhotoHTML = (m) => portrait(m, { size: 360, decorative: false, eager: true }) + (isVerified(m) ? seal({ size: 'lg', label: 'Trulinq Verified' }) : '');
 
 /* ── Status, score and the lines a member card shows ───────────── */
 export function statusOf(m) {
@@ -103,19 +110,24 @@ export const metaLine = (m) => [m.industry, m.city || m.country].filter(Boolean)
 
 /* ── The member card ───────────────────────────────────────────── */
 /* The card is the record in miniature: portrait with the stamp on it, name, role, where and what, and the score. */
-export function idCard(m, { link = true, stamp = 'static', cls = '', sealSize = 'sm' } = {}) {
-  const score = m.score ?? scoreOf(m.factors);
+/* the grade, a bar and the number: how a member card shows the score, also under the homepage's portraits */
+export function scoreRow(score) {
   const g = gradeOf(score);
+  return `<span class="idcard__score"><b class="idcard__grade">${g.grade}</b><span class="idcard__bar" aria-hidden="true"><i style="--pct:${pct(score)}%"></i></span><span class="idcard__num">${score}</span></span>`;
+}
+
+export function idCard(m, { link = true, stamp = 'static', cls = '', sealSize = 'sm', photoSize = 96, eager = false } = {}) {
+  const score = m.score ?? scoreOf(m.factors);
   const tag = link ? 'a' : 'div';
   const attrs = link ? `href="${href(`/members/${m.id}/`)}" aria-label="${esc(m.name)}${roleLine(m) ? ', ' + esc(roleLine(m)) : ''}${isVerified(m) ? ', Trulinq Verified' : ''}"` : '';
   const sealHTML = isVerified(m) && stamp !== 'none' ? seal({ size: sealSize, manual: stamp === 'manual' }) : '';
   return `<${tag} class="idcard ${cls}" ${attrs} data-member="${esc(m.id)}">
-    <span class="idcard__photo">${portrait(m, { size: 96 })}${sealHTML}</span>
+    <span class="idcard__photo">${portrait(m, { size: photoSize, eager })}${sealHTML}</span>
     <span class="idcard__body">
       <span class="idcard__name">${esc(m.name)}</span>
       <span class="idcard__role">${esc(roleLine(m)) || '&nbsp;'}</span>
       <span class="idcard__meta">${[esc(metaLine(m)), isVerified(m) ? '' : statusOf(m).label].filter(Boolean).join(' · ') || statusOf(m).label}</span>
-      <span class="idcard__score"><b class="idcard__grade">${g.grade}</b><span class="idcard__bar" aria-hidden="true"><i style="--pct:${pct(score)}%"></i></span><span class="idcard__num">${score}</span></span>
+      ${scoreRow(score)}
     </span>
   </${tag}>`;
 }

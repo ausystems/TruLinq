@@ -1,22 +1,23 @@
 /* The Trulinq roster: the verified members listed on trulinqid.com/match (captured 27 September 2026, their public
-   profile fields exactly as published, score factors as the live product computed them), Noah Duran from the
-   trulinqid.com homepage, and Ahmad Khalid.
+   profile fields exactly as published, score factors as the live product computed them), Noah Duran and Anthony
+   Cohen from the trulinqid.com homepage's "Verified members", and Ahmad Khalid.
    This file is the single source for the seed migration (scripts/gen-seed.mjs), the static member pages
    (scripts/gen-members.mjs), the build-time statistics and the offline fallback. Once a database is connected the
    API is the source of truth and this file only seeds it.
 
    Fields are stored as the member wrote them. The only normalisation: country names spelled out ("US" → "United
    States"), tracking parameters removed from links, stray spaces removed. `uid` is the member's id on the live
-   product. `photo` is a portrait made by scripts/build-portraits.mjs from the member's own photo (public/portraits);
-   everyone without one shows a monogram. Tyler Shirakawa, Noah Duran and Ahmad Khalid come first: theirs are the cards
-   the pages lead with. */
+   product. `photo` is a portrait made by scripts/build-portraits.mjs from the member's own photo (public/portraits; the four
+   published so far are one set, each person on the same navy and framed alike, see assets/portraits); everyone
+   without one shows a monogram. Tyler Shirakawa, Noah Duran, Anthony Cohen and Ahmad Khalid come first: theirs are
+   the cards the pages lead with, Tyler's above all. */
 export const MEMBERS = [
   {
     id: 'tyler-shirakawa', uid: '0542e68e-ae26-4a7e-ae34-252ae5e022ed', referralCode: 'E9EAF5',
     name: 'Tyler Shirakawa', first: 'Tyler', headline: 'CEO of Trulinq', role: 'CEO', company: 'Trulinq',
     city: 'Hilo', region: '', country: 'United States', lat: 19.7241, lng: -155.0868,
     industry: 'Marketing', factors: [45, 20, 15, 0, 1], verifiedOn: '2026-09-01', joined: '2026-09-01',
-    website: 'trulinqid.com', founded: null, followers: 2, following: 4, photo: null,
+    website: 'trulinqid.com', founded: null, followers: 2, following: 4, photo: '/portraits/tyler-shirakawa',
     bio: '36 Yr old entrepreneur based in Hawaii. Background is marketing, trading, and pemf sales and peptides.',
     offers: '', looking: 'Investors, potential business partners.'
   },
@@ -24,12 +25,26 @@ export const MEMBERS = [
     /* Shown on the trulinqid.com homepage among its verified members, with his photo, as "Lead Software Engineer ·
        Honolulu"; nothing else about him is public. The dates are the day that card and photo were published, the
        earliest he is known to have held the stamp. His score is the engine's (server/lib/score.ts) on what is known:
-       verified, one profile detail (his city). */
+       verified, and five of the eight profile details (name, role, country, city and, since 10 December 2026, his
+       photo). */
     id: 'noah-duran', uid: null,
     name: 'Noah Duran', first: 'Noah', headline: 'Lead Software Engineer', role: 'Lead Software Engineer', company: '',
     city: 'Honolulu', region: '', country: 'United States', lat: 21.3069, lng: -157.8583,
-    industry: '', factors: [45, 3, 0, 0, 0], verifiedOn: '2026-09-23', joined: '2026-09-23',
-    website: '', founded: null, followers: 0, following: 0, photo: null,
+    industry: '', factors: [45, 13, 0, 0, 0], verifiedOn: '2026-09-23', joined: '2026-09-23',
+    website: '', founded: null, followers: 0, following: 0, photo: '/portraits/noah-duran',
+    bio: '', offers: '', looking: ''
+  },
+  {
+    /* Shown on the trulinqid.com homepage among its verified members, with his photo, as "Lawyer · BlackRock ·
+       Goldman Sachs", New York City; nothing else about him is public, and the line is kept whole as Noah's is. The
+       dates are the earliest he is known to have been listed there (4 December 2026). Added on the owner's word,
+       10 December 2026. His score is the engine's on what is known: verified, five of the eight profile details
+       (name, role, country, city, photo). */
+    id: 'anthony-cohen', uid: null,
+    name: 'Anthony Cohen', first: 'Anthony', headline: 'Lawyer · BlackRock · Goldman Sachs', role: 'Lawyer · BlackRock · Goldman Sachs', company: '',
+    city: 'New York City', region: '', country: 'United States', lat: 40.7128, lng: -74.006,
+    industry: '', factors: [45, 13, 0, 0, 0], verifiedOn: '2026-12-04', joined: '2026-12-04',
+    website: '', founded: null, followers: 0, following: 0, photo: '/portraits/anthony-cohen',
     bio: '', offers: '', looking: ''
   },
   {

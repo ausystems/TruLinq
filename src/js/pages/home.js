@@ -1,7 +1,7 @@
 import '../../styles/main.css';
 import '../../styles/pages/home.css';
 import { boot, gsap, stamp, reduced, isTouch, whenVisible, whileVisible, pageRevealed, theme } from '../main.js';
-import { idCard, portrait, seal, esc, href, fmtDate, relTime, scoreOf, gradeOf, roleLine, placeLine, FACTORS } from '../ui.js';
+import { idCard, portrait, seal, esc, href, fmtDate, relTime, scoreOf, gradeOf, roleLine, placeLine, metaLine, scoreRow, isVerified, FACTORS } from '../ui.js';
 import { loadMembers, loadStats, loadRooms } from '../data.js';
 import { FEATURED, QUOTES } from '../../data/editorial.js';
 import { gaugeHTML, factorsHTML, runGauge } from '../gauge.js';
@@ -39,11 +39,25 @@ async function build() {
 
   const lead = byId[FEATURED.hero] || members[0];
   if (lead) {
-    document.querySelector('[data-hero-card]').innerHTML = idCard(lead, { link: false, stamp: 'manual', sealSize: 'md' }) + HERO_NOTE;
+    document.querySelector('[data-hero-card]').innerHTML = idCard(lead, { link: false, stamp: 'manual', sealSize: 'md', photoSize: 112, eager: true }) + HERO_NOTE;
     document.querySelector('[data-hero-caption]').innerHTML = `<a class="link" href="${href(`/members/${lead.id}/`)}">${esc(lead.name)}</a>${job(lead) ? ` · ${esc(job(lead))}` : ''}${lead.verifiedOn ? ` · Verified ${fmtDate(lead.verifiedOn)}` : ''}`;
   }
 
-  document.querySelector('[data-world-cards]').innerHTML = FEATURED.world.map((id) => byId[id]).filter(Boolean).map((m) => idCard(m)).join('');
+  /* the wall: the members whose photos are published, printed large, Tyler first (src/data/editorial.js) */
+  const faces = FEATURED.world.map((id) => byId[id]).filter(Boolean);
+  document.querySelector('[data-wall]').innerHTML = faces.map((m) => `<li class="wall__item">
+      <a class="wall__link" href="${href(`/members/${m.id}/`)}" aria-label="${esc(m.name)}${roleLine(m) ? `, ${esc(roleLine(m))}` : ''}${isVerified(m) ? ', Trulinq Verified' : ''}">
+        <span class="wall__print"><span class="wall__photo">${portrait(m, { size: 300 })}<span class="wall__dev" aria-hidden="true"></span></span>${isVerified(m) ? seal({ size: 'md', manual: true }) : ''}</span>
+        <span class="wall__name">${esc(m.name)}</span>
+        <span class="wall__role">${esc(roleLine(m)) || '&nbsp;'}</span>
+        <span class="wall__meta">${esc(metaLine(m)) || '&nbsp;'}</span>
+        ${scoreRow(m.score ?? scoreOf(m.factors))}
+      </a>
+    </li>`).join('');
+  const more = members.filter(isVerified).length - faces.filter(isVerified).length;
+  const count = document.querySelector('[data-wall-count]');
+  count.textContent = more > 0 ? `and ${more} more verified ${more === 1 ? 'member' : 'members'}, each one reviewed by a person` : '';
+  count.hidden = more <= 0;
 
   const scored = byId[FEATURED.score] || members[0];
   if (scored) {
@@ -266,7 +280,7 @@ async function hero() {
   try {
     S = await createStamp(canvas, desk, {
       mode: 'straight', fov: 30, camPos: [0, 3.6, 9.4], look: [0, .8, 0], scale: .56,
-      rest: { x: -.32, y: -.7, z: .08 }, restY: .95, dropY: 1, shadowY: -.02, shadowOpacity: .05, position: [-.1, 0, .4]
+      rest: { x: -.32, y: -.7, z: .08 }, restY: 1.35, dropY: 1.4, shadowY: -.02, shadowOpacity: .05, position: [-.1, 0, .4]
     });
   } catch (e) {
     /* no WebGL: the card is shown on its own, already stamped */
@@ -279,6 +293,17 @@ async function hero() {
     return;
   }
 
+  /* It rests high enough that its foot clears the card's name. The card's photo grew on 2026-12-10 (84 to 112px beside
+     the copy, 112px stacked on a tablet, 76 to 84px on phones), and a taller photo raises the card's top edge toward
+     the stamp, so its height follows the photo. On phones it rests lower, keeping its handle clear of the first check
+     above it. The press always ends on the desk (rest minus drop is -.05, as before). */
+  const phone = matchMedia('(max-width: 600px)');
+  const rest = () => {
+    /* beside the copy the photo is 84 to 112px wide (home.css), and the card's top edge rises with it */
+    const ph = card.querySelector('.idcard__photo').offsetWidth || 112;
+    const y = phone.matches ? 1.12 : stacked.matches ? 1.55 : 1 + Math.max(0, Math.min(1, (ph - 84) / 28)) * .35;
+    S.setRest(y, y + .05);
+  };
   const BASE_X = -.1, LAND = [BASE_X, -.06, .4];
   /* put the card's seal exactly under the stamp's landing spot (desk pixels) */
   const place = () => {
@@ -291,6 +316,7 @@ async function hero() {
      its landing spot slide over with it, so the seal still lands exactly under the press. */
   const shift = (du) => { LAND[0] = BASE_X + du; S.group.position.x = BASE_X + du; S.shadow.position.x = BASE_X + du; };
   const frame = () => {
+    rest();
     S.resize();
     S.camera.lookAt(0, stacked.matches ? .38 : .8, 0);
     S.camera.updateMatrixWorld();
@@ -479,21 +505,52 @@ function how() {
   }, { rootMargin: '0px 0px -25% 0px' });
 }
 
-/* ── Globe: members who list a city, grouped where they work close together ── */
+/* ── The wall: each print develops out of the navy it was photographed on, then takes its seal ──
+   All four portraits share one navy backdrop, so a navy layer lifting off a print leaves the person arriving out of
+   their own background, like a photograph coming up in the tray. One after another, Tyler first; each print is
+   stamped as it settles. Plays once, the first time the wall is seen; with reduced motion, ?nomotion or Motion off
+   the prints are simply there, stamped. */
+function wall() {
+  const root = document.querySelector('.wall');
+  if (!root) return;
+  const items = [...root.querySelectorAll('.wall__item')];
+  const seals = items.map((it) => it.querySelector('.seal[data-manual]'));
+  const note = root.querySelector('.wall__note');
+  const finish = () => {
+    root.classList.add('is-developed');
+    seals.forEach((s) => s && s.classList.add('is-stamped'));
+    if (note) note.classList.add('is-written');
+  };
+  if (reduced) { finish(); return; }
+  window.addEventListener('motionchange', (e) => { if (e.detail && e.detail.off) finish(); });
+  whenVisible(root.querySelector('.wall__list'), () => {
+    root.classList.add('is-developing');
+    items.forEach((it, i) => {
+      it.style.setProperty('--wi', i);
+      if (seals[i]) stamp(seals[i], { delay: 1.05 + i * .24, rotate: [-8, 6, -5, 8][i % 4] });
+    });
+    if (note) setTimeout(() => note.classList.add('is-written'), 1700);
+  }, { rootMargin: '0px 0px -24% 0px' });
+}
+
+/* ── Globe: members who list a city, grouped where they work close together ──
+   Cities within about 7 degrees share one pin (Toronto and New York did not, and their faces lay on top of each
+   other, 2026-12-10); its label names both. */
 const RAD = Math.PI / 180;
 const inHawaii = (m) => m.lat > 18.5 && m.lat < 22.6 && m.lng > -160.6 && m.lng < -154.4;
 function groupsOf(list) {
   const groups = [];
   for (const m of list) {
     const key = inHawaii(m) ? 'hawaii' : '';
-    let g = key ? groups.find((x) => x.key === key) : groups.find((x) => !x.key && Math.hypot(x.members[0].lat - m.lat, x.members[0].lng - m.lng) < 2);
+    let g = key ? groups.find((x) => x.key === key) : groups.find((x) => !x.key && Math.hypot(x.members[0].lat - m.lat, x.members[0].lng - m.lng) < 7);
     if (!g) { g = { key, members: [] }; groups.push(g); }
     g.members.push(m);
   }
   for (const g of groups) {
     g.lat = g.members.reduce((a, m) => a + m.lat, 0) / g.members.length;
     g.lng = g.members.reduce((a, m) => a + m.lng, 0) / g.members.length;
-    g.label = g.key === 'hawaii' ? 'Hawaiʻi' : g.members[0].city;
+    const cities = [...new Set(g.members.map((m) => m.city).filter(Boolean))];
+    g.label = g.key === 'hawaii' ? 'Hawaiʻi' : cities.length > 1 ? cities.slice(0, 2).join(' & ') : g.members[0].city;
     g.hq = g.members.some((m) => m.id === FEATURED.hero);
   }
   return groups.sort((a, b) => b.hq - a.hq || b.members.length - a.members.length);
@@ -833,6 +890,7 @@ handOverDone().then(heroWash);
 film();
 boot(build, () => {
   hero();
+  wall();
   how();
   app();
   features();

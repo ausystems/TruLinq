@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const { MEMBERS } = await import(join(root, 'src/data/members.js'));
 const { SITE } = await import(join(root, 'src/data/site.js'));
 const { esc, memberAboutHTML, memberDetails, ledgerHTML } = await import(join(root, 'src/js/html.js'));
-const { memberHeroParts } = await import(join(root, 'src/js/ui.js'));
+const { memberHeroParts, memberPhotoHTML, memberPhotoKey } = await import(join(root, 'src/js/ui.js'));
 const tplPath = join(root, 'templates/member.html');
 if (!existsSync(tplPath)) { console.log('member template not found, skipping'); process.exit(0); }
 const tpl = readFileSync(tplPath, 'utf8');
@@ -46,6 +46,7 @@ function page(m) {
     .replaceAll('{{name}}', esc(m.name))
     .replaceAll('{{role}}', esc([m.role, m.company].filter(Boolean).join(' · ')))
     .replace('<p class="mhero__headline" data-headline hidden></p>', () => (hero.headline ? `<p class="mhero__headline" data-headline>${esc(hero.headline)}</p>` : '<p class="mhero__headline" data-headline hidden></p>'))
+    .replace('<figure class="mhero__photo" data-photo></figure>', () => `<figure class="mhero__photo" data-photo data-key="${esc(memberPhotoKey(m))}">${memberPhotoHTML(m)}</figure>`)
     .replace('<ul class="mhero__tags" data-tags></ul>', () => `<ul class="mhero__tags" data-tags>${hero.tags}</ul>`)
     .replace('<p class="verified-mark mhero__verified" data-verified-line></p>', () => `<p class="verified-mark mhero__verified" data-verified-line>${hero.verifiedLine}</p>`)
     .replace('<div class="btn-row mhero__actions" data-actions></div>', () => `<div class="btn-row mhero__actions" data-actions>${hero.actions}</div>`)

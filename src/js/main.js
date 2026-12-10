@@ -292,11 +292,15 @@ export function initScribbles(scope = document) {
   });
 }
 
-/* Images fade in once decoded, so nothing pops. */
+/* Images fade in once decoded, so nothing pops. A picture drawn into the page later (the globe's pins, a list that
+   arrives from the server) is caught too: load does not bubble, but it can be heard on its way down, so one listener
+   on the document sees every picture that finishes, whenever it was added. Before this, a face added after the page
+   started stayed invisible (Ahmad's pin on the globe, found 2026-12-10). */
+const fadeIn = (img) => img.classList.add('is-loaded');
+document.addEventListener('load', (e) => { const t = e.target; if (t instanceof HTMLImageElement && t.hasAttribute('data-fade')) fadeIn(t); }, true);
 export function initImages(scope = document) {
-  scope.querySelectorAll('img[data-fade]').forEach((img) => {
-    const done = () => img.classList.add('is-loaded');
-    if (img.complete) done(); else img.addEventListener('load', done, { once: true });
+  scope.querySelectorAll('img[data-fade]:not(.is-loaded)').forEach((img) => {
+    if (img.complete && img.naturalWidth) fadeIn(img); else img.addEventListener('load', () => fadeIn(img), { once: true });
   });
 }
 
