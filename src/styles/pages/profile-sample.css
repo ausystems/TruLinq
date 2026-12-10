@@ -10,6 +10,12 @@
   .anat__desk { display: grid; gap: clamp(24px, 3vw, 40px); justify-items: center; padding: clamp(28px, 3.4vw, 56px); background: var(--blue-desk, #1766E6); }
   .anat__card { width: min(100%, 440px); }
   .anat__idcard { width: 100%; box-shadow: var(--sh-lifted); }
+  /* the seal is pressed large on this card's corner, as on the homepage hero: the initials make room for it and the text
+     column starts past its overhang, so nothing on the card is ever under it (it once hid the initials, 2026-12-09) */
+  .anat__idcard .idcard__photo .seal { right: -26px; bottom: -26px; }
+  .anat__idcard .portrait--mono span { transform: translate(-15%, -14%); }
+  .anat__idcard { column-gap: 32px; }
+  @media (max-width: 600px) { .anat__idcard .idcard__photo .seal { --seal-size: 56px; right: -22px; bottom: -22px; } .anat__idcard { column-gap: 28px; } }
   .anat__loading { padding: 40px 0; color: #EAF2FF; text-align: center; }
   .anat__gauge { width: min(100%, 360px); padding: 18px 18px 8px; border-radius: var(--r-object); background: var(--paper); box-shadow: var(--sh-lifted); }
   html.anim .anat__desk:not(.is-in) .anat__card { opacity: 0; translate: 0 40px; rotate: -4deg; }
