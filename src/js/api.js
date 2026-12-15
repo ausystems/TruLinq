@@ -39,7 +39,8 @@ export const api = {
   get: (path) => request('GET', path),
   post: (path, body) => request('POST', path, { body }),
   patch: (path, body) => request('PATCH', path, { body }),
-  put: (path, raw, headers) => request('PUT', path, { raw, headers })
+  put: (path, raw, headers) => request('PUT', path, { raw, headers }),
+  del: (path) => request('DELETE', path)
 };
 
 /** True when the API answered with a "database not configured" style failure, i.e. the deployment has no backend yet. */

@@ -26,11 +26,19 @@ uniform vec4 u_sw;
 uniform vec2 u_warp;
 uniform vec4 u_keep[${K}];
 uniform vec3 u_floor;
+uniform vec4 u_rip;
 
 void main() {
   vec2 uv = gl_FragCoord.xy / u_res;
   vec2 at = vec2(uv.x, 1. - uv.y) * u_span;
   vec2 p = at;
+  /* an ink ripple: when the stamp lands, a ring spreads from the spot and pushes the ink outward as it fades */
+  if (u_rip.w > 0.) {
+    vec2 rd = at - u_rip.xy;
+    float dist = length(rd), front = u_rip.z * .95;
+    float ring = exp(-pow((dist - front) * 6.5, 2.));
+    p -= rd / max(dist, 1e-4) * ring * u_rip.w * .07;
+  }
   vec2 k = p * u_warp.y;
   p.x += u_warp.x * (sin(k.y * 2.1 + u_ph.x) + .5 * sin(k.y * 3.7 - u_ph.y));
   p.y += u_warp.x * (cos(k.x * 1.8 + u_ph.z) + .5 * cos(k.x * 3.3 - u_ph.w));
@@ -100,7 +108,7 @@ export function createWash(canvas, { layout, warp = .035, waves = 1, speed = 1, 
     const a = gl.getAttribLocation(prog, 'a');
     gl.enableVertexAttribArray(a);
     gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    ['u_res', 'u_span', 'u_col', 'u_pos', 'u_sz', 'u_ph', 'u_sw', 'u_warp', 'u_keep', 'u_floor'].forEach((k) => (loc[k] = gl.getUniformLocation(prog, k)));
+    ['u_res', 'u_span', 'u_col', 'u_pos', 'u_sz', 'u_ph', 'u_sw', 'u_warp', 'u_keep', 'u_floor', 'u_rip'].forEach((k) => (loc[k] = gl.getUniformLocation(prog, k)));
     ready = true;
     setLayout(lay);
     setKeep(boxes);
@@ -157,9 +165,14 @@ export function createWash(canvas, { layout, warp = .035, waves = 1, speed = 1, 
     gl.uniform4f(loc.u_ph, wrap(t * .23), wrap(t * .17), wrap(t * .19 + 1.1), wrap(t * .13 + 2.3));
     gl.uniform4f(loc.u_sw, swirl.x * span[0] + .05 * Math.sin(wrap(t * .07)), swirl.y * span[1] + .04 * Math.cos(wrap(t * .09)), swirl.angle * Math.sin(wrap(t * .05 + .8)), swirl.reach || 3);
     gl.uniform2f(loc.u_warp, warp, waves);
+    let w = 0, age = 0;
+    if (rip) { age = t - rip.t0; if (age > 2.4 || age < 0) rip = null; else w = Math.pow(1 - age / 2.4, 2); }
+    gl.uniform4f(loc.u_rip, rip ? rip.x : 0, rip ? rip.y : 0, age, w);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
+  /* the ripple's centre, in the shader's own units, and the moment it started on the wash's clock */
+  let rip = null;
   /* the running loop: time only advances while it is drawn, so it never jumps after a pause */
   let raf = 0, on = false, t = 0, last = 0, lastDraw = 0;
   const FRAME = 1000 / 30;
@@ -189,6 +202,8 @@ export function createWash(canvas, { layout, warp = .035, waves = 1, speed = 1, 
     keep: (list) => { setKeep(list); draw(t); },
     limit: (to, dir) => { limit = { to, dir }; setKeep(boxes); draw(t); },
     resize: () => { resize(); draw(t); },
+    /* send a ripple out from a point given in CSS pixels from the canvas's top left (only while the wash moves) */
+    ripple: (x, y) => { if (!on) return; const r = canvas.getBoundingClientRect(); rip = { x: x / r.width * span[0], y: y / r.height * span[1], t0: t }; },
     get software() { return software; },
     get time() { return t; }
   };

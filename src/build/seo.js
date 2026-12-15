@@ -28,6 +28,7 @@ export const PAGES = {
   '/pricing/': { type: 'WebPage', crumb: 'Pricing' },
   '/trust/': { type: 'AboutPage', crumb: 'Trust Centre' },
   '/contact/': { type: 'ContactPage', crumb: 'Contact' },
+  '/invite/': { type: 'WebPage', crumb: 'Request an invitation' },
   '/privacy/': { type: 'WebPage', crumb: 'Privacy policy' },
   '/terms/': { type: 'WebPage', crumb: 'Terms of service' },
   [BLOG.path]: { type: 'CollectionPage', crumb: 'Blog' },

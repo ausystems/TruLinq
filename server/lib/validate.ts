@@ -76,6 +76,7 @@ export const verificationSubmitSchema = z.object({
 export const postSchema = z.object({ kind: z.enum(POST_KINDS), body: trimmed(2000, 1) });
 export const messageSchema = z.object({ body: trimmed(2000, 1) });
 export const endorsementSchema = z.object({ body: trimmed(600, 10) });
+export const respondSchema = z.object({ action: z.enum(['accept', 'decline']) });
 export const feedQuerySchema = z.object({ kind: z.enum(POST_KINDS).optional(), before: z.string().datetime({ offset: true }).optional(), limit: z.coerce.number().int().min(1).max(50).default(20) });
 
 export const contactSchema = z.object({

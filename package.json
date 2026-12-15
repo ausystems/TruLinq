@@ -7,7 +7,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "vite build",
     "preview": "vite preview --port 4173",
-    "gen": "node scripts/gen-members.mjs && node scripts/gen-seo.mjs",
+    "gen": "node scripts/gen-members.mjs && node scripts/gen-rooms.mjs && node scripts/gen-seo.mjs",
     "predev": "npm run gen && npm run db:bundle",
     "prebuild": "npm run gen && npm run db:bundle && npm run build:api",
     "deploy": "node scripts/deploy-pages.mjs",

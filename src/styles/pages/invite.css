@@ -1,0 +1,91 @@
+@layer pages {
+  .ihero__inner, .iwho__inner, .iq__inner { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: var(--sect-y) var(--gutter); }
+
+  /* ── The request: the heading, the slip in the first view, what happens next ───────────────────────────── */
+  .ihero__inner { display: grid; gap: clamp(26px, 3vw, 44px); padding-top: clamp(40px, 5vw, 88px); padding-bottom: clamp(52px, 6vw, 108px); }
+  .ihero h1 { font-size: clamp(2.75rem, 1.5rem + 4.4vw, 5.75rem); max-width: 9ch; }
+  .ihero .lead { margin-top: clamp(16px, 1.8vw, 24px); max-width: 38ch; }
+  @media (min-width: 1024px) {
+    .ihero__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; grid-template-areas: "head desk" "after desk"; column-gap: clamp(40px, 5.5vw, 104px); align-items: start; }
+    .ihero__head { grid-area: head; }
+    .ihero__desk { grid-area: desk; }
+    .ihero__after { grid-area: after; }
+  }
+
+  /* the desk: the guide stands on the top edge of the slip, the postage stamp hangs off its corner */
+  .ihero__desk { position: relative; --gsw: clamp(84px, 8.2vw, 124px); padding-top: calc(var(--gsw) * 1.03 - 10px); }
+  .ihero__av { position: absolute; z-index: 3; left: clamp(10px, 2vw, 30px); top: 0; --sw: var(--gsw); }
+  .ihero__av .bubble { --bx: 86%; --by: 10%; --br: 4deg; --tail-x: 12%; }
+
+  /* The slip is day paper on the foil in both themes: white paper, pale wells, blue for what you press. */
+  .slip { position: relative; padding: clamp(22px, 2.6vw, 40px); border-radius: var(--r-object); background: #FFFFFF; color: #0A1633; box-shadow: 0 2px 2px rgba(10, 22, 51, .04), 0 28px 56px -24px rgba(10, 22, 51, .36);
+    --fg: #0A1633; --fg-2: #1C2944; --fg-soft: #48566F; --fg-mute: #5C6980; --on-fg: #FFFFFF;
+    --line: rgba(10, 22, 51, .08); --line-2: rgba(10, 22, 51, .14); --line-3: rgba(10, 22, 51, .28);
+    --surface-2: #FFFFFF; --surface-3: #E9EEF5; --ice: #E6EFFD; --ice-3: #D3E4FD; --hover-tint: rgba(10, 22, 51, .05);
+    --well: #F2F5FA; --well-focus: #FFFFFF; --autofill: #F3F8FF; --blue-ink: #1464DC; --blue-soft: rgba(41, 129, 251, .12);
+    --danger: #C8321F; --danger-soft: #FDEDEA; --focus: 0 0 0 2px #FFFFFF, 0 0 0 4px #1464DC; }
+  .slip .letter__stamp { position: absolute; right: clamp(-22px, -1.4vw, -8px); top: clamp(-34px, -2.2vw, -20px); }
+  .slip__form { display: grid; gap: 18px; }
+  .slip__head { display: grid; gap: 8px; padding: 0 84px 16px 0; border-bottom: 1px solid var(--line); }
+  .slip__head h2 { font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem); font-weight: 600; letter-spacing: -.034em; line-height: 1.08; }
+  .slip__to { font-size: var(--fs-meta); color: var(--fg-soft); }
+  .slip__to b { font-family: var(--f-mono); font-weight: 500; color: var(--fg); overflow-wrap: anywhere; }
+  .slip__grid { display: grid; gap: 18px; }
+  @media (min-width: 640px) { .slip__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  textarea.slip__about { min-height: 92px; }
+  .slip__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+  @media (max-width: 520px) { .slip__head { padding-right: 58px; } .slip__foot .btn { flex: 1 1 100%; } }
+  .slip__sealed { display: grid; gap: 14px; justify-items: center; padding: clamp(10px, 2.4vw, 28px) 0 4px; text-align: center; }
+  .slip__sealed[hidden] { display: none; }
+  .slip__sealed:focus { outline: none; }
+  .slip__sealed h2 { font-size: var(--fs-2); }
+  .slip__sealed .seal { --seal-size: 104px; }
+  .slip__next { max-width: 34ch; color: var(--fg-soft); }
+  .slip__sealed .ledger { width: min(100%, 440px); padding: 6px 0; border-top: 1.5px solid var(--fg); text-align: left; font-size: .875rem; }
+  .slip__after { justify-content: center; margin-top: 6px; }
+
+  /* what happens next: three lines in the order they happen, numbered in the record's own hand */
+  .ihero__next { display: grid; max-width: 31rem; border-top: 1.5px solid var(--fg); }
+  .ihero__next li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; padding: 15px 0; border-bottom: 1px solid var(--line-2); font-size: var(--fs-sm); line-height: 1.5; color: var(--fg-soft); }
+  .ihero__num { font-family: var(--f-mono); font-size: var(--fs-meta); font-weight: 500; line-height: 1.85; color: var(--fg-soft); }
+  .ihero__next b { display: block; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.014em; color: var(--fg); }
+  .ihero__meta { margin-top: 16px; font-size: var(--fs-meta); color: var(--fg-soft); }
+
+  /* ── Who is already in ──────────────────────────────────────────────────────────────────────────────── */
+  .iwho__inner { display: grid; gap: clamp(36px, 4.4vw, 72px); align-items: center; }
+  @media (min-width: 960px) { .iwho__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .iwho h2 { font-size: var(--fs-2); max-width: 13ch; }
+  .iwho .lead { margin-top: 18px; max-width: 40ch; }
+  .iwho__ledger { max-width: 420px; margin: clamp(22px, 2.6vw, 34px) 0 20px; border-top: 1px solid var(--line-2); font-size: .9375rem; }
+  .iwho__ledger b { font-family: var(--f-mono); }
+  .iwho__desk { display: grid; gap: 18px; justify-items: start; }
+  .iwho__stack { display: grid; gap: 12px; width: 100%; }
+  .iwho__stack .idcard { max-width: 420px; background: #FFFFFF; color: var(--fg); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55); }
+  @media (min-width: 960px) { .iwho__stack .idcard:nth-child(1) { transform: rotate(-1.5deg); } .iwho__stack .idcard:nth-child(2) { margin-left: 40px; transform: rotate(1deg); } .iwho__stack .idcard:nth-child(3) { margin-left: 14px; transform: rotate(-.5deg); } }
+  .iwho__note { align-items: flex-end; gap: 6px; --tilt: -4deg; color: var(--sky); }
+  .iwho__note .scribble__text { color: var(--sky); }
+
+  /* ── Before you ask ─────────────────────────────────────────────────────────────────────────────────── */
+  .iq__inner { display: grid; gap: clamp(32px, 4vw, 64px); }
+  @media (min-width: 1024px) { .iq__inner { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; } }
+  .iq__side h2 { font-size: var(--fs-2); max-width: 9ch; }
+  .iq__sub { margin-top: 18px; max-width: 32ch; color: var(--fg-soft); }
+
+  /* The invitation, drawn: a foil-gold ticket with eight blank squares where the code goes (a code is eight
+     characters) and a stub that tears a little way off as it comes into view. Decoration; navy ink in both themes. */
+  .iq__ticket { display: flex; width: min(100%, 318px); margin-top: clamp(28px, 3.4vw, 48px); rotate: -3deg; color: #0A1633; filter: drop-shadow(0 14px 18px rgba(10, 22, 51, .2)); }
+  .iq__ticket-main, .iq__ticket-stub { position: relative; display: grid; align-content: center; background: var(--gold); border-radius: var(--r-well); }
+  .iq__ticket-main { flex: 1 1 auto; gap: 6px; min-width: 0; padding: 18px 18px 20px 20px; }
+  .iq__ticket-main b { font-family: var(--f-mono); font-size: var(--fs-micro); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .iq__ticket-main > span { font-size: 1.1875rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+  .iq__ticket-code { display: flex; gap: 5px; margin-top: 8px; }
+  .iq__ticket-code i { width: 18px; height: 22px; border: 1.5px solid currentColor; border-radius: 3px; }
+  .iq__ticket-code i:nth-child(5) { margin-left: 7px; }
+  .iq__ticket-stub { flex: none; justify-items: center; gap: 7px; width: 84px; padding: 14px 8px; border-left: 2px dashed rgba(10, 22, 51, .5); transform-origin: 0 100%; }
+  .iq__ticket-stub .seal { --seal-size: 40px; }
+  .iq__ticket-stub > span:last-child { font-family: var(--f-mono); font-size: .5625rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .iq__ticket.is-in .iq__ticket-stub, html:not(.anim) .iq__ticket-stub { translate: 5px 1px; rotate: 4deg; }
+  html.anim .iq__ticket:not(.is-in) { opacity: 0; translate: -36px 10px; rotate: -9deg; }
+  html.anim .iq__ticket.is-in { transition: opacity .3s linear .15s, translate .9s var(--ease-x) .15s, rotate .9s var(--ease-pop) .15s; }
+  html.anim .iq__ticket.is-in .iq__ticket-stub { transition: translate .5s var(--ease-pop) 1.05s, rotate .5s var(--ease-pop) 1.05s; }
+}

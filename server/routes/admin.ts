@@ -6,6 +6,7 @@ import { memberById, memberBySlug, serializeMember } from '../lib/members.ts';
 import { refreshScore } from '../lib/score.ts';
 import { decisionSchema, memberStatusSchema, slug as slugSchema, uuid as uuidSchema } from '../lib/validate.ts';
 import { parse, requireAdmin } from './_util.ts';
+import { notify } from './social.ts';
 
 interface QueueRow { id: string; reference: string; status: string; submitted_at: Date; member_slug: string; member_name: string; company: string; identity: Record<string, unknown>; business: Record<string, unknown>; documents: string }
 
@@ -38,6 +39,7 @@ export async function decide(req: ApiRequest, ctx: Ctx, params: Record<string, s
       await tx.query(`update members set verification_status = 'unverified', updated_at = now() where id = $1`, [r.member_id]);
     }
     await refreshScore(tx, r.member_id, ctx.now());
+    await notify(tx, r.member_id, 'verification', null, { decision: input.decision });
     await audit(tx, { action: `verification.${input.decision}`, subjectType: 'verification_request', subjectId: id, actorUserId: admin.user_id, data: { member: r.member_id, note: input.note ?? null }, ipHash: ctx.ipHash });
     return r.member_id;
   });

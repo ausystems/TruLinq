@@ -17,4 +17,20 @@
   .nf__ledger .ledger__row > b { max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--f-mono); font-size: .8125rem; }
   .nf__search { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; width: min(100%, 520px); }
   .nf__links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* The digits are dropped onto the desk one after another, each landing at its own small angle; the guide peeks over
+     the zero; the rejection stamp comes down last; a rejected parcel's tape runs across the foot of the page. */
+  .nf__code span { display: inline-block; translate: 0 var(--y, 0); rotate: var(--rr, 0deg); }
+  html.anim .nf__code span { animation: nf-drop .7s cubic-bezier(.34, 1.56, .64, 1) calc(.2s + var(--k) * .14s) both; }
+  @keyframes nf-drop { from { opacity: 0; translate: 0 -60%; rotate: calc(var(--rr, 0deg) * -2.4); scale: 1.12; } }
+  .nf__peek { position: absolute; z-index: 1; left: 50%; top: calc(50% - var(--digit) * .42); translate: -50% -100%; --sw: calc(var(--digit) * .62); }
+  html.anim .nf__peek > img { animation: nf-peek .7s cubic-bezier(.34, 1.56, .64, 1) 1s both; }
+  @keyframes nf-peek { from { opacity: 0; translate: 0 70%; } }
+  html.anim .nf__stamp { animation: nf-slam .5s cubic-bezier(.22, 1, .36, 1) 1.45s both; }
+  @keyframes nf-slam { from { opacity: 0; scale: 1.8; } 70% { opacity: 1; scale: .94; } to { opacity: 1; scale: 1; } }
+  .nf__shrug { --sw: clamp(110px, 10vw, 160px); margin-bottom: -6px; }
+  .nf { position: relative; }
+  .nf__tapes { position: absolute; left: 0; right: 0; bottom: clamp(30px, 4vw, 52px); }
+  .nf__tape { --tr: -1.6deg; background: #C8321F; }  /* a fixed red: the night danger tint is too pale for white type */
+  @media (max-width: 1023px) { .nf__inner { padding-bottom: clamp(110px, 16vw, 150px); } }
 }

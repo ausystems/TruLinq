@@ -8,7 +8,7 @@
       <p class="footer__place"><b>Made in {{site.place}}</b><span>Reviewed by people, not models</span></p>
       <div class="footer__pitch">
         <p>A trusted network for entrepreneurs, built around verified identities and verified businesses.</p>
-        <a class="btn btn--primary" href="/verify/"><span>Get verified</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></a>
+        <a class="btn btn--primary" href="/verify/"><span>Get verified</span></a>
       </div>
     </div>
     <div class="footer__mid">
@@ -20,12 +20,17 @@
           <a href="/rooms/">Rooms</a>
           <a href="/feed/">Feed</a>
           <a href="/podcast/">Podcast</a>
+          <a href="/profile-sample/">A live profile</a>
         </div>
         <div>
           <h2>Stamp</h2>
           <a href="/verify/">Get verified</a>
+          <a href="/invite/">Request an invitation</a>
           <a href="/pricing/">Pricing</a>
           <a href="/trust/">Trust Centre</a>
+          <a href="/identity-demo/">Identity check demo</a>
+          <a href="/score-demo/">Score samples</a>
+          <a href="/protect/">Protection Studio</a>
           <a href="/dashboard/">Dashboard</a>
         </div>
         <div>
@@ -53,13 +58,26 @@
         </form>
       </div>
     </div>
+    <div class="footer__giant" data-inview aria-hidden="true">
+      <svg class="footer__word" viewBox="48.6 6.1 88.2 29.5"><use href="#tq-ch-0" style="--i:0"/><use href="#tq-ch-1" style="--i:1"/><use href="#tq-ch-2" style="--i:2"/><use href="#tq-ch-3" style="--i:3"/><use href="#tq-ch-4" style="--i:4"/><use href="#tq-ch-5" style="--i:5"/><use href="#tq-ch-6" style="--i:6"/></svg>
+      <span class="stk footer__peek" style="--sw:clamp(70px, 15%, 190px)"><img src="/stickers/av-peek.webp" width="335" height="214" alt="" loading="lazy" decoding="async"></span>
+      <span class="seal footer__seal"></span>
+    </div>
     <div class="footer__bottom">
       <p>© {{year}} Trulinq</p>
+      <div class="motion-switch">
+        <span id="motion-label-foot">Motion</span>
+        <button class="theme motion" type="button" role="switch" aria-checked="true" aria-labelledby="motion-label-foot" data-motion-toggle>
+          <span class="theme__opt motion__on" aria-hidden="true">On</span>
+          <span class="theme__opt motion__off" aria-hidden="true">Off</span>
+        </button>
+      </div>
       <div class="footer__legal">
         <a href="/terms/">Terms</a>
         <a href="/privacy/">Privacy</a>
         <a href="/trust/">Trust Centre</a>
       </div>
     </div>
+    <p class="footer__credit">Built by <a href="https://skyboundscaling.com" target="_blank" rel="noopener">Skybound Scaling</a></p>
   </div>
 </footer>

@@ -3,17 +3,23 @@
 <head>
   <!--@include(partials/head.html)-->
   <title>Get verified: identity and business verification · Trulinq</title>
-  <meta name="description" content="Apply for the Trulinq Verified stamp: enter your invitation code, prove it’s you, verify your business, and a person reviews it within {{review.businessDays}} business days.">
+  <meta name="description" content="Apply for the Trulinq Verified stamp: enter your invitation code, prove it’s you, verify your business, and a person reviews it, most within {{review.businessDays}} business days.">
   <script type="module" src="/src/js/pages/verify.js"></script>
 </head>
 <body>
   <!--@include(partials/nav.html)-->
   <main id="main" class="page">
 
-    <section class="panel panel--ice vhero" aria-labelledby="verify-title">
+    <section class="panel panel--blue vhero" aria-labelledby="verify-title">
       <div class="vhero__inner">
-        <h1 id="verify-title" class="display">Join the <span class="hl">verified</span> network.</h1>
-        <p class="lead">Membership is invite only. Enter your invitation code, then prove it’s you and your business. A person reviews every application within {{review.businessDays}} business days.</p>
+        <h1 id="verify-title" class="display">Join the verified network.</h1>
+        <p class="lead">Membership is invite only. Prove it’s you and your business, and a person reads every application.</p>
+        <ul class="vhero__assure" aria-label="Before you start">
+          <li>The application takes a few minutes</li>
+          <li>Nothing is charged when you apply</li>
+          <li>Your ID is never public</li>
+        </ul>
+        <span class="stk page-stk vhero__av" data-sticker aria-hidden="true" style="--r:-4deg;--sd:500ms"><img src="/stickers/av-stamp.webp" width="406" height="478" alt="" decoding="async"><span class="bubble" style="--bx:-82%;--by:2%;--br:-5deg;--tail-x:86%">Let’s get you stamped.</span></span>
       </div>
     </section>
 
@@ -30,41 +36,38 @@
             </svg>
             <p class="dossier__progress-num" data-progress-text>Step <b data-step-num>1</b> of 4</p>
           </div>
+          <!-- phones: the same progress as one line and four segments, so the form starts higher -->
+          <p class="dossier__now"><span>Step <b data-step-num>1</b> of 4</span><b data-step-name>Invitation</b></p>
+          <span class="dossier__bar" aria-hidden="true"><i data-bar="0"></i><i data-bar="1"></i><i data-bar="2"></i><i data-bar="3"></i></span>
           <ol class="dossier__steps">
             <li data-step-item="0" aria-current="step"><b>Invitation</b><span>Your code</span></li>
             <li data-step-item="1"><b>Prove it’s you</b><span>Government ID</span></li>
             <li data-step-item="2"><b>Verify the business</b><span>Registration</span></li>
             <li data-step-item="3"><b>Review and submit</b><span>One last look</span></li>
           </ol>
-          <p class="dossier__eta">Review takes up to {{review.businessDays}} business days.</p>
-          <div class="dossier__need">
-            <h2>What you’ll need</h2>
-            <ul>
-              <li>Your invitation code</li>
-              <li>A passport, driver’s licence or national ID</li>
-              <li>Your business registration number</li>
-              <li>Your website, if you have one</li>
-            </ul>
-            <p class="dossier__why">What happens to them? <a class="link" href="/blog/what-is-kyc-and-kyb/">How identity and business checks work</a>.</p>
-          </div>
+          <p class="dossier__eta">Most reviews finish within {{review.businessDays}} business days.</p>
         </aside>
 
         <div class="dossier__stage" data-stage>
 
           <form class="dossier__card card" data-step="0" novalidate aria-labelledby="step0-title">
-            <div class="dossier__card-head"><h2 id="step0-title" tabindex="-1">Your invitation code</h2><p>Enter the code a verified member gave you.</p></div>
-            <div class="field">
-              <label class="field__label" for="v-code">Invitation code</label>
-              <input class="input mono dossier__code" id="v-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" aria-describedby="v-code-hint">
-              <p class="field__hint" id="v-code-hint" data-code-hint>6 to 12 letters and numbers, exactly as the member gave it to you.</p>
-              <p class="field__err">Enter the full code: 6 to 12 letters and numbers.</p>
-            </div>
-            <div class="dossier__actions">
-              <button type="submit" class="btn btn--primary"><span>Continue</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></button>
-            </div>
-            <div class="dossier__invite">
-              <p><b>No code yet?</b> Every verified member has one to share. No one to ask? A person answers invitation requests, most within one business day.</p>
-              <a class="btn btn--tint btn--sm" href="/contact/?topic=invite"><span>Request an invitation</span></a>
+            <div class="dossier__card-head"><h2 id="step0-title" tabindex="-1">Your invitation</h2><p>Enter the code a verified member gave you, or ask us for one.</p></div>
+            <div class="dossier__paths">
+              <div class="dossier__path">
+                <h3>I have a code</h3>
+                <div class="field">
+                  <label class="field__label" for="v-code">Invitation code</label>
+                  <input class="input mono dossier__code" id="v-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" aria-describedby="v-code-hint">
+                  <p class="field__hint" id="v-code-hint" data-code-hint>6 to 12 letters and numbers, exactly as the member gave it to you.</p>
+                  <p class="field__err">Enter the full code: 6 to 12 letters and numbers.</p>
+                </div>
+                <button type="submit" class="btn btn--primary btn--lg"><span>Continue</span></button>
+              </div>
+              <div class="dossier__path dossier__path--ask">
+                <h3>I need a code</h3>
+                <p>Every verified member has one to share. No one to ask? Send a short request and a person replies, most within one business day.</p>
+                <a class="btn btn--ink btn--lg" href="/invite/"><span>Request an invitation</span></a>
+              </div>
             </div>
             <p class="dossier__alt">Already a member? <a class="link" href="/auth/?next=/verify/">Sign in</a></p>
           </form>
@@ -91,7 +94,6 @@
               <span class="field__label" id="v-file-label">Upload your ID <small>JPG, PNG or PDF, up to 10 MB</small></span>
               <label class="drop" data-drop>
                 <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" class="drop__input" data-file aria-labelledby="v-file-label" aria-describedby="v-file-state">
-                <span class="drop__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
                 <span class="drop__text"><b>Drop your ID here</b> or <u>choose a file</u></span>
                 <span class="drop__file" id="v-file-state" data-file-name>No file chosen</span>
               </label>
@@ -99,7 +101,7 @@
             </div>
             <p class="dossier__privacy">Your ID is never public. Only you and the Trulinq review team can see it. <a class="link" href="/privacy/">Privacy policy</a></p>
             <div class="dossier__actions">
-              <button type="submit" class="btn btn--primary"><span>Continue</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></button>
+              <button type="submit" class="btn btn--primary"><span>Continue</span></button>
               <button type="button" class="btn btn--ghost" data-back><span>Back</span></button>
             </div>
           </form>
@@ -121,7 +123,7 @@
               <p class="field__err">We can only verify a business for someone authorised to represent it.</p>
             </div>
             <div class="dossier__actions">
-              <button type="submit" class="btn btn--primary"><span>Continue</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></button>
+              <button type="submit" class="btn btn--primary"><span>Continue</span></button>
               <button type="button" class="btn btn--ghost" data-back><span>Back</span></button>
             </div>
           </form>
@@ -133,14 +135,30 @@
               <span class="seal seal--sm"></span>
               <div><b>Verified Business</b><span>{{price.yearlyPerMonth}} a month, billed yearly ({{price.yearlyPerYear}} a year)</span></div>
             </div>
-            <p class="form-note">Billing isn’t connected yet, so nothing is charged when you submit. A person still reviews your application.</p>
+            <p class="form-note"><b>Nothing is charged when you apply.</b> Card payments aren’t connected on this site yet. A person still reviews your application.</p>
+            <!-- Signed-out applicants make their account here, with the application, so nothing is lost on a detour. The
+                 password field has no name on purpose: the page keeps named fields in this tab while you write, and a
+                 password must never be kept anywhere. -->
+            <fieldset class="dossier__account" data-account hidden>
+              <legend>Your account</legend>
+              <p class="dossier__account-note">How you’ll sign in to follow your review, and where the decision is sent.</p>
+              <div class="dossier__row">
+                <div class="field"><label class="field__label" for="v-email">Work email</label><input class="input" id="v-email" name="email" type="email" autocomplete="email" placeholder="you@yourbusiness.com" maxlength="200"><p class="field__err">Enter a working email address.</p></div>
+                <div class="field">
+                  <label class="field__label" for="v-pass">Create a password <small>10 or more characters</small></label>
+                  <div class="pass"><input class="input" id="v-pass" type="password" autocomplete="new-password" data-pass maxlength="200"><button type="button" class="pass__show" data-reveal><span data-reveal-word>Show</span><span class="sr-only"> password</span></button></div>
+                  <p class="field__err">Use at least 10 characters.</p>
+                </div>
+              </div>
+              <p class="dossier__alt">Already have an account? <a class="link" href="/auth/?next=/verify/">Sign in</a>. Your answers stay in this tab.</p>
+            </fieldset>
             <div class="field">
-              <label class="check"><input type="checkbox" name="terms" data-terms><i></i><span>I agree to the <a href="/terms/">Terms of Service</a> and understand what the stamp <a href="/trust/">does and doesn’t mean</a>.</span></label>
+              <label class="check"><input type="checkbox" name="terms" data-terms><i></i><span>I agree to the <a href="/terms/">Terms of Service</a> and the <a href="/privacy/">Privacy Policy</a>, and understand what the stamp <a href="/trust/">does and doesn’t mean</a>.</span></label>
               <p class="field__err">Agree to the terms to submit your application.</p>
             </div>
             <p class="form-error" data-submit-error role="alert" hidden></p>
             <div class="dossier__actions">
-              <button type="submit" class="btn btn--primary btn--lg"><span>Submit application</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></button>
+              <button type="submit" class="btn btn--primary btn--lg"><span>Submit application</span></button>
               <button type="button" class="btn btn--ghost" data-back><span>Back</span></button>
             </div>
           </form>
@@ -151,18 +169,44 @@
             <p>A reviewer reads applications in the order they arrive. You’ll see each step in your dashboard, and the reason if anything needs fixing.</p>
             <ul class="ledger" data-done-ledger></ul>
             <div class="dossier__actions">
-              <a class="btn btn--primary" href="/dashboard/"><span>Open your dashboard</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></a>
+              <a class="btn btn--primary" href="/dashboard/"><span>Open your dashboard</span></a>
               <a class="btn btn--ghost" href="/directory/"><span>Browse the directory</span></a>
             </div>
           </div>
 
+        </div>
+
+        <!-- what to have ready: beside the form on wide screens, after it on phones -->
+        <div class="dossier__need">
+          <h2>What you’ll need</h2>
+          <ul>
+            <li>Your invitation code</li>
+            <li>A passport, driver’s licence or national ID</li>
+            <li>Your business registration number</li>
+            <li>Your website, if you have one</li>
+          </ul>
+          <p class="dossier__why">What happens to them? <a class="link" href="/blog/what-is-kyc-and-kyb/">How identity and business checks work</a>.</p>
         </div>
       </div>
     </section>
 
     <section class="panel panel--navy vwhy" aria-labelledby="vwhy-title">
       <div class="vwhy__inner">
-        <h2 id="vwhy-title" class="display">A person reads it. <span class="hl">Not a model.</span></h2>
+        <div class="vwhy__desk">
+          <h2 id="vwhy-title" class="display">A person reads it. Not a model.</h2>
+          <!-- the reviewer's desk: a passport data page, redacted as it would be, and the magnifier the reviewer reads it with -->
+          <figure class="artifact vwhy__doc" aria-hidden="true" data-inview>
+            <div class="passport">
+              <div class="passport__top"><span>Passport</span><span>Data page</span></div>
+              <div class="passport__body">
+                <span class="silhouette"></span>
+                <span class="passport__lines"><span class="redact" style="--w:78%"></span><span class="redact" style="--w:52%"></span><span class="redact" style="--w:64%"></span><span class="redact" style="--w:40%"></span></span>
+              </div>
+              <div class="passport__mrz"><span>P&lt;USA<span class="redact redact--mrz" style="--w:9ch"></span>&lt;&lt;<span class="redact redact--mrz" style="--w:6ch"></span>&lt;&lt;&lt;&lt;&lt;</span><span><span class="redact redact--mrz" style="--w:9ch"></span>&lt;4USA<span class="redact redact--mrz" style="--w:7ch"></span>&lt;&lt;&lt;&lt;</span></div>
+            </div>
+            <span class="stk vwhy__lens" data-sticker style="--r:-14deg;--sd:900ms"><img src="/stickers/st-magnifier.webp" width="295" height="267" alt="" loading="lazy" decoding="async"></span>
+          </figure>
+        </div>
         <ul class="vwhy__list">
           <li><b>Documents land with a reviewer</b><p>Readable, complete applications move fastest.</p></li>
           <li><b>Registry and domain are checked</b><p>Public business registries, DNS and your live site are confirmed active.</p></li>

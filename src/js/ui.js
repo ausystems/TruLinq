@@ -3,7 +3,8 @@
 
 export const RING = 'TRULINQ · VERIFIED · ENTREPRENEUR ·';
 /* Site base path ('/' locally, '/TruLinq/' on GitHub Pages). Every JS-built internal link goes through href(). */
-export const BASE = import.meta.env.BASE_URL || '/';
+/* `?.`: scripts/gen-members.mjs runs this module in Node at build time, where there is no import.meta.env */
+export const BASE = import.meta.env?.BASE_URL || '/';
 export const href = (path) => BASE + String(path).replace(/^\//, '');
 
 /* escaping and dates are shared with the build (src/js/html.js), so static and live markup agree */
@@ -54,17 +55,24 @@ export function photoSrc(photo, w) {
   const size = PORTRAIT_SIZES.find((s) => s >= w) || 960;
   return href(`${photo}-${size}.webp`);
 }
-/* A member's portrait: their photo when one is published, otherwise a monogram in one of the four tones. */
-export function portrait(m, { size = 96, cls = '', decorative = true } = {}) {
+/* A member's portrait: their photo when one is published, otherwise a monogram in one of the four tones. `eager` is for
+   the one face a page opens on (the hero card, a member's own page): it loads at once, ahead of other pictures. */
+export function portrait(m, { size = 96, cls = '', decorative = true, eager = false } = {}) {
   const label = decorative ? 'aria-hidden="true"' : `role="img" aria-label="${esc(m.name)}"`;
   /* a placeholder belongs to no one: a neutral figure, never initials that could read as a real person's */
   if (m.placeholder) return `<span class="portrait portrait--sample ${cls}" aria-hidden="true"><span class="silhouette"></span></span>`;
   if (m.photo) {
     const src2 = photoSrc(m.photo, size * 2);
-    return `<img class="portrait ${cls}" src="${photoSrc(m.photo, size)}" srcset="${photoSrc(m.photo, size)} 1x, ${src2} 2x" width="${size}" height="${size}" alt="${decorative ? '' : esc(m.name)}" loading="lazy" decoding="async" data-fade>`;
+    return `<img class="portrait ${cls}" src="${photoSrc(m.photo, size)}" srcset="${photoSrc(m.photo, size)} 1x, ${src2} 2x" width="${size}" height="${size}" alt="${decorative ? '' : esc(m.name)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" data-fade>`;
   }
   return `<span class="portrait portrait--mono ${cls}" data-tone="${toneOf(m.id || m.name)}" ${label}><span>${esc(initials(m.name))}</span></span>`;
 }
+
+/* A member page's photo and its seal. scripts/gen-members.mjs writes it into each static page, so the face starts
+   loading with the page (it is the largest thing above the fold); src/js/pages/member.js redraws it only when the live
+   record differs, keyed by photo and standing, so it never blinks. */
+export const memberPhotoKey = (m) => `${m.photo || initials(m.name)}|${isVerified(m) ? 'v' : 'u'}`;
+export const memberPhotoHTML = (m) => portrait(m, { size: 360, decorative: false, eager: true }) + (isVerified(m) ? seal({ size: 'lg', label: 'Trulinq Verified' }) : '');
 
 /* ── Status, score and the lines a member card shows ───────────── */
 export function statusOf(m) {
@@ -83,12 +91,16 @@ export const FACTORS = [
 export function pointsOf(factors) { return factors.reduce((a, b) => a + b, 0); }
 export function scoreOf(factors) { return Math.round(300 + 5.5 * pointsOf(factors)); }
 /* Bands as the live product labels them. */
+/* Grades exactly as the live product sets them, from the factor points (score = 300 + 5.5 × points): AAA 90+, AA 78,
+   A 65, B 50, C 32, else D. Mirrors server/lib/score.ts; tests/backend.test.ts checks the two agree. */
+export const GRADES = [
+  { min: 90, grade: 'AAA', band: 'Exceptional' }, { min: 78, grade: 'AA', band: 'Excellent' }, { min: 65, grade: 'A', band: 'Strong' },
+  { min: 50, grade: 'B', band: 'Fair' }, { min: 32, grade: 'C', band: 'Limited' }, { min: -Infinity, grade: 'D', band: 'Unestablished' }
+];
 export function gradeOf(score) {
-  if (score >= 740) return { grade: 'AA', band: 'Excellent' };
-  if (score >= 700) return { grade: 'A', band: 'Good' };
-  if (score >= 580) return { grade: 'B', band: 'Fair' };
-  if (score >= 480) return { grade: 'C', band: 'Limited' };
-  return { grade: 'D', band: 'Building' };
+  const points = (score - 300) / 5.5 + 1e-9;
+  const g = GRADES.find((x) => points >= x.min) || GRADES[GRADES.length - 1];
+  return { grade: g.grade, band: g.band };
 }
 export function pct(score) { return Math.round(((score - 300) / 550) * 100); }
 
@@ -98,19 +110,24 @@ export const metaLine = (m) => [m.industry, m.city || m.country].filter(Boolean)
 
 /* ── The member card ───────────────────────────────────────────── */
 /* The card is the record in miniature: portrait with the stamp on it, name, role, where and what, and the score. */
-export function idCard(m, { link = true, stamp = 'static', cls = '', sealSize = 'sm' } = {}) {
-  const score = m.score ?? scoreOf(m.factors);
+/* the grade, a bar and the number: how a member card shows the score, also under the homepage's portraits */
+export function scoreRow(score) {
   const g = gradeOf(score);
+  return `<span class="idcard__score"><b class="idcard__grade">${g.grade}</b><span class="idcard__bar" aria-hidden="true"><i style="--pct:${pct(score)}%"></i></span><span class="idcard__num">${score}</span></span>`;
+}
+
+export function idCard(m, { link = true, stamp = 'static', cls = '', sealSize = 'sm', photoSize = 96, eager = false } = {}) {
+  const score = m.score ?? scoreOf(m.factors);
   const tag = link ? 'a' : 'div';
   const attrs = link ? `href="${href(`/members/${m.id}/`)}" aria-label="${esc(m.name)}${roleLine(m) ? ', ' + esc(roleLine(m)) : ''}${isVerified(m) ? ', Trulinq Verified' : ''}"` : '';
   const sealHTML = isVerified(m) && stamp !== 'none' ? seal({ size: sealSize, manual: stamp === 'manual' }) : '';
   return `<${tag} class="idcard ${cls}" ${attrs} data-member="${esc(m.id)}">
-    <span class="idcard__photo">${portrait(m, { size: 96 })}${sealHTML}</span>
+    <span class="idcard__photo">${portrait(m, { size: photoSize, eager })}${sealHTML}</span>
     <span class="idcard__body">
       <span class="idcard__name">${esc(m.name)}</span>
       <span class="idcard__role">${esc(roleLine(m)) || '&nbsp;'}</span>
       <span class="idcard__meta">${[esc(metaLine(m)), isVerified(m) ? '' : statusOf(m).label].filter(Boolean).join(' · ') || statusOf(m).label}</span>
-      <span class="idcard__score"><b class="idcard__grade">${g.grade}</b><span class="idcard__bar" aria-hidden="true"><i style="--pct:${pct(score)}%"></i></span><span class="idcard__num">${score}</span></span>
+      ${scoreRow(score)}
     </span>
   </${tag}>`;
 }
@@ -147,6 +164,22 @@ export function postHTML(p, author) {
   </article>`;
 }
 
-export function arrowIcon() {
-  return `<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg>`;
+/* ── The top of a member's page ───────────────────────────────── */
+/* The lines under the name: the headline, the tags, the verified line and the actions. src/js/pages/member.js draws
+   them from the live record and scripts/gen-members.mjs writes the same markup into each static page at build time,
+   so the page has its final shape from the first paint and nothing below it moves when the record arrives. */
+export function memberHeroParts(m) {
+  const verified = isVerified(m);
+  const score = m.score ?? scoreOf(m.factors), g = gradeOf(score);
+  const role = [m.role, m.company].filter(Boolean).join(' · ');
+  const place = [m.city, m.region].filter(Boolean).join(', ') || m.country;
+  const site = (m.website || '').replace(/^https?:\/\//, '').replace(/\/+$/, '');
+  return {
+    headline: m.headline && m.headline !== m.company && m.headline !== role ? m.headline : '',
+    tags: [m.industry, place].filter(Boolean).map((t) => `<li class="tag">${esc(t)}</li>`).join('') + `<li class="tag tag--ink">${g.grade} · ${score}</li>`
+      + (verified ? '' : `<li class="tag tag--pending">${esc(statusOf(m).label)}</li>`),
+    verifiedLine: verified ? `${seal({ size: 'xs' })}<span>Verified by the Trulinq review team on <time datetime="${esc(m.verifiedOn)}">${fmtDate(m.verifiedOn)}</time></span>` : '',
+    actions: '<button class="btn btn--primary" type="button" data-endorse><span>Write an endorsement</span></button>'
+      + (site ? `<a class="btn btn--ghost" href="https://${esc(site)}" target="_blank" rel="noopener nofollow"><span>Visit ${esc(site.length > 34 ? site.replace(/\/.*$/, '') : site)}</span></a>` : '')
+  };
 }

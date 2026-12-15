@@ -16,47 +16,64 @@
     <section class="panel panel--ice hero" aria-labelledby="hero-title">
       <canvas class="hero__wash" data-hero-wash aria-hidden="true"></canvas>
       <div class="hero__inner">
-        <h1 id="hero-title" class="hero__title display"><span class="sr-only">Everyone here is real.</span><span class="hero__split" aria-hidden="true"><span class="w"><span class="c" style="--i:0">E</span><span class="c" style="--i:1;--k:-.019em">v</span><span class="c" style="--i:2">e</span><span class="c" style="--i:3;--k:.012em">r</span><span class="c" style="--i:4;--k:-.018em">y</span><span class="c" style="--i:5">o</span><span class="c" style="--i:6">n</span><span class="c" style="--i:7">e</span></span> <span class="w"><span class="c" style="--i:8">h</span><span class="c" style="--i:9">e</span><span class="c" style="--i:10;--k:-.006em">r</span><span class="c" style="--i:11">e</span></span> <span class="w"><span class="c" style="--i:12">i</span><span class="c" style="--i:13">s</span></span> <span class="w hl"><span class="c" style="--i:14;--k:-.006em">r</span><span class="c" style="--i:15;--k:.007em">e</span><span class="c" style="--i:16">a</span><span class="c" style="--i:17">l</span></span><span class="w"><span class="c" style="--i:18">.</span></span></span></h1>
+        <h1 id="hero-title" class="hero__title display"><span class="sr-only">Everyone here is real.</span><span class="hero__split" aria-hidden="true"><span class="w"><span class="c" style="--i:0">E</span><span class="c" style="--i:1;--k:-.019em">v</span><span class="c" style="--i:2">e</span><span class="c" style="--i:3;--k:.012em">r</span><span class="c" style="--i:4;--k:-.018em">y</span><span class="c" style="--i:5">o</span><span class="c" style="--i:6">n</span><span class="c" style="--i:7">e</span></span> <span class="w"><span class="c" style="--i:8">h</span><span class="c" style="--i:9">e</span><span class="c" style="--i:10;--k:-.006em">r</span><span class="c" style="--i:11">e</span></span> <span class="w"><span class="c" style="--i:12">i</span><span class="c" style="--i:13">s</span></span> <span class="w"><span class="c" style="--i:14;--k:-.006em">r</span><span class="c" style="--i:15;--k:.007em">e</span><span class="c" style="--i:16">a</span><span class="c" style="--i:17">l</span></span><span class="w"><span class="c" style="--i:18">.</span></span></span></h1>
         <div class="hero__copy">
           <p class="lead hero__lead">A trusted network for entrepreneurs, built around verified identities and verified businesses. One stamp, checked by a person, before anyone gets to pitch you.</p>
           <div class="btn-row hero__cta">
-            <a class="btn btn--primary btn--lg" href="/verify/"><span>Get verified</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></a>
-            <a class="arrow-link arrow-link--lg" href="#how"><span>How it works</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></i></a>
+            <a class="btn btn--primary btn--lg" href="/verify/"><span>Get verified</span></a>
+            <a class="btn btn--ghost btn--lg" href="/invite/"><span>Request an invitation</span></a>
           </div>
-          <p class="hero__fine">Invite only · From {{price.yearlyPerMonth}} a month · <span class="hero__ask">No code? <a class="link" href="/contact/?topic=invite">Request one</a></span></p>
+          <p class="hero__fine">Invite only · From {{price.yearlyPerMonth}} a month · <a class="link hero__ask" href="#how">See how it works</a></p>
         </div>
         <figure class="hero__stage" data-hero-stage>
           <div class="hero__desk" aria-hidden="true">
             <div class="hero__card" data-hero-card></div>
             <canvas class="hero__stamp" data-hero-stamp></canvas>
           </div>
+          <!-- The checks a reviewer runs, ticked one after another before the stamp comes down (the sample is the CEO's
+               real record). The avatar, the site's guide, inspects the card. All decoration: the copy says it in words. -->
+          <ul class="hero__checks" aria-hidden="true">
+            <li style="--k:0"><span class="seal" aria-hidden="true"></span>ID matched to the account holder</li>
+            <li style="--k:1"><span class="seal" aria-hidden="true"></span>Business registry: Active</li>
+            <li style="--k:2"><span class="seal" aria-hidden="true"></span>Signed off by a reviewer</li>
+          </ul>
+          <span class="stk hero__av" data-sticker aria-hidden="true" style="--r:-5deg;--sd:1100ms"><img data-src="/stickers/av-magnifier.webp" width="419" height="475" alt="" decoding="async"><span class="bubble" style="--bx:58%;--by:-10%;--br:5deg;--tail-x:16%">Looks real to me.</span></span>
+          <span class="stk hero__eyes" data-sticker aria-hidden="true" style="--r:9deg;--sd:1500ms"><img data-src="/stickers/st-eyes.webp" width="297" height="203" alt="" decoding="async"></span>
           <figcaption class="hero__caption" data-hero-caption></figcaption>
         </figure>
       </div>
       <div class="hero__ledger">
         <ul class="hero__stats" aria-label="The network in numbers">
-          <li><b data-stat="people">{{stats.people}}</b><span data-stat-label="people">people on Trulinq</span></li>
-          <li><b data-stat="verified">{{stats.verified}}</b><span data-stat-label="verified">verified profiles</span></li>
-          <li><b data-stat="posts">{{stats.posts}}</b><span data-stat-label="posts">posts shared</span></li>
-          <li><b data-stat="revoked">{{stats.revoked}}</b><span data-stat-label="revoked">stamps revoked</span></li>
+          <li><b data-stat="people" data-countup>{{stats.people}}</b><span data-stat-label="people">people on Trulinq</span></li>
+          <li><b data-stat="verified" data-countup>{{stats.verified}}</b><span data-stat-label="verified">verified profiles</span></li>
+          <li><b data-stat="{{stats.activityKey}}" data-stat-activity data-countup>{{stats.activity}}</b><span data-stat-label="{{stats.activityKey}}">{{stats.activityWord}}</span></li>
+          <li><b data-stat="revoked" data-countup>{{stats.revoked}}</b><span data-stat-label="revoked">stamps revoked</span></li>
         </ul>
         <p class="hero__motto">We never faked momentum. <em>We built it.</em></p>
       </div>
     </section>
 
+    <!-- The tape across the seam, as on a parcel that has been checked: a blue tape and a navy one crossing behind it,
+         running opposite ways. True lines only; decoration, so hidden from screen readers. -->
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape--deep" data-tape="Invite only|Checked by a person|Most reviews done in {{review.businessDays}} business days|Your ID is never public"></div>
+      <div class="tape" data-tape="Real people|Real businesses|Checked by a person|One stamp|Zero doubt"></div>
+    </div>
+
     <!-- ── For founders in: one sentence, every industry a way in ─────────── -->
-    <section class="panel panel--paper who" aria-labelledby="who-title">
+    <section class="panel panel--cream who" aria-labelledby="who-title">
       <div class="who__inner">
         <h2 id="who-title" class="who__title">For founders in</h2>
-        <p class="who__line" data-who><a href="/directory/?industry=Consulting" data-industry-tag="Consulting">consulting</a>, <a href="/directory/?industry=Direct%20sales%2Fservice" data-industry-tag="Direct sales/service">direct sales &amp; service</a>, <a href="/directory/?industry=Energy" data-industry-tag="Energy">energy</a>, <a href="/directory/?industry=Marketing" data-industry-tag="Marketing">marketing</a>, <a href="/directory/?industry=Real%20Estate" data-industry-tag="Real Estate">real estate</a>, <a href="/directory/?industry=Restaurant" data-industry-tag="Restaurant">restaurants</a> and <a href="/directory/?industry=Technology" data-industry-tag="Technology">technology</a>. <a class="who__any" href="/verify/">And any other real business.</a></p>
+        <p class="who__line" data-who><a href="/directory/?industry=Consulting" data-industry-tag="Consulting">consulting</a>, <a href="/directory/?industry=Direct%20sales%2Fservice" data-industry-tag="Direct sales/service">direct sales &amp; service</a>, <a href="/directory/?industry=Energy" data-industry-tag="Energy">energy</a>, <a href="/directory/?industry=Marketing" data-industry-tag="Marketing">marketing</a>, <a href="/directory/?industry=Real%20Estate" data-industry-tag="Real Estate">real estate</a>, <a href="/directory/?industry=Restaurant" data-industry-tag="Restaurant">restaurants</a> and <a href="/directory/?industry=Technology" data-industry-tag="Technology">technology</a>. <a class="who__any" href="/verify/">And any other real business.</a><span class="stk who__shake" data-sticker aria-hidden="true" style="--sd:1300ms"><img src="/stickers/st-handshake.webp" width="329" height="207" alt="" loading="lazy" decoding="async"></span></p>
       </div>
     </section>
 
     <!-- ── The short version: Trulinq on film, played only when asked ─────── -->
     <section class="panel panel--ice film" id="film" aria-labelledby="film-title">
       <div class="film__inner">
-        <h2 id="film-title" class="film__title display">The short <span class="hl">version.</span></h2>
+        <h2 id="film-title" class="film__title display">The short version.</h2>
         <figure class="film__stage" data-film>
+          <span class="stk film__av" data-sticker aria-hidden="true" style="--r:-8deg;--sd:900ms"><img src="/stickers/av-starstruck.webp" width="308" height="348" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:70%;--by:-14%;--br:6deg;--tail-x:14%">Thirty seconds. Worth it.</span></span>
           <div class="film__frame">
             <video class="film__video" controls playsinline preload="none" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback aria-label="Trulinq in thirty seconds" data-film-video>
               <source src="/src/media/film-4x5.mp4" type="video/mp4" media="(max-width: 767px)">
@@ -67,26 +84,27 @@
               <img src="/src/media/film-16x9-1440.webp" srcset="/src/media/film-16x9-960.webp 960w, /src/media/film-16x9-1440.webp 1440w, /src/media/film-16x9-1920.webp 1920w" sizes="(min-width: 1440px) 88vw, calc(100vw - 64px)" width="1920" height="1080" alt="" loading="lazy" decoding="async" data-fade>
             </picture>
           </div>
-          <button class="disc film__play" type="button" aria-label="Play the film, thirty seconds, with sound" data-film-play>
+          <button class="disc film__play" type="button" data-inview aria-label="Play the film, thirty seconds, with sound" data-film-play>
             <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="film-ring" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#film-ring" textLength="276" lengthAdjust="spacing">PLAY THE FILM · THIRTY SECONDS · SOUND ON ·</textPath></text></svg>
-            <span class="film__glyph" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5.6 3.4v9.2l7.2-4.6z"/></svg></span>
+            <span class="disc__word" aria-hidden="true">Play</span>
           </button>
         </figure>
       </div>
     </section>
 
     <!-- ── One stamp. Zero doubt. ─────────────────────────────── -->
-    <section class="panel panel--navy doubt" id="stamp" aria-labelledby="doubt-title">
+    <section class="panel panel--navy doubt" data-inview id="stamp" aria-labelledby="doubt-title">
       <div class="doubt__inner">
         <div class="doubt__type">
-          <h2 id="doubt-title" class="doubt__title display"><span class="doubt__one">One stamp.</span> <span class="doubt__zero">Zero doubt.</span></h2>
+          <h2 id="doubt-title" class="doubt__title display" data-nosplit><span class="doubt__one">One stamp.</span> <span class="doubt__zero" data-text="Zero doubt.">Zero doubt.</span></h2>
           <p class="doubt__lead">Fake buyers, fake suppliers, fake “investors”. Every one of them needs a profile nobody checked. Trulinq removes the profile nobody checked.</p>
         </div>
         <aside class="doubt__card card card--blue" aria-labelledby="doubt-card-title">
+          <span class="stk doubt__av" data-sticker aria-hidden="true" style="--r:-3deg;--sd:1500ms"><img src="/stickers/av-point.webp" width="499" height="467" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:-34%;--bby:94%;--br:-5deg;--tail-x:70%">That one. Every time.</span></span>
           <span class="seal seal--lg" role="img" aria-label="The Trulinq Verified seal"></span>
           <h3 id="doubt-card-title">What the stamp says</h3>
           <p>The Trulinq Verified stamp signals that an identity or business has completed our verification process. One clear standard, so you know who you’re dealing with.</p>
-          <a class="arrow-link" href="/trust/"><span>Read the Trust Centre</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></i></a>
+          <a class="arrow-link" href="/trust/"><span>Read the Trust Centre</span></a>
         </aside>
         <div class="doubt__pillars">
           <article class="doubt__pillar">
@@ -125,20 +143,29 @@
             </figure>
           </article>
         </div>
+        <!-- the section's own next step: both checks are one application -->
+        <div class="doubt__next" data-inview>
+          <p><b>Both checks, one application.</b> A reviewer signs off before the stamp is issued.</p>
+          <div class="btn-row">
+            <a class="btn btn--white btn--lg" href="/verify/"><span>Get verified</span></a>
+            <a class="arrow-link arrow-link--lg" href="/invite/"><span>Request an invitation</span></a>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ── How it works: one application, moving across the desk ─────────── -->
-    <section class="panel panel--paper how" id="how" aria-labelledby="how-title" data-how>
+    <section class="panel panel--cream how" id="how" aria-labelledby="how-title" data-how>
       <div class="how__inner">
         <div class="how__head">
-          <h2 id="how-title" class="display">Know who’s behind <span class="hl">the profile.</span></h2>
+          <h2 id="how-title" class="display">Know who’s behind the profile.</h2>
           <p class="lead how__lead">Three checks, in the order a reviewer runs them. The stamp is issued only when all three pass.</p>
         </div>
         <ol class="how__steps" data-steps>
           <li class="how__step" data-step="0">
-            <div class="how__text"><h3>Prove it’s you</h3><p>Government-issued ID and identity verification help confirm that the person behind the profile is real.</p></div>
+            <div class="how__text"><h3>Prove it’s you</h3><p>Government-issued ID and identity verification help confirm that the person behind the profile is real.</p><p class="how__ready"><b>Have ready</b>A passport, driver’s licence or national ID.</p></div>
             <div class="how__scene" aria-hidden="true">
+              <span class="stk how__av1" data-sticker aria-hidden="true" style="--r:4deg;--sd:600ms"><img src="/stickers/av-laptop.webp" width="478" height="442" alt="" loading="lazy" decoding="async"></span>
               <p class="scribble scribble--label how__label"><span class="scribble__text">A sample application, redacted</span><svg class="scribble__pen" style="--pen-w:3.625rem" viewBox="0 0 80 48" aria-hidden="true"><path pathLength="1" d="M6 6c16 2 36 12 52 32"/><path pathLength="1" d="M45 36l13 3 0-13"/></svg></p>
               <div class="iddoc">
                 <div class="iddoc__head"><span class="tag">Government ID</span><span class="redact" style="--w:9ch"></span></div>
@@ -156,7 +183,7 @@
             </div>
           </li>
           <li class="how__step" data-step="1">
-            <div class="how__text"><h3>Verify the business</h3><p>Business information is checked against trusted data sources to confirm the company and its connection to the person claiming it.</p></div>
+            <div class="how__text"><h3>Verify the business</h3><p>Business information is checked against trusted data sources to confirm the company and its connection to the person claiming it.</p><p class="how__ready"><b>Have ready</b>Your business registration number.</p></div>
             <div class="how__scene" aria-hidden="true">
               <div class="registry">
                 <div class="registry__head"><span class="tag">Business registry</span><span>Public record</span></div>
@@ -171,8 +198,9 @@
             </div>
           </li>
           <li class="how__step" data-step="2">
-            <div class="how__text"><h3>Earn the stamp</h3><p>Profiles that complete Trulinq’s requirements receive the Trulinq Verified™ stamp, a clear signal that verification has been completed.</p></div>
+            <div class="how__text"><h3>Earn the stamp</h3><p>Profiles that complete Trulinq’s requirements receive the Trulinq Verified™ stamp, a clear signal that verification has been completed.</p><p class="how__ready"><b>How long</b>Most reviews finish within {{review.businessDays}} business days.</p></div>
             <div class="how__scene" aria-hidden="true">
+              <span class="stk how__av3" aria-hidden="true" style="--r:-6deg"><img src="/stickers/av-thumbs-id.webp" width="448" height="479" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:56%;--by:-6%;--br:5deg;--tail-x:16%">Verified.</span></span>
               <div class="idcard idcard--object idcard--sample" data-how-card>
                 <span class="idcard__photo"><span class="portrait portrait--sample"><span class="silhouette"></span></span><span class="how__ink" data-how-ink></span><span class="seal seal--sm" data-manual data-how-seal></span></span>
                 <span class="idcard__body">
@@ -187,33 +215,37 @@
           </li>
         </ol>
         <div class="how__cta">
-          <a class="btn btn--primary btn--lg" href="/verify/"><span>Start your application</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></a>
-          <p class="how__cta-note">It takes a few minutes. No invitation code? <a class="link" href="/contact/?topic=invite">Request one</a>.</p>
+          <a class="btn btn--primary btn--lg" href="/verify/"><span>Get verified</span></a>
+          <p class="how__cta-note">It takes a few minutes. No invitation code? <a class="link" href="/invite/">Request one</a>.</p>
         </div>
       </div>
     </section>
 
     <!-- ── Real people, real places: the members, pinned where they work ─── -->
     <section class="world bezel" id="members" aria-labelledby="world-title">
-      <div class="sheet world__sheet">
+      <div class="sheet world__sheet" data-tone="gold">
         <div class="world__inner">
           <div class="world__copy">
-            <h2 id="world-title" class="world__title display">Real people.<br><span class="hl">Real places.</span></h2>
-            <p class="lead">Founders, owners and operators, each one checked against a real business. The stamp means the same thing in Hilo as it does in Honolulu or Toronto.</p>
-            <div class="world__list" data-world-cards></div>
-            <a class="btn btn--ink" href="/directory/"><span>Browse the directory</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></a>
+            <h2 id="world-title" class="world__title display">Real people.<br>Real places.</h2>
+            <p class="lead">Founders, owners and operators, each one checked against a real business. The stamp means the same thing in Hilo as it does in Honolulu, Toronto or New York.</p>
           </div>
           <figure class="world__globe" data-globe>
             <div class="world__sphere">
+              <span class="stk world__av" data-sticker aria-hidden="true" style="--r:-5deg;--sd:500ms"><img src="/stickers/av-wave.webp" width="466" height="480" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:62%;--by:-8%;--br:5deg;--tail-x:14%">Aloha from Hilo.</span></span>
               <canvas class="world__canvas" data-globe-canvas role="img" aria-label="A globe showing where verified members are based"></canvas>
               <div class="world__pins" data-globe-pins aria-hidden="true"></div>
               <svg class="scribble world__arc" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="world-arc" d="M 8.2,34.8 A 44.5,44.5 0 0 1 51.6,5.5"/></defs><text><textPath href="#world-arc">it all started in Hilo</textPath></text></svg>
             </div>
             <figcaption class="world__caption" data-globe-caption>Members who list a city, pinned where they work.</figcaption>
           </figure>
-          <a class="disc world__disc" href="/verify/" aria-label="Get verified. A person reviews your application within {{review.businessDays}} business days.">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="disc-ring" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#disc-ring" textLength="276" lengthAdjust="spacing">GET VERIFIED · REVIEWED IN {{review.businessDays}} BUSINESS DAYS ·</textPath></text></svg>
-        <span class="disc__arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span>
+          <div class="wall" data-move>
+            <p class="scribble wall__note" aria-hidden="true" data-manual><span class="scribble__text">our CEO, checked like everyone else</span><svg class="scribble__pen" style="--pen-w:3rem" viewBox="0 0 80 48"><path pathLength="1" d="M70 6C56 10 34 22 22 42"/><path pathLength="1" d="M18 28l3 15 13-6"/></svg></p>
+            <ol class="wall__list" data-wall aria-label="Verified members with published photos"></ol>
+            <div class="wall__next"><a class="btn btn--ink" href="/directory/"><span>Browse the directory</span></a><p class="wall__count" data-wall-count></p></div>
+          </div>
+          <a class="disc world__disc" data-inview href="/verify/" aria-label="Get verified. A person reviews every application.">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="disc-ring" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#disc-ring" textLength="276" lengthAdjust="spacing">GET VERIFIED · A PERSON REVIEWS EVERY ONE ·</textPath></text></svg>
+        <span class="disc__word" aria-hidden="true">Apply</span>
       </a>
         </div>
       </div>
@@ -224,18 +256,20 @@
       <div class="score__inner">
         <div class="score__gauge" data-gauge-mount></div>
         <div class="score__copy">
-          <h2 id="score-title" class="display">A number you <span class="hl">can’t fake.</span></h2>
+          <h2 id="score-title" class="display">A number you can’t fake.</h2>
           <p class="lead">Every verified profile carries a 300 to 850 rating built from verification, business details, web presence and standing over time. It moves when the facts move.</p>
+          <a class="arrow-link score__more" href="/score-demo/"><span>See it at three stages</span></a>
         </div>
         <div class="score__factors" data-factors-mount></div>
+        <p class="score__next">Verification is 45 of the 100 points behind the number. <a class="arrow-link" href="/verify/"><span>Get verified</span></a></p>
       </div>
     </section>
 
     <!-- ── Features: the tabs on the desk, then what each one does ───────── -->
-    <section class="panel panel--ice feats" id="features" aria-labelledby="feats-title">
+    <section class="panel panel--cream feats" id="features" aria-labelledby="feats-title">
       <div class="feats__inner">
         <div class="feats__board">
-          <h2 id="feats-title" class="feats__title display"><span class="hl">trulinq</span> features</h2>
+          <h2 id="feats-title" class="feats__title display">trulinq features</h2>
           <ul class="scatter feats__index">
             <li><a class="chip" href="#feat-feed">Chronological feed</a></li>
             <li><a class="chip" href="#feat-match">Match</a></li>
@@ -252,12 +286,15 @@
           <a id="feat-feed" class="bento__card bento__card--feed card" href="/feed/">
             <div class="bento__ui bento__ui--feed" aria-hidden="true">
               <span class="feedmock">
-                <span class="feedmock__col">
-                  <span class="mini-post mini-post--new" style="--n:0"><span class="mini-post__avatar" data-tone="1"></span><span class="mini-post__lines"><i style="--w:30%"></i><i style="--w:90%"></i><i style="--w:62%"></i></span><span class="mini-post__side"><span class="mini-post__when"><b>just now</b></span><span class="seal seal--xs"></span></span></span>
-                  <span class="mini-post" style="--n:1"><span class="mini-post__avatar"></span><span class="mini-post__lines"><i style="--w:34%"></i><i style="--w:94%"></i><i style="--w:72%"></i></span><span class="mini-post__side"><span class="mini-post__when mini-post__when--swap"><b>newest</b><b>earlier</b></span><span class="seal seal--xs"></span></span></span>
-                  <span class="mini-post" style="--n:2"><span class="mini-post__avatar" data-tone="3"></span><span class="mini-post__lines"><i style="--w:28%"></i><i style="--w:86%"></i><i style="--w:54%"></i></span><span class="mini-post__side"><span class="mini-post__when"><b>earlier</b></span><span class="seal seal--xs"></span></span></span>
-                  <span class="mini-post" style="--n:3"><span class="mini-post__avatar" data-tone="2"></span><span class="mini-post__lines"><i style="--w:40%"></i><i style="--w:78%"></i><i style="--w:46%"></i></span><span class="mini-post__side"><span class="mini-post__when"><b>earlier</b></span><span class="seal seal--xs"></span></span></span>
-                  <span class="mini-post" style="--n:4"><span class="mini-post__avatar"></span><span class="mini-post__lines"><i style="--w:32%"></i><i style="--w:82%"></i></span><span class="mini-post__side"><span class="mini-post__when"><b>earlier</b></span><span class="seal seal--xs"></span></span></span>
+                <span class="feedmock__head"><span class="feedmock__tab feedmock__tab--on">Newest first</span><span class="feedmock__tab feedmock__tab--off">For you</span></span>
+                <span class="feedmock__view">
+                  <span class="feedmock__col">
+                    <span class="mini-post mini-post--new" style="--n:0"><span class="mini-post__by"><span class="redact mini-post__name" style="--w:26%"></span><span class="seal seal--xs"></span><span class="mini-post__when"><b>just now</b></span></span><span class="mini-post__line"><i style="--w:10%;--k:0"></i><i style="--w:18%;--k:1"></i><i style="--w:7%;--k:2"></i><i style="--w:22%;--k:3"></i><i style="--w:13%;--k:4"></i><i style="--w:14%;--k:5"></i></span><span class="mini-post__line"><i style="--w:15%;--k:0"></i><i style="--w:9%;--k:1"></i><i style="--w:21%;--k:2"></i></span></span>
+                    <span class="mini-post" style="--n:1"><span class="mini-post__by"><span class="redact mini-post__name" style="--w:32%"></span><span class="seal seal--xs"></span><span class="mini-post__when mini-post__when--swap"><b>just now</b><b>a minute ago</b></span></span><span class="mini-post__line"><i style="--w:12%;--k:0"></i><i style="--w:8%;--k:1"></i><i style="--w:19%;--k:2"></i><i style="--w:11%;--k:3"></i><i style="--w:24%;--k:4"></i><i style="--w:10%;--k:5"></i></span><span class="mini-post__line"><i style="--w:17%;--k:0"></i><i style="--w:22%;--k:1"></i><i style="--w:8%;--k:2"></i><i style="--w:12%;--k:3"></i></span></span>
+                    <span class="mini-post" style="--n:2"><span class="mini-post__by"><span class="redact mini-post__name" style="--w:22%"></span><span class="seal seal--xs"></span><span class="mini-post__when"><b>this morning</b></span></span><span class="mini-post__line"><i style="--w:16%;--k:0"></i><i style="--w:11%;--k:1"></i><i style="--w:23%;--k:2"></i><i style="--w:9%;--k:3"></i><i style="--w:18%;--k:4"></i></span><span class="mini-post__line"><i style="--w:9%;--k:0"></i><i style="--w:14%;--k:1"></i><i style="--w:20%;--k:2"></i></span></span>
+                    <span class="mini-post" style="--n:3"><span class="mini-post__by"><span class="redact mini-post__name" style="--w:28%"></span><span class="seal seal--xs"></span><span class="mini-post__when"><b>yesterday</b></span></span><span class="mini-post__line"><i style="--w:13%;--k:0"></i><i style="--w:21%;--k:1"></i><i style="--w:7%;--k:2"></i><i style="--w:16%;--k:3"></i><i style="--w:12%;--k:4"></i><i style="--w:15%;--k:5"></i></span><span class="mini-post__line"><i style="--w:11%;--k:0"></i><i style="--w:19%;--k:1"></i></span></span>
+                    <span class="mini-post" style="--n:4"><span class="mini-post__by"><span class="redact mini-post__name" style="--w:24%"></span><span class="seal seal--xs"></span><span class="mini-post__when"><b>yesterday</b></span></span><span class="mini-post__line"><i style="--w:14%;--k:0"></i><i style="--w:9%;--k:1"></i><i style="--w:20%;--k:2"></i><i style="--w:12%;--k:3"></i><i style="--w:17%;--k:4"></i></span><span class="mini-post__line"><i style="--w:18%;--k:0"></i><i style="--w:10%;--k:1"></i></span></span>
+                  </span>
                 </span>
               </span>
             </div>
@@ -281,8 +318,8 @@
             <div class="bento__ui bento__ui--endorse" aria-hidden="true">
               <span class="vouch-mock">
                 <span class="vouch-mock__q">“</span>
-                <span class="vouch-mock__lines"><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:56%"></i></span>
-                <span class="vouch-mock__by"><span class="vouch-mock__avatar"></span><i style="--w:36%"></i><span class="vouch-mock__seal"><span class="seal seal--sm"></span></span></span>
+                <span class="vouch-mock__lines"><span class="vouch-mock__line" style="--row:0"><i style="--w:12%;--k:0"></i><i style="--w:21%;--k:1"></i><i style="--w:8%;--k:2"></i><i style="--w:17%;--k:3"></i><i style="--w:24%;--k:4"></i></span><span class="vouch-mock__line" style="--row:1"><i style="--w:18%;--k:0"></i><i style="--w:10%;--k:1"></i><i style="--w:26%;--k:2"></i><i style="--w:14%;--k:3"></i><i style="--w:9%;--k:4"></i></span><span class="vouch-mock__line" style="--row:2"><i style="--w:22%;--k:0"></i><i style="--w:13%;--k:1"></i><i style="--w:16%;--k:2"></i></span></span>
+                <span class="vouch-mock__by"><span class="vouch-mock__sign"><svg viewBox="0 0 160 46"><path pathLength="1" d="M8 30C8 16 16 6 22 8C28 10 22 28 16 34C12 38 8 36 12 32C18 26 28 24 32 28C35 31 32 36 36 35C41 33 42 24 46 24C50 24 47 34 52 34C57 34 58 24 62 24C66 24 63 34 68 34C74 34 80 18 84 12C86 9 89 10 87 16C84 26 82 34 88 34C94 34 96 26 100 26C104 26 101 34 106 33C112 32 118 22 124 24C130 26 126 34 132 32C140 30 146 26 152 22"/><path class="vouch-mock__flourish" pathLength="1" d="M14 42C50 38 100 37 150 34"/></svg><small>Signed by a verified member</small></span><span class="vouch-mock__seal"><span class="seal seal--sm"></span></span></span>
               </span>
             </div>
             <div class="bento__text"><h3>Endorsements</h3><p>Vouches written by other verified members. One per person, signed with their name, and always public.</p></div>
@@ -302,19 +339,46 @@
       </div>
     </section>
 
+    <!-- ── Protection Studio: a contract wearing its owner's name, the marks woven in as it comes into view ── -->
+    <section class="panel panel--paper protect" id="protect" aria-labelledby="protect-title">
+      <div class="protect__inner">
+        <div class="protect__copy">
+          <h2 id="protect-title" class="display">Protect your contracts and files before you share them.</h2>
+          <p class="lead">Stamp contracts, pitch decks and revenue screenshots with Trulinq watermarks and your name. Everything happens on your device, nothing is uploaded.</p>
+          <a class="arrow-link arrow-link--lg" href="/protect/"><span>Protect a file</span></a>
+        </div>
+        <figure class="protect__stage" aria-hidden="true" data-inview>
+          <div class="prdoc protect__doc">
+            <div class="prdoc__page">
+              <span class="prdoc__title">Distribution agreement</span>
+              <span class="prdoc__meta">Draft for review</span>
+              <span class="prdoc__rule"></span>
+              <span class="prdoc__para"><i style="--w:95%"></i><i style="--w:89%"></i><i style="--w:93%"></i><i style="--w:47%"></i></span>
+              <span class="prdoc__para"><i style="--w:92%"></i><i style="--w:96%"></i><i style="--w:66%"></i></span>
+              <span class="prdoc__sign"><span><i></i>Party A</span><span><i></i>Party B</span></span>
+            </div>
+            <span class="prdoc__marks"><span class="prdoc__weave"></span><span class="prdoc__logo"><svg viewBox="0 0 1080 1080"><use href="#tq-mark"/></svg></span></span>
+          </div>
+          <div class="prdoc prdoc--slide protect__back"><div class="prdoc__page"><span class="prdoc__title">Seed round, 2026</span><span class="prdoc__bars"><i style="--h:30%"></i><i style="--h:44%"></i><i style="--h:40%"></i><i style="--h:63%"></i><i style="--h:78%"></i><i style="--h:94%"></i></span></div><span class="prdoc__marks"><span class="prdoc__weave"></span></span></div>
+        </figure>
+      </div>
+    </section>
+
     <!-- ── The app: your trusted network, always with you (coming soon) ───── -->
     <section class="panel panel--navy app" id="app" aria-labelledby="app-title">
       <div class="app__inner">
         <div class="app__copy">
-          <h2 id="app-title" class="app__title display">Your trusted network, <span class="hl">always with you.</span></h2>
+          <h2 id="app-title" class="app__title display">Your trusted network, always with you.</h2>
           <p class="lead app__lead">Meet verified entrepreneurs, view business trust scores and carry your Trulinq identity wherever business happens.</p>
           <ul class="app__points">
-            <li><span class="app__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Verified on the go</b>Your identity and trust score in one place.</span></li>
-            <li><span class="app__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span><b>Members only</b>A private network built around real people.</span></li>
+            <li><span class="app__num" aria-hidden="true">01</span><span><b>Verified on the go</b>Your identity and trust score in one place.</span></li>
+            <li><span class="app__num" aria-hidden="true">02</span><span><b>Members only</b>A private network built around real people.</span></li>
           </ul>
+          <p class="app__next">It’s for verified members. <a class="arrow-link" href="/verify/"><span>Get verified</span></a></p>
           <p class="app__fine">Mobile app coming soon. iPhone 18 Pro Max concept visual. Final app appearance may vary.</p>
         </div>
         <figure class="app__stage" data-app>
+          <span class="stk app__badge" data-sticker aria-hidden="true" style="--r:10deg;--sd:800ms"><img src="/stickers/st-idcard.webp" width="290" height="246" alt="" loading="lazy" decoding="async"></span>
           <div class="phone" role="img" aria-label="A concept of the Trulinq app on iPhone: a member’s verified profile and trust score, verified members to discover, the rooms, and your own stamp.">
             <span class="phone__key phone__key--action"></span><span class="phone__key phone__key--up"></span><span class="phone__key phone__key--down"></span><span class="phone__key phone__key--side"></span><span class="phone__key phone__key--camera"></span>
             <div class="phone__glass">
@@ -323,14 +387,13 @@
                 <div class="phone__status"><span>9:41</span><span class="phone__sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.2 5.6 8.8a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.2 6.4a6.8 6.8 0 0 1 9.6 0l-1.3 1.3a5 5 0 0 0-7 0z"/><path d="M.8 4a10.2 10.2 0 0 1 14.4 0l-1.3 1.3a8.4 8.4 0 0 0-11.8 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4.2v3.6c.8-.3 1.3-1 1.3-1.8s-.5-1.5-1.3-1.8z" opacity=".45"/></svg></span></div>
                 <div class="phone__bar">
                   <svg class="wordmark phone__logo" viewBox="0 0 176 40"><use href="#tq-mark-dark" x="1" y="1" width="38" height="38"/><use href="#tq-word" class="wordmark__word"/></svg>
-                  <span class="phone__bell"><svg viewBox="0 0 24 24"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg><i></i></span>
                 </div>
                 <div class="phone__views" data-phone-views></div>
                 <nav class="phone__tabs" data-phone-tabs>
-                  <button type="button" tabindex="-1" data-tab="home" class="is-active"><svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
-                  <button type="button" tabindex="-1" data-tab="discover"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.8 5.41a2 2 0 0 1-1.27 1.27L7.76 16.24l1.8-5.41a2 2 0 0 1 1.27-1.27z"/></svg>Discover</button>
-                  <button type="button" tabindex="-1" data-tab="rooms"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Rooms</button>
-                  <button type="button" tabindex="-1" data-tab="profile"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+                  <button type="button" tabindex="-1" data-tab="home" class="is-active">Home</button>
+                  <button type="button" tabindex="-1" data-tab="discover">Discover</button>
+                  <button type="button" tabindex="-1" data-tab="rooms">Rooms</button>
+                  <button type="button" tabindex="-1" data-tab="profile">Profile</button>
                 </nav>
                 <span class="phone__home"></span>
               </div>
@@ -342,22 +405,31 @@
     </section>
 
     <!-- ── In their own words ─────────────────────────────────── -->
-    <section class="panel panel--paper quotes" id="quotes" aria-labelledby="quotes-title">
+    <section class="panel panel--cream quotes" id="quotes" aria-labelledby="quotes-title">
       <div class="quotes__inner">
         <div class="quotes__head">
-          <h2 id="quotes-title" class="display">In their <span class="hl">own words.</span></h2>
+          <span class="stk quotes__stamp" data-sticker aria-hidden="true" style="--r:-12deg;--sd:300ms"><img src="/stickers/st-stamp.webp" width="291" height="270" alt="" loading="lazy" decoding="async"></span>
+          <h2 id="quotes-title" class="display">In their own words.</h2>
           <p class="quotes__note">Excerpts from the public profiles of verified members.</p>
         </div>
         <div class="quotes__grid" data-quotes></div>
+        <div class="quotes__next" data-inview>
+          <p class="display">Yours could be next.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary btn--lg" href="/verify/"><span>Get verified</span></a>
+            <a class="arrow-link arrow-link--lg" href="/invite/"><span>Request an invitation</span></a>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ── FAQ ───────────────────────────────────────────────── -->
-    <section class="panel panel--mist faq" id="faq" aria-labelledby="faq-title">
+    <section class="panel panel--ice faq" id="faq" aria-labelledby="faq-title">
       <div class="faq__inner">
         <div class="faq__side">
           <h2 id="faq-title" class="display">Have questions?</h2>
           <p class="faq__sub">Still unsure? <a class="link" href="/contact/">Contact us</a>. A person reads every message.</p>
+          <span class="stk faq__av" data-sticker aria-hidden="true" style="--r:3deg;--sd:300ms"><img src="/stickers/av-shrug.webp" width="502" height="457" alt="" loading="lazy" decoding="async"><span class="bubble bubble--left" style="--bx:82%;--by:24%;--br:-3deg">Ask a person.</span></span>
         </div>
         <div class="acc faq__acc" data-single>
           <div class="acc__item is-open">
@@ -366,7 +438,7 @@
           </div>
           <div class="acc__item">
             <h3><button class="acc__btn" type="button"><span>How do I get an invitation code?</span><span class="acc__plus" aria-hidden="true"></span></button></h3>
-            <div class="acc__panel"><div><p class="acc__body">Every verified member has a code to share from their dashboard, so ask someone who knows your work. No one to ask? <a class="link" href="/contact/?topic=invite">Request an invitation</a> and a person replies, most within one business day.</p></div></div>
+            <div class="acc__panel"><div><p class="acc__body">Every verified member has a code to share from their dashboard, so ask someone who knows your work. No one to ask? <a class="link" href="/invite/">Request an invitation</a> and a person replies, most within one business day.</p></div></div>
           </div>
           <div class="acc__item">
             <h3><button class="acc__btn" type="button"><span>How long does verification take?</span><span class="acc__plus" aria-hidden="true"></span></button></h3>

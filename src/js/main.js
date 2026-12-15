@@ -6,11 +6,13 @@ import { sealSVG, href, portrait, esc, isVerified } from './ui.js';
 import { api } from './api.js';
 import { loadSession, loadMembers } from './data.js';
 import { FEATURED } from '../data/editorial.js';
+import { initWow, MOVE_TARGETS, sheetsLifting } from './wow.js';
 
 const html = document.documentElement;
 html.classList.remove('no-js');
 html.classList.add('js');
-export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('nomotion');
+/* still: the system asks for less motion, a ?nomotion review, or the reader switched Motion off (partials/head.html) */
+export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('nomotion') || document.documentElement.classList.contains('motion-off');
 export const isTouch = matchMedia('(hover: none), (pointer: coarse)').matches;
 if (reduced) html.classList.add('reduced-motion');
 
@@ -290,11 +292,15 @@ export function initScribbles(scope = document) {
   });
 }
 
-/* Images fade in once decoded, so nothing pops. */
+/* Images fade in once decoded, so nothing pops. A picture drawn into the page later (the globe's pins, a list that
+   arrives from the server) is caught too: load does not bubble, but it can be heard on its way down, so one listener
+   on the document sees every picture that finishes, whenever it was added. Before this, a face added after the page
+   started stayed invisible (Ahmad's pin on the globe, found 2026-12-10). */
+const fadeIn = (img) => img.classList.add('is-loaded');
+document.addEventListener('load', (e) => { const t = e.target; if (t instanceof HTMLImageElement && t.hasAttribute('data-fade')) fadeIn(t); }, true);
 export function initImages(scope = document) {
-  scope.querySelectorAll('img[data-fade]').forEach((img) => {
-    const done = () => img.classList.add('is-loaded');
-    if (img.complete) done(); else img.addEventListener('load', done, { once: true });
+  scope.querySelectorAll('img[data-fade]:not(.is-loaded)').forEach((img) => {
+    if (img.complete && img.naturalWidth) fadeIn(img); else img.addEventListener('load', () => fadeIn(img), { once: true });
   });
 }
 
@@ -310,36 +316,124 @@ const ENTER = {
   rise: { frames: [{ transform: 'translate3d(0, 108%, 0)' }, { transform: 'none' }], duration: 1050 },
   follow: { frames: [{ opacity: 0, transform: 'translate3d(0, 14px, 0)' }, { opacity: 1, transform: 'none' }], duration: 900, delay: 120 },
   wipe: { frames: [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], duration: 1200 },
+  /* the film opens like a shutter, from a slit across its middle */
   item: { frames: [{ opacity: 0, transform: 'translate3d(0, 22px, 0)' }, { opacity: 1, transform: 'none' }], duration: 900 }
 };
 /* `watch` is what the observer looks at. While a headline waits it sits wholly below its mask, and a picture waits
    clipped to nothing, so neither has any visible area to report: a tall headline would never rise. They are watched
    through the box that holds them, which never moves. */
+/* A page is covered while the loader plays, and while the hand-over's sheets still lie over it on arrival (html.wipe-in,
+   set before the first paint and dropped the moment the sheets start to lift). Covered, even the first view may wait
+   and then rise as the cover clears, with nothing seen to blink. Once the sheets are moving it is too late to hide
+   anything, so a page that got ready late simply stands there, as before. */
+const underCover = () => html.classList.contains('has-intro') || html.classList.contains('wipe-in');
 function enter(el, kind, delay = 0, watch = el) {
   el.classList.add('rv-wait');
   el.dataset.rv = kind;
-  whenVisible(watch, () => {
+  sheetsLifting().then(() => whenVisible(watch, () => {
     const k = ENTER[kind];
     el.classList.remove('rv-wait');
-    if (el.animate) el.animate(k.frames, { duration: k.duration, delay: (k.delay || 0) + delay, easing: EXPO, fill: 'backwards' });
-  }, { rootMargin: '0px 0px -8% 0px' });
+    if (el.animate && !html.classList.contains('motion-off')) el.animate(k.frames, { duration: k.duration, delay: (k.delay || 0) + delay, easing: EXPO, fill: 'backwards' });
+  }, { rootMargin: '0px 0px -8% 0px' }));
+}
+/* Every block that has no entrance of its own rises softly into place as it comes on screen, in reading order, so
+   nothing on a page simply appears: paragraphs, lists, tables, pictures, button rows, small headings, cards. It runs
+   after the signature moves, the headline rises and the entrances above have claimed their elements, and walks each
+   section from the outside in, taking the outermost block that holds nothing already animated. Blocks in view when
+   the page opens are left alone. */
+/* whole things rise as one: a card with its photo, a list item with its text, never the picture without its words */
+const FLOW = 'p, ul, ol, dl, table, figure, blockquote, pre, img, h2, h3, h4, li, .btn-row, .arrow-link, .btn, .empty, .chip-row, .segmented, .link, '
+  + '.card, .idcard, .person, .post, .vouch-card, .fit, .mcard, .gcard, .room-link, .netrow, .arow, .ntf, .thread, .msg, .sample, .prdoc, .passport, .extract, .site, .receipt, .letter, .walk__card, .factor, .plan, .pillar';
+/* forms never wait: a field someone tabs to is already there; a table's header row belongs to its table */
+const STILLED = 'form, thead, .mv, [data-move], [data-rv], .rv-wait, [data-inview], .rv-split, .display, .stk, [data-sticker], .scribble, .tape, .tapes, .seal, .acc__panel, [hidden], dialog, template, script, style, .sr-only, canvas, video, .gauge-wrap, [data-gauge-root], [data-noflow], [data-steps], [data-walk], [data-stamp-stage], [data-globe], [data-sim], [class*="hero"]';
+/* the reader turns Motion off part way down a page: every block still waiting is shown where it stands */
+window.addEventListener('motionchange', (e) => { if (e.detail && e.detail.off) document.querySelectorAll('.rv-wait').forEach((el) => el.classList.remove('rv-wait')); });
+/* ── The head of an inner page arrives in order ──────────────────
+   When a page comes in under cover (the loader, or the hand-over's sheets), its head does not simply stand there: the
+   headline rises word by word (src/js/wow.js), and the line under it, the buttons and whatever else the head holds
+   follow, each a beat after the last. The blocks are marked before the page asks for its data, while the cover is
+   still down, so nothing is ever seen to hide; a page opened directly, with no cover, keeps its head still as before.
+   The homepage's hero has its own choreography; forms, stickers, stamps and anything with a signature move keep
+   their own entrances. */
+const HEAD_STILLED = STILLED.replace(', [class*="hero"]', '');
+function initHead() {
+  if (reduced || !html.classList.contains('anim') || !underCover() || !('IntersectionObserver' in window)) return;
+  const head = document.querySelector('main [class*="hero"]');
+  if (!head || head.matches('.hero, [data-noflow]')) return;
+  const own = `${HEAD_STILLED}, ${MOVE_TARGETS}`;
+  const blocks = [];
+  const walk = (root) => {
+    for (const el of root.children) {
+      if (el.matches(own)) continue;
+      if (el.matches(FLOW) && !el.querySelector(own)) { blocks.push(el); continue; }
+      walk(el);
+    }
+  };
+  walk(head);
+  const waiting = blocks.filter((el) => el.getClientRects().length);
+  if (!waiting.length) return;
+  waiting.forEach((el) => { el.classList.add('rv-wait'); el.dataset.rv = 'item'; });
+  const k = ENTER.item;
+  Promise.all([introDone, sheetsLifting()]).then(() => {
+    const io = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).map((e) => e.target)
+        .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+        .forEach((el, n) => {
+          io.unobserve(el);
+          el.classList.remove('rv-wait');
+          /* the headline has a head start; each block follows the one before it */
+          if (el.animate && !html.classList.contains('motion-off')) el.animate(k.frames, { duration: k.duration, delay: 140 + Math.min(n, 6) * 90, easing: EXPO, fill: 'backwards' });
+        });
+    }, { rootMargin: '0px 0px -4% 0px' });
+    waiting.forEach((el) => io.observe(el));
+  });
+}
+export function initFlow(scope = document) {
+  if (reduced || !('IntersectionObserver' in window)) return;
+  const covered = underCover();
+  const fresh = (el) => covered || el.getBoundingClientRect().top > innerHeight * .92;
+  const blocks = [];
+  const walk = (root) => {
+    for (const el of root.children) {
+      if (el.matches(STILLED)) continue;
+      if (el.matches(FLOW) && !el.querySelector(STILLED)) { blocks.push(el); continue; }
+      walk(el);
+    }
+  };
+  scope.querySelectorAll('main > section, main > article, main > div > section').forEach((sec) => { if (!sec.matches(STILLED)) walk(sec); });
+  const waiting = blocks.filter((el) => fresh(el) && el.getClientRects().length);
+  waiting.forEach((el) => { el.classList.add('rv-wait'); el.dataset.rv = 'item'; });
+  if (!waiting.length) return;
+  const k = ENTER.item;
+  Promise.all([introDone, sheetsLifting()]).then(() => {
+    /* one watcher for the whole page: blocks that come on screen together (a row of cards, a list beside its heading,
+       a fast scroll) step in one after another in reading order, 70ms apart; a block arriving alone rises at once */
+    const io = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).map((e) => e.target)
+        .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+        .forEach((el, n) => {
+          io.unobserve(el);
+          el.classList.remove('rv-wait');
+          if (el.animate && !html.classList.contains('motion-off')) el.animate(k.frames, { duration: k.duration, delay: Math.min(n, 4) * 70, easing: EXPO, fill: 'backwards' });
+        });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    waiting.forEach((el) => io.observe(el));
+  });
 }
 export function initEntrances(scope = document) {
   if (reduced || !('IntersectionObserver' in window)) return;
-  const covered = html.classList.contains('has-intro');
+  const covered = underCover();
   const fresh = (el) => covered || el.getBoundingClientRect().top > innerHeight * .92;
+  /* headlines themselves rise word by word in src/js/wow.js; the paragraph under each follows them in */
   scope.querySelectorAll('main h2.display').forEach((h) => {
-    if (h.closest('.hero') || getComputedStyle(h).display !== 'block' || h.querySelector('.rv-in') || !fresh(h)) return;
-    const mask = document.createElement('span'), inner = document.createElement('span');
-    mask.className = 'rv-mask'; inner.className = 'rv-in';
-    while (h.firstChild) inner.appendChild(h.firstChild);
-    mask.appendChild(inner); h.appendChild(mask);
-    enter(inner, 'rise', 0, mask);
+    if (h.closest('.hero')) return;
     const next = h.nextElementSibling;
     if (next && next.matches('p') && fresh(next)) enter(next, 'follow');
   });
-  scope.querySelectorAll('main :is(.film__frame, .gcard__art)').forEach((el) => { if (fresh(el)) enter(el, 'wipe', 0, el.parentElement || el); });
-  scope.querySelectorAll('main :is(.bento, .guides__grid, .gmore__grid, .pcast-facts__list, .plans__grid)').forEach((grid) => {
+  scope.querySelectorAll('main .gcard__art').forEach((el) => { if (fresh(el)) enter(el, 'wipe', 0, el.parentElement || el); });
+  /* lists that have their own signature move in src/js/wow.js arrive that way instead */
+  scope.querySelectorAll('main :is(.bento, .guides__grid, .gmore__grid, .pcast-facts__list, .plans__grid, .register tbody, .ledger)').forEach((grid) => {
+    if (grid.matches(MOVE_TARGETS)) return;
     [...grid.children].forEach((el, i) => { if (fresh(el)) enter(el, 'item', (i % 3) * 80); });
   });
 }
@@ -393,6 +487,7 @@ export function initCTA(scope = document) {
 /* ── Boot ──────────────────────────────────────────────────────── */
 /* Build the page's data-driven DOM, then run its one choreographed moment, if it has one. */
 export async function boot(pageInit, heroInit) {
+  initHead(); // first, while an arriving page is still under its cover
   applySession().catch(() => {});
   try { if (typeof pageInit === 'function') await pageInit(); }
   catch (e) { console.error('[trulinq] page init failed', e); }
@@ -403,6 +498,8 @@ export async function boot(pageInit, heroInit) {
   initCTA();
   initReveal();
   initEntrances();
+  initWow({ reduced, shown: pageRevealed });
+  initFlow();
   html.classList.add('is-ready');
   if (typeof heroInit === 'function') {
     try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]); heroInit(); }

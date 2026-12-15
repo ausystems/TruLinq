@@ -117,7 +117,7 @@ export async function resetRequest(req: ApiRequest, ctx: Ctx): Promise<ApiRespon
   if (user) {
     const token = randomBytes(32).toString('base64url');
     await ctx.db.query('insert into password_resets (user_id, token_hash, expires_at) values ($1, $2, now() + interval \'1 hour\')', [user.id, hashToken(token)]);
-    const link = `${ctx.env.APP_ORIGIN.replace(/\/$/, '')}/auth/?reset=${token}`;
+    const link = `${ctx.env.APP_ORIGIN.replace(/\/$/, '')}/reset-password/?token=${token}`; // older links (/auth/?reset=) still work
     await sendEmail(ctx.env, { to: input.email, subject: 'Reset your Trulinq password', text: `Use this link within the hour to choose a new password:\n\n${link}\n\nIf you did not ask for this, ignore this email.` });
     await audit(ctx.db, { action: 'auth.reset_requested', subjectType: 'user', subjectId: user.id, ipHash: ctx.ipHash });
   }

@@ -1,20 +1,23 @@
 import '../../styles/main.css';
 import '../../styles/pages/verify.css';
-import { boot, busy, go, stamp, setInvalid, clearOnEdit, reduced } from '../main.js';
+import { boot, busy, stamp, setInvalid, clearOnEdit, applySession, reduced } from '../main.js';
 import { INDUSTRIES, loadSession } from '../data.js';
 import { api, ApiError } from '../api.js';
 import { href, esc, fmtDate } from '../ui.js';
 import { SITE } from '../../data/site.js';
 
-/* The application is kept in this tab's session storage while it is being written, so a reload or the detour to
-   create an account never loses it. It is cleared the moment the application is submitted. The ID document itself
-   is never stored; it stays in memory until it is uploaded. */
+/* The application is kept in this tab's session storage while it is being written, so a reload or a trip to the
+   sign-in page never loses it. It is cleared the moment the application is submitted. Two things are never stored:
+   the ID document, which stays in memory until it is uploaded, and the password of an account made here, whose field
+   has no name so collect() cannot pick it up. */
 const KEY = 'tq-verify';
 const blank = () => ({ step: 0, values: {}, idtype: 'Passport' });
 function readState() { try { const s = JSON.parse(sessionStorage.getItem(KEY) || 'null'); return s && typeof s === 'object' ? { ...blank(), ...s, values: { ...(s.values || {}) } } : blank(); } catch { return blank(); } }
 const state = readState();
 const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode: the form still works, it just won't survive a reload */ } };
 let fileObj = null;
+/* a signed-out applicant makes their account on the last step, with the application (set once the session is known) */
+let needsAccount = false;
 
 const $ = (s) => document.querySelector(s);
 const cards = [...document.querySelectorAll('[data-step]')];
@@ -75,9 +78,12 @@ function validate(i) {
 const firstIncomplete = () => [0, 1, 2].find((i) => RULES[i].some(([name, test]) => !test(state.values[name])));
 
 function paint(i) {
-  document.querySelectorAll('[data-step-item]').forEach((li, j) => { li.toggleAttribute('aria-current', j === i); li.classList.toggle('is-done', j < i); });
+  const items = [...document.querySelectorAll('[data-step-item]')];
+  items.forEach((li, j) => { li.toggleAttribute('aria-current', j === i); li.classList.toggle('is-done', j < i); });
   document.querySelectorAll('[data-arc]').forEach((a, j) => a.classList.toggle('is-done', j < i));
-  $('[data-step-num]').textContent = Math.min(i + 1, 4);
+  document.querySelectorAll('[data-bar]').forEach((b, j) => { b.classList.toggle('is-done', j < i); b.classList.toggle('is-now', j === i); });
+  document.querySelectorAll('[data-step-num]').forEach((n) => { n.textContent = Math.min(i + 1, 4); });
+  $('[data-step-name]').textContent = i >= 4 ? 'Submitted' : items[i].querySelector('b').textContent;
   $('[data-progress-text]').setAttribute('aria-label', i >= 4 ? 'Application submitted' : `Step ${i + 1} of 4`);
 }
 
@@ -88,12 +94,21 @@ function summary() {
     ['ID', [state.idtype, v.country].filter(Boolean).join(' · '), 1], ['Document', fileObj ? fileObj.name : '', 1],
     ['Business', v.business, 2], ['Registration', [v.registration, v.state].filter(Boolean).join(' · '), 2], ['Website', v.website || 'None', 2], ['Industry', v.industry, 2], ['Your role', v.role, 2]
   ];
-  $('[data-summary]').innerHTML = rows.map(([k, val, s]) => `<li class="ledger__row"><span>${k}</span><i></i><b>${val ? esc(val) : `<span class="is-missing">${k === 'Document' ? 'Not attached' : 'Missing'}</span>`}<button type="button" class="dossier__edit" data-goto="${s}" aria-label="Edit ${k.toLowerCase()}">Edit</button></b></li>`).join('');
+  $('[data-summary]').innerHTML = rows.map(([k, val, s]) => `<li class="ledger__row"><span>${k}</span><i></i><b>${val ? esc(val) : `<span class="is-missing">${k === 'Document' ? 'Not attached' : 'Missing'}</span>`}${k === 'Document' && !val
+    /* the ID isn't kept through a reload, so it can be attached again right here */
+    ? '<button type="button" class="btn btn--tint btn--sm dossier__attach" data-attach><span>Attach your ID</span></button>'
+    : `<button type="button" class="dossier__edit" data-goto="${s}" aria-label="Edit ${k.toLowerCase()}">Edit</button>`}</b></li>`).join('');
 }
 
-let current = 0;
+let current = 0, arriving = 0;
 function show(i, { focus = true } = {}) {
-  cards.forEach((c) => (c.hidden = c.dataset.step !== String(i)));
+  const back = typeof i === 'number' && typeof current === 'number' && i < current;
+  cards.forEach((c) => { c.hidden = c.dataset.step !== String(i); c.classList.remove('is-arriving'); });
+  /* the step comes in from the side it lies on (the CSS only moves it when motion is welcome) */
+  if (focus && i !== current) {
+    const c = card(i); c.style.setProperty('--dir', back ? -1 : 1); void c.offsetWidth; c.classList.add('is-arriving');
+    clearTimeout(arriving); arriving = setTimeout(() => c.classList.remove('is-arriving'), 1000); /* so a row shown later (an error) doesn't replay it */
+  }
   current = i;
   if (typeof i === 'number') { state.step = i; save(); }
   if (i === 3) summary();
@@ -116,22 +131,51 @@ async function checkCode(input, { focus = true } = {}) {
   }
 }
 
+/* The account fields, shown only to a signed-out applicant. Returns the first field that needs fixing, if any. */
+function accountBlock() { const b = $('[data-account]'); if (b) b.hidden = !needsAccount; }
+function checkAccount() {
+  if (!needsAccount) return null;
+  const em = $('#v-email'), pw = $('#v-pass');
+  const badE = !em.value.trim() || !em.validity.valid, badP = pw.value.length < 10;
+  setInvalid(em, badE, 'Enter a working email address.'); setInvalid(pw, badP, 'Use at least 10 characters.');
+  return badE ? em : badP ? pw : null;
+}
+
 async function submit(btn) {
   const error = $('[data-submit-error]');
   error.hidden = true;
   collect(3);
-  if (!validate(3)) return;
+  const badAccount = checkAccount(), termsOK = validate(3);
+  if (badAccount) { badAccount.focus(); return; }
+  if (!termsOK) return;
   const gap = firstIncomplete();
   if (gap !== undefined) { show(gap); validate(gap); return; }
   const v = state.values;
   busy(btn, true);
   const session = await loadSession(true);
   if (!session.user) {
-    busy(btn, false);
-    if (session.offline) { error.textContent = `Applications can’t be sent right now because accounts can’t be reached. Everything you entered is saved in this tab; try again in a moment or write to ${SITE.email.support}.`; error.hidden = false; return; }
-    /* an account is needed first; the application waits in this tab and picks up where it left off */
-    go(href(`/auth/?mode=signup&next=${encodeURIComponent(href('/verify/'))}&ref=${encodeURIComponent(normalize(v.code))}`));
-    return;
+    if (session.offline) { busy(btn, false); error.textContent = `Applications can’t be sent right now because accounts can’t be reached. Everything you entered is saved in this tab; try again in a moment or write to ${SITE.email.support}.`; error.hidden = false; return; }
+    /* The account is made here, from what the application already holds (the name on the ID, the invitation code),
+       so there is no detour and the ID document is not lost on the way. The terms box above is the consent. */
+    if (!needsAccount) { needsAccount = true; accountBlock(); }
+    const em = $('#v-email'), pw = $('#v-pass');
+    const bad = checkAccount();
+    if (bad) { busy(btn, false); bad.focus(); return; }
+    try {
+      await api.post('/auth/signup', { name: `${v.first.trim()} ${v.last.trim()}`.slice(0, 80), email: em.value.trim(), password: pw.value, code: normalize(v.code), agree: true });
+    } catch (e) {
+      busy(btn, false);
+      if (e instanceof ApiError && e.code === 'email_taken') { setInvalid(em, true, 'An account already uses this email. Sign in with the link below; your answers stay in this tab.'); em.focus(); return; }
+      if (e instanceof ApiError && (e.code === 'invalid_code' || e.code === 'code_required')) { const code = $('#v-code'); show(0); setInvalid(code, true, 'That invitation code isn’t valid. Check it with the member who gave it to you.'); code.focus(); return; }
+      const badPass = e instanceof ApiError && e.field('password'), badMail = e instanceof ApiError && e.field('email');
+      if (badMail) { setInvalid(em, true, badMail); em.focus(); return; }
+      if (badPass) { setInvalid(pw, true, badPass); pw.focus(); return; }
+      error.textContent = e instanceof ApiError && e.status !== 0 && e.status !== 503 ? e.message : 'Your account couldn’t be created right now. Everything you entered is still here; try again in a moment.';
+      error.hidden = false; return;
+    }
+    /* signed in from here on: a second try (if the next step fails) skips this part */
+    pw.value = ''; needsAccount = false; accountBlock();
+    await loadSession(true); applySession();
   }
   const payload = {
     identity: { first: v.first.trim(), last: v.last.trim(), dob: v.dob, country: v.country, idType: state.idtype },
@@ -179,6 +223,7 @@ function wire() {
     drop.classList.add('has-file');
     name.textContent = `${f.name} · ${Math.max(1, Math.round(f.size / 1024))} KB`;
     setInvalid(file, false);
+    if (current === 3) summary();
   };
   file.addEventListener('change', () => setFile(file.files[0]));
   ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('is-over'); }));
@@ -202,12 +247,17 @@ function wire() {
     const back = c.querySelector('[data-back]');
     if (back) back.addEventListener('click', () => { collect(i); show(i - 1); });
   });
-  $('[data-stage]').addEventListener('click', (e) => { const b = e.target.closest('[data-goto]'); if (b) show(+b.dataset.goto); });
+  $('[data-stage]').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-goto]'); if (b) { show(+b.dataset.goto); return; }
+    /* "Attach your ID" on the review step opens the same file picker as step two */
+    if (e.target.closest('[data-attach]')) file.click();
+  });
 }
 
 boot(async () => {
   wire(); restore();
   const session = await loadSession();
+  needsAccount = !session.user; accountBlock();
   const m = session.member;
   if (m && (m.status === 'verified' || m.status === 'pending')) {
     const note = document.createElement('p');

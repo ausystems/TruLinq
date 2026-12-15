@@ -10,17 +10,18 @@ afterAll(async () => { await h.db.close(); });
 describe('migrations and seed', () => {
   it('applies the schema and seeds the roster with codes', async () => {
     const { rows } = await h.db.query<{ n: string }>('select count(*)::text as n from members');
-    expect(Number(rows[0]!.n)).toBe(11);
+    expect(Number(rows[0]!.n)).toBe(12);
     const tyler = (await h.db.query<{ id: string; referral_code: string; verification_status: string }>(`select id, referral_code, verification_status from members where slug = 'tyler-shirakawa'`)).rows[0]!;
     expect(tyler.referral_code).toBe(TYLER_CODE);
     expect(tyler.verification_status).toBe('verified');
     expect(tyler.id).toBe('0542e68e-ae26-4a7e-ae34-252ae5e022ed');
     /* the roster is exactly the members on the live product plus Ahmad Khalid: nobody else is seeded */
     const everyone = (await h.db.query<{ slug: string }>('select slug from members order by slug')).rows.map((r) => r.slug);
-    expect(everyone).toEqual(['ahmad-khalid', 'chelsea-pferschy', 'david', 'makalea-medeiros', 'maverick-kang-jr', 'michael-onwumere', 'noah-duran', 'omai-kofi', 'palani-maharaj', 'preston-sinenci-jr', 'tyler-shirakawa']);
+    expect(everyone).toEqual(['ahmad-khalid', 'anthony-cohen', 'chelsea-pferschy', 'david', 'makalea-medeiros', 'maverick-kang-jr', 'michael-onwumere', 'noah-duran', 'omai-kofi', 'palani-maharaj', 'preston-sinenci-jr', 'tyler-shirakawa']);
     /* the roster's later additions arrive through forward migrations, and agree with the roster file */
-    const later = (await h.db.query<{ slug: string; photo: string | null; total: number; profile: number }>(`select m.slug, m.photo, s.total, s.profile from members m join member_scores s on s.member_id = m.id where m.slug in ('noah-duran', 'ahmad-khalid') order by m.slug`)).rows;
-    expect(later).toEqual([{ slug: 'ahmad-khalid', photo: '/portraits/ahmad-khalid', total: 740, profile: 20 }, { slug: 'noah-duran', photo: null, total: 564, profile: 3 }]);
+    const later = (await h.db.query<{ slug: string; photo: string | null; total: number; profile: number }>(`select m.slug, m.photo, s.total, s.profile from members m join member_scores s on s.member_id = m.id where m.slug in ('noah-duran', 'ahmad-khalid', 'anthony-cohen', 'tyler-shirakawa') order by m.slug`)).rows;
+    expect(later).toEqual([{ slug: 'ahmad-khalid', photo: '/portraits/ahmad-khalid', total: 740, profile: 20 }, { slug: 'anthony-cohen', photo: '/portraits/anthony-cohen', total: 619, profile: 13 },
+      { slug: 'noah-duran', photo: '/portraits/noah-duran', total: 619, profile: 13 }, { slug: 'tyler-shirakawa', photo: '/portraits/tyler-shirakawa', total: 746, profile: 20 }]);
     const health = await h.call('GET', '/health');
     expect(health.body.ok).toBe(true);
     expect(health.body.migrations.pending).toEqual([]);
@@ -182,7 +183,7 @@ describe('authorization', () => {
     }
     const after = await h.call('GET', '/me', { cookie: a });
     expect(after.body.member.status).toBe('unverified');
-    expect(after.body.member.factors[0]).toBe(0);
+    expect(after.body.member.factors[0]).toBe(4); // the live product's points with no application on file, never the verified 45
     expect(after.body.member.referralCode).toBe(ok.body.member.referralCode);
   });
   it('keeps admin-only actions away from members', async () => {
@@ -242,7 +243,7 @@ describe('verification and score', () => {
     const review = await h.call('POST', `/admin/verification/${req.id}/decision`, { cookie: admin, body: { decision: 'in_review' } });
     expect(review.status).toBe(200);
     const before = await h.call('GET', '/me', { cookie: a });
-    expect(before.body.member.factors[0]).toBe(0);
+    expect(before.body.member.factors[0]).toBe(12); // the live product's points for an application in review
     const approve = await h.call('POST', `/admin/verification/${req.id}/decision`, { cookie: admin, body: { decision: 'approve', websiteVerified: true, note: 'Registry matched.' } });
     expect(approve.status).toBe(200);
     expect(approve.body.member.status).toBe('verified');
@@ -257,10 +258,31 @@ describe('verification and score', () => {
     const events = await h.call('GET', `/admin/audit?subjectType=verification_request&subjectId=${req.id}`, { cookie: admin });
     expect(events.body.events.map((e: { action: string }) => e.action)).toEqual(expect.arrayContaining(['verification.submitted', 'verification.in_review', 'verification.approve']));
   });
+  it('grades exactly as the live product does, on the server and in the browser', async () => {
+    const { gradeOf } = await import('../server/lib/score.ts');
+    // @ts-expect-error the browser modules are plain JavaScript without type declarations
+    const { gradeOf: gradeOfUi } = await import('../src/js/ui.js') as { gradeOf: (s: number) => { grade: string; band: string } };
+    const cases: Array<[number, string, string]> = [
+      [850, 'AAA', 'Exceptional'], [795, 'AAA', 'Exceptional'], [790, 'AA', 'Excellent'], [746, 'AA', 'Excellent'], [729, 'AA', 'Excellent'],
+      [724, 'A', 'Strong'], [658, 'A', 'Strong'], [652, 'B', 'Fair'], [614, 'B', 'Fair'], [575, 'B', 'Fair'], [570, 'C', 'Limited'],
+      [564, 'C', 'Limited'], [476, 'C', 'Limited'], [471, 'D', 'Unestablished'], [394, 'D', 'Unestablished'], [300, 'D', 'Unestablished']
+    ];
+    for (const [score, grade, band] of cases) {
+      expect(gradeOf(score), `server ${score}`).toEqual({ grade, band });
+      expect(gradeOfUi(score), `browser ${score}`).toEqual({ grade, band });
+    }
+  });
+
   it('computes factors deterministically from trusted fields', () => {
     const f = computeFactors({ verification_status: 'verified', verified_on: '2026-01-01', joined_on: '2025-12-01', photo: null, bio: 'b', industry: 'Technology', city: 'Hilo', website: 'x.example', website_verified: false, founded: 2020, offers: 'o', looking: 'l' }, new Date('2026-09-27T00:00:00Z'));
-    expect(f).toEqual({ identity: 45, profile: 18, web: 10, history: 3, standing: 9 });
-    expect(totalOf(f)).toBe(768);
+    /* two of the eight details count (a one-letter bio does not); 9.8 months on Trulinq of 24; 8.8 months stamped of 12 */
+    expect(f).toEqual({ identity: 45, profile: 5, web: 10, history: 4, standing: 7 });
+    expect(totalOf(f)).toBe(691);
+    const full = computeFactors({ verification_status: 'verified', verified_on: '2025-01-01', joined_on: '2024-01-01', name: 'Ann Lee', company: 'Lee Co', role: 'Owner', country: 'United States', photo: '/p/a', bio: 'Real bio', industry: 'Retail', city: 'Hilo', website: 'lee.example', website_verified: true }, new Date('2026-09-27T00:00:00Z'));
+    expect(full).toEqual({ identity: 45, profile: 20, web: 15, history: 10, standing: 10 });
+    expect(totalOf(full)).toBe(850);
+    const fresh = (status: string) => computeFactors({ verification_status: status, verified_on: null, joined_on: '2026-09-27', photo: null, bio: '', industry: '', city: '', website: '', website_verified: false }, new Date('2026-09-27T00:00:00Z')).identity;
+    expect([fresh('pending'), fresh('unverified'), fresh('revoked')]).toEqual([12, 4, 0]);
     /* the live product's own numbers: Tyler, 26 days on Trulinq with the stamp → history 0, standing 1 */
     const t = computeFactors({ verification_status: 'verified', verified_on: '2026-09-01', joined_on: '2026-09-01', photo: 'x', bio: 'b', industry: 'Marketing', city: 'Hilo', website: 'trulinqid.com', website_verified: true, founded: 2020, offers: 'o', looking: 'l' }, new Date('2026-09-27T05:00:00Z'));
     expect([t.history, t.standing]).toEqual([0, 1]);
@@ -298,7 +320,7 @@ describe('public data', () => {
     expect(r.body.posts.length).toBe(0);
     expect(r.body.member).not.toHaveProperty('email');
     expect(r.body.member).not.toHaveProperty('referralCode');
-    expect(r.body.member.photo).toBeNull();
+    expect(r.body.member.photo).toBe('/portraits/tyler-shirakawa'); // published 10 December 2026, with the live homepage's photo
     const chelsea = await h.call('GET', '/members/chelsea-pferschy');
     expect([chelsea.body.member.score, chelsea.body.member.grade, chelsea.body.member.band]).toEqual([652, 'B', 'Fair']);
   });

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <!--@include(partials/head.html)-->
+  <title>Set a new password · Trulinq</title>
+  <meta name="description" content="Choose a new password for your Trulinq verified entrepreneur account, or ask for a reset link to be emailed to you.">
+  <meta name="robots" content="noindex">
+  <script type="module" src="/src/js/pages/reset-password.js"></script>
+</head>
+<body>
+  <!--@include(partials/nav.html)-->
+  <main id="main" class="page">
+    <div class="auth">
+      <section class="auth__main panel panel--ice" aria-label="Your password">
+        <div class="auth__main-inner">
+          <span class="stk auth__av" data-sticker aria-hidden="true" style="--r:-4deg;--sd:500ms"><img src="/stickers/av-head.webp" width="297" height="321" alt="" decoding="async"><span class="bubble" style="--brx:78%;--by:6%;--br:-5deg;--tail-x:82%">Happens to everyone.</span></span>
+
+          <!-- with a token from the email: choose the new password -->
+          <form class="auth__card card" data-form="set" novalidate aria-labelledby="set-title" hidden>
+            <div class="auth__head">
+              <h1 id="set-title" class="display">Set a new password</h1>
+              <p class="auth__lead">Choose a password of 10 or more characters. You’ll be signed in as soon as it’s saved.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="rp-pass">New password</label>
+              <div class="pass"><input class="input" id="rp-pass" name="password" type="password" autocomplete="new-password" minlength="10" required><button type="button" class="pass__show" data-reveal><span data-reveal-word>Show</span></button></div>
+              <p class="field__err">Use at least 10 characters.</p>
+            </div>
+            <p class="form-error" data-error="set" role="alert" hidden></p>
+            <button type="submit" class="btn btn--primary btn--block btn--lg"><span>Update password</span></button>
+            <p class="auth__alt"><a class="link" href="/auth/">Back to sign in</a></p>
+          </form>
+
+          <!-- without one: ask for the link -->
+          <form class="auth__card card" data-form="ask" novalidate aria-labelledby="ask-title">
+            <div class="auth__head">
+              <h1 id="ask-title" class="display">Reset your password</h1>
+              <p class="auth__lead">Enter the email on your account and we’ll send a link to set a new password. The link works once, for an hour.</p>
+            </div>
+            <div class="field"><label class="field__label" for="rp-email">Email</label><input class="input" id="rp-email" name="email" type="email" autocomplete="username" placeholder="you@yourbusiness.com" required><p class="field__err">Enter the email on your account.</p></div>
+            <p class="form-note" data-sent role="status" hidden></p>
+            <p class="form-error" data-error="ask" role="alert" hidden></p>
+            <button type="submit" class="btn btn--primary btn--block btn--lg"><span>Send reset link</span></button>
+            <p class="auth__alt"><a class="link" href="/auth/">Back to sign in</a></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- what happens to a password here: each line is how the backend actually behaves (server/routes/auth.ts) -->
+      <section class="auth__side panel panel--navy rp-side" aria-labelledby="rp-side-title">
+        <div class="auth__side-inner rp-side__inner">
+          <h2 id="rp-side-title" class="rp-side__title">How your password is kept.</h2>
+          <ul class="rp-side__list">
+            <li><b>Never stored as written.</b><span>Only a one-way hash is kept, so no one at Trulinq can read it.</span></li>
+            <li><b>Links that expire.</b><span>A reset link works once and lapses after an hour.</span></li>
+            <li><b>Signed out everywhere else.</b><span>Setting a new password ends every other session on your account.</span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+  <!--@include(partials/footer.html)-->
+</body>
+</html>

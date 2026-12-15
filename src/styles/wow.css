@@ -1,0 +1,291 @@
+/* The shared motion layer's styles (src/js/wow.js): "pressed in ink".
+   Start states live here under html.anim, which partials/head.html sets before the first paint when motion is welcome,
+   so nothing flashes; wow.js only adds classes. Every hidden start state also has a safety timer, so text can never stay
+   hidden if a script fails. With reduced motion html.anim is never set and everything is simply in place. */
+@layer components {
+  :root {
+    --ease-x: cubic-bezier(.22, 1, .36, 1);       /* entrances and hover movement (Grail, Sweet Tape) */
+    --ease-pop: cubic-bezier(.34, 1.56, .64, 1);  /* sticker and button pops, a small overshoot */
+    --ease-io: cubic-bezier(.65, 0, .35, 1);      /* wipes and panel slides */
+    --ink-navy: #071A45;                          /* the passport navy, the same in both themes */
+  }
+
+  /* ── Headlines: words behind masks, a line at a time; blue words fill with ink as they land ───────────────── */
+  html.anim main .display:not(.hero__title):not([data-nosplit]):not(.rv-split),
+  html.anim [data-rise]:not(.rv-split) { visibility: hidden; animation: rv-safety 0s linear 2.6s forwards; }
+  @keyframes rv-safety { to { visibility: visible; } }
+  .rv-split .w { display: inline-block; }
+  html.anim .rv-split .w { clip-path: inset(-.6em -.3em -.24em -.3em); }
+  html.anim .rv-split .wi { display: inline-block; transform: translate3d(0, 118%, 0); }
+  html.anim .rv-split.is-in .wi { transform: none; transition: transform .78s var(--ease-x) var(--d, 0ms); }
+
+  /* ── Numbers count up with steady digits ───────────────────────────────────────────────────────────────────── */
+  [data-countup] { font-variant-numeric: tabular-nums; }
+
+
+  /* ── The Motion switch: the same words-and-rule switch as Light and Dark ─────────────────────────────────── */
+  .motion-switch { display: inline-flex; align-items: center; gap: 4px; }
+  :root:not(.motion-off) .motion__on, :root.motion-off .motion__off { color: var(--fg); }
+  :root:not(.motion-off) .motion__on::after, :root.motion-off .motion__off::after { opacity: 1; }
+  @media (hover: hover) { :root:not(.motion-off) .motion:hover .motion__off, :root.motion-off .motion:hover .motion__on { color: var(--fg-soft); } }
+  @media (prefers-reduced-motion: reduce) { .motion-switch { display: none !important; } }
+
+  /* ── Stickers: the avatar and his props, die-cut, landing with an overshoot and then floating ─────────────── */
+  .stk { position: relative; display: block; width: var(--sw, 220px); rotate: var(--r, 0deg); -webkit-tap-highlight-color: transparent; }
+  .stk > img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 12px 14px rgba(4, 16, 46, .2)); }
+  html.anim .stk[data-sticker] > img { opacity: 0; scale: 1.28; rotate: -14deg; animation: stk-safety 0s linear 3s forwards; }
+  html.anim .stk.is-in > img { opacity: 1; scale: 1; rotate: 0deg; animation: stk-land .62s var(--ease-pop) var(--sd, 0ms) both, stk-bob 3.6s ease-in-out calc(var(--sd, 0ms) + .62s) infinite; }
+  html.anim .stk.is-in.is-poked > img { animation: stk-poke .62s var(--ease-pop), stk-bob 3.6s ease-in-out .62s infinite; }
+  @keyframes stk-safety { to { opacity: 1; scale: 1; rotate: 0deg; } }
+  @keyframes stk-land { from { opacity: 0; scale: 1.28; rotate: -14deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+  @keyframes stk-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+  @keyframes stk-poke { 30% { rotate: -9deg; scale: 1.08; } 62% { rotate: 6deg; scale: .98; } }
+
+  /* speech bubbles: white paper, navy ink, a flat offset shadow like a printed sticker; they pop after the landing */
+  .bubble { position: absolute; z-index: 2; left: var(--bx, auto); right: var(--brx, auto); top: var(--by, auto); bottom: var(--bby, auto); padding: .5em .85em .56em; border: 2.5px solid #0A1633; border-radius: 16px; background: var(--gold); color: #0A1633; box-shadow: 0 4px 0 #0A1633; font: 600 clamp(.875rem, .78rem + .38vw, 1.125rem)/1.15 var(--f-sans); letter-spacing: -.02em; white-space: nowrap; rotate: var(--br, -4deg); pointer-events: none; }
+  /* On the smallest phones (under 360px) there is no free corner left beside a sticker, so the guide stays quiet there. */
+  @media (max-width: 359px) { .stk .bubble { display: none; } }
+  .bubble::after { content: ""; position: absolute; left: var(--tail-x, 22%); bottom: -9px; width: 14px; height: 14px; background: var(--gold); border-right: 2.5px solid #0A1633; border-bottom: 2.5px solid #0A1633; rotate: 45deg; }
+  .bubble--up::after { bottom: auto; top: -9px; rotate: -135deg; }
+  .bubble--left::after { left: -9px; top: calc(50% - 7px); bottom: auto; rotate: 135deg; }
+  /* on a gold field the guide speaks on white paper, so the bubble never melts into the foil */
+  :is(.panel--gold, [data-tone="gold"]) .bubble, :is(.panel--gold, [data-tone="gold"]) .bubble::after { background: #FFFFFF; }
+  html.anim .stk[data-sticker]:not(.is-in) .bubble { opacity: 0; scale: .4; }
+  html.anim .stk.is-in .bubble { animation: bub-pop .52s var(--ease-pop) calc(var(--sd, 0ms) + .48s) both; }
+  @keyframes bub-pop { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+
+  /* ── Tape banners: a stamped tape across a seam, a second in navy crossing behind it ───────────────────────── */
+  .tapes { position: relative; z-index: 6; height: 0; overflow-x: clip; overflow-y: visible; pointer-events: none; }
+  .tape { position: absolute; left: -6vw; right: -6vw; top: 0; translate: 0 -50%; rotate: var(--tr, -2.2deg); display: flex; align-items: center; height: clamp(46px, 4.4vw, 70px); overflow: clip; background: var(--blue-desk, #1766E6); color: #FFFFFF; pointer-events: auto; box-shadow: 0 14px 28px -18px rgba(4, 16, 46, .55); }
+  .tape::before, .tape::after { content: ""; position: absolute; left: 0; right: 0; border-top: 2px dashed rgba(255, 255, 255, .42); }
+  .tape::before { top: 6px; } .tape::after { bottom: 6px; }
+  .tape--deep { --tr: 1.6deg; background: var(--gold); color: #0A1633; z-index: -1; }
+  .tape--deep::before, .tape--deep::after { border-top-color: rgba(10, 22, 51, .32); }
+  .tape__track { display: flex; flex: none; }
+  .tape__run { display: flex; flex: none; align-items: center; gap: clamp(16px, 1.8vw, 30px); padding-right: clamp(16px, 1.8vw, 30px); animation: tape-run var(--tt, 46s) linear infinite; }
+  .tape--deep .tape__run { animation-direction: reverse; --tt: 58s; }
+  .tape__item { font: 600 clamp(.95rem, .72rem + .85vw, 1.5rem)/1 var(--f-sans); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  .tape__sep { flex: none; font: 400 clamp(1.1rem, .8rem + 1vw, 1.75rem)/1 var(--f-sans); opacity: .6; }
+  @keyframes tape-run { to { translate: -100% 0; } }
+  @media (hover: hover) { .tape:hover .tape__run { animation-play-state: paused; } }
+  html:not(.anim) .tape__run { animation: none; }
+
+  /* ── The hand-over between pages: a navy sheet with the seal ───────────────────────────────────────────────── */
+  /* ── The hand-over: the desk's three sheets (ice, cream, navy) slide up one after another, the navy one names the
+     page you are going to as the seal is pressed and the guide pops up with the stamp; on arrival they lift away in
+     the opposite order. Transform and opacity only, so it costs no layout. ── */
+  .wipe { position: fixed; inset: 0; z-index: 900; overflow: hidden; pointer-events: none; }
+  .wipe__sheet { position: absolute; inset: 0; translate: 0 104%; rotate: 2.5deg; transform-origin: 0 100%; }
+  .wipe__sheet--ice { background: var(--ice); }
+  .wipe__sheet--cream { background: var(--cream); }
+  /* the navy sheet keeps its card and the guide inside its edges: the guide rises from behind the bottom edge and is
+     carried away with the sheet, never left hanging over the page */
+  .wipe__sheet--navy { display: grid; place-items: center; overflow: hidden; background: var(--ink-navy); color: #F3F7FC; }
+  .wipe__card { display: grid; justify-items: center; gap: clamp(12px, 1.4vw, 20px); max-width: 100%; padding: 0 var(--gutter); text-align: center; }
+  .wipe__seal { --seal-size: clamp(80px, 8.4vw, 124px); opacity: 0; scale: 1.7; rotate: -24deg; }
+  .wipe__mask { display: block; max-width: 92vw; overflow: clip; padding: .04em .12em .16em; }
+  .wipe__name { display: block; font-size: clamp(2.5rem, 1.1rem + 5.2vw, 6.25rem); font-weight: 600; letter-spacing: -.045em; line-height: 1; text-wrap: balance; translate: 0 112%; }
+  .wipe__path { max-width: min(80vw, 640px); overflow: hidden; font-family: var(--f-mono); font-size: .8125rem; letter-spacing: .02em; color: rgba(243, 247, 252, .72); text-overflow: ellipsis; white-space: nowrap; opacity: 0; translate: 0 8px; }
+  .wipe__path:empty { display: none; }
+  .wipe__guide { position: absolute; right: clamp(12px, 6vw, 120px); bottom: -6px; width: clamp(112px, 12vw, 190px); height: auto; translate: 0 112%; rotate: -5deg; }
+  .wipe__guide:not([src]) { display: none; }
+
+  /* leaving */
+  html.is-leaving .wipe { pointer-events: auto; }
+  html.is-leaving .wipe__sheet { translate: 0 0; rotate: 0deg; transition: translate .46s var(--ease-x), rotate .52s var(--ease-x); }
+  html.is-leaving .wipe__sheet--cream { transition-delay: .06s; }
+  html.is-leaving .wipe__sheet--navy { transition-delay: .12s; }
+  html.is-leaving .wipe__seal { opacity: 1; scale: 1; rotate: 0deg; transition: opacity .12s linear .28s, scale .38s var(--ease-pop) .28s, rotate .38s var(--ease-pop) .28s; }
+  html.is-leaving .wipe__name { translate: 0 0; transition: translate .5s var(--ease-x) .32s; }
+  html.is-leaving .wipe__path { opacity: 1; translate: 0 0; transition: opacity .3s linear .4s, translate .4s var(--ease-x) .4s; }
+  html.is-leaving .wipe__guide { translate: 0 0; transition: translate .42s var(--ease-pop) .3s; }
+
+  /* arriving: everything is in place from the first paint, then lifts */
+  html.wipe-in .wipe__sheet { translate: 0 0; rotate: 0deg; animation: wipe-safety 0s linear 3s forwards; }
+  html.wipe-in .wipe__seal { opacity: 1; scale: 1; rotate: 0deg; }
+  html.wipe-in .wipe__name { translate: 0 0; }
+  html.wipe-in .wipe__path { opacity: 1; translate: 0 0; }
+  html.wipe-in .wipe__guide { translate: 0 0; }
+  /* while lifting, the card's pieces hold where they landed and the card itself fades up and away */
+  html.wipe-out .wipe__seal { opacity: 1; scale: 1; rotate: 0deg; }
+  html.wipe-out .wipe__name { translate: 0 0; }
+  html.wipe-out .wipe__path { opacity: 1; translate: 0 0; }
+  html.wipe-out .wipe__card { opacity: 0; translate: 0 -36px; transition: opacity .26s linear, translate .5s var(--ease-io); }
+  html.wipe-out .wipe__guide { translate: 0 0; }
+  html.wipe-out .wipe__sheet { translate: 0 -104%; rotate: -1.5deg; transition: translate .72s var(--ease-io) .1s, rotate .72s var(--ease-io) .1s; }
+  html.wipe-out .wipe__sheet--cream { transition-delay: .2s; }
+  html.wipe-out .wipe__sheet--ice { transition-delay: .3s; }
+  @keyframes wipe-safety { to { translate: 0 -104%; } }
+
+  /* ── The menu: a full-screen navy sheet, its links rising one after another ───────────────────────────────── */
+  .menu__sheet { background: var(--ink-navy); }
+  .menu__sheet .menu__close { background: rgba(127, 203, 255, .16); color: #FFFFFF; }
+  .menu__sheet .menu__close:hover { background: rgba(127, 203, 255, .26); }
+  .menu__links a { font-size: clamp(2rem, 1.1rem + 3.6vw, 3.25rem); }
+  html.anim .menu__links a, html.anim .menu__foot .btn, html.anim .menu__prefs { opacity: 0; translate: 0 26px; }
+  html.anim .menu.is-open .menu__links a, html.anim .menu.is-open .menu__foot .btn, html.anim .menu.is-open .menu__prefs { opacity: 1; translate: 0 0; transition: opacity .5s var(--ease-x) calc(110ms + var(--i, 0) * 42ms), translate .72s var(--ease-x) calc(110ms + var(--i, 0) * 42ms); }
+  .menu__head { position: relative; }
+  .menu__av { position: absolute; right: calc(clamp(16px, 4vw, 28px) + 84px); bottom: -14px; --sw: clamp(62px, 17vw, 84px); --r: 6deg; pointer-events: none; }
+  html.anim .menu:not(.is-open) .menu__av > img { opacity: 0; scale: .6; rotate: -16deg; }
+  html.anim .menu.is-open .menu__av > img { opacity: 1; scale: 1; rotate: 0deg; transition: opacity .3s .38s, scale .6s var(--ease-pop) .38s, rotate .6s var(--ease-pop) .38s; }
+  @media (max-height: 640px) { .menu__av { display: none; } }
+
+  /* ── The closing call on every page: the seal comes down, presses, and its ink rings spread across the blue ──── */
+  .cta__ring { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); border: 1.5px solid rgba(255, 255, 255, .5); border-radius: 50%; translate: -50% -50%; scale: var(--rs); opacity: var(--ro); pointer-events: none; }
+  .cta__ring:nth-child(1) { --rs: 1.16; --ro: .5; --k: 0; }
+  .cta__ring:nth-child(2) { --rs: 1.4; --ro: .24; --k: 1; }
+  .cta__ring:nth-child(3) { --rs: 1.66; --ro: .1; --k: 2; }
+  html.anim .cta:not(.is-in) .cta__seal .seal { opacity: 0; scale: 1.45; rotate: -26deg; }
+  html.anim .cta:not(.is-in) .cta__ring { opacity: 0; scale: .9; }
+  html.anim .cta.is-in .cta__seal .seal { animation: cta-press .82s var(--ease-x) both; }
+  html.anim .cta.is-in .cta__ring { animation: cta-ring 1.7s cubic-bezier(.2, .7, .2, 1) calc(.44s + var(--k) * .15s) both; }
+  @keyframes cta-press { 0% { opacity: 0; scale: 1.45; rotate: -26deg; } 55% { opacity: 1; scale: .94; rotate: 0deg; } 100% { opacity: 1; scale: 1; rotate: 0deg; } }
+  @keyframes cta-ring { 0% { opacity: .95; scale: .94; } 100% { opacity: var(--ro); scale: var(--rs); } }
+  .cta__av { position: absolute; z-index: 2; right: clamp(180px, 25vw, 410px); bottom: clamp(22px, 4vw, 70px); --sw: clamp(150px, 14vw, 232px); }
+  @media (min-width: 901px) and (max-width: 1180px) { .cta__av { --sw: 128px; right: 23vw; bottom: 18px; } .cta__av .bubble { display: none; } }
+  @media (max-width: 900px) { .cta__av { right: auto; left: var(--gutter); bottom: 14px; --sw: clamp(112px, 30vw, 150px); } }
+
+  /* ── The footer signs off: the wordmark set across the full width rises letter by letter, the avatar peeks over
+        it and the seal is pressed on its corner ──────────────────────────────────────────────────────────────── */
+  .footer__giant { position: relative; margin: clamp(40px, 6vw, 96px) 0 clamp(14px, 2vw, 28px); }
+  .footer__word { display: block; width: 100%; height: auto; overflow: hidden; fill: var(--blue-ink); }
+  .footer__word use { transform-box: fill-box; transition: transform 1s var(--ease-x) calc(var(--i) * 65ms); }
+  html.anim .footer__giant:not(.is-in) .footer__word use { transform: translateY(112%); }
+  .footer__peek { position: absolute; z-index: 2; left: 64.6%; bottom: 72.5%; }
+  /* a pose shows once per page: where the page itself already peeks over an edge, the footer's guide stays away */
+  :root:has(main .stk > img[src$="av-peek.webp"]) .footer__peek { display: none; }
+  html.anim .footer__giant .footer__peek > img { transition: translate .7s var(--ease-pop) .62s, opacity .3s .62s; }
+  html.anim .footer__giant:not(.is-in) .footer__peek > img { translate: 0 55%; opacity: 0; }
+  .footer__seal { position: absolute; right: -.5%; top: -18%; --seal-size: clamp(60px, 10vw, 184px); rotate: -12deg; }
+  html.anim .footer__giant .footer__seal { transition: opacity .25s .95s, scale .6s var(--ease-pop) .95s, rotate .6s var(--ease-pop) .95s; }
+  html.anim .footer__giant:not(.is-in) .footer__seal { opacity: 0; scale: 1.5; rotate: -34deg; }
+
+  /* ── The guide in each page's head: on the right on wide screens, under the words on phones ─────────────────── */
+  /* A guide in a section further down the page: in the section's empty top-right corner on wide screens, under the
+     heading on phones. Never over text; a pose appears once per page. */
+  .sec-stk { --sw: clamp(104px, 9vw, 148px); }
+  @media (min-width: 900px) { .sec-stk { position: absolute; z-index: 2; right: var(--gutter); top: clamp(40px, 4.4vw, 76px); } }
+  @media (max-width: 899px) { .sec-stk { display: block; margin: 18px 0 4px auto; --sw: clamp(96px, 26vw, 120px); } }
+  /* the comparison's guide stands at the foot of the register, in the space under it */
+  @media (min-width: 900px) { .compare__guide { top: auto; bottom: 4px; } }
+  /* the endorsements guide stands in its column, under the line it repeats */
+  .sec-stk.mvouch__guide { position: relative; right: auto; top: auto; display: block; margin: 18px 0 0; }
+  .page-stk { --sw: clamp(150px, 15vw, 236px); }
+  @media (min-width: 900px) { .page-stk { position: absolute; z-index: 2; right: var(--gutter); bottom: clamp(16px, 3vw, 56px); } }
+  @media (max-width: 899px) { .page-stk { margin: 26px 0 -6px auto; --sw: clamp(112px, 32vw, 140px); } }
+  .page-stk--peek { --sw: clamp(118px, 12vw, 186px); }
+  @media (min-width: 900px) { .page-stk--peek { bottom: -2px; } }
+  @media (max-width: 899px) { .page-stk--peek { margin-bottom: calc(-1 * clamp(44px, 6vw, 80px)); } .page-stk--peek .bubble { display: none; } }
+  /* set back by its own size, so at full size its handle stays off the plan's name */
+  .plan__badge { position: absolute; z-index: 3; --sw: clamp(60px, 5.6vw, 92px); left: calc(var(--sw) * -.42); top: calc(var(--sw) * -.5); }
+  .pcast-follow__copy { position: relative; }
+  .pcast-follow__av { position: absolute; right: 2%; top: -14%; --sw: clamp(96px, 9vw, 150px); }
+  @media (max-width: 1023px) { .pcast-follow__av { right: 0; top: -40px; --sw: 92px; } .pcast-follow__av .bubble { display: none; } }
+  .auth__main-inner { position: relative; }
+  /* in the empty top corner of the panel, above the mode switch, never over a field, a button or a line of text */
+  .auth__av { position: absolute; z-index: 2; right: clamp(8px, 1.4vw, 28px); top: 14px; --sw: clamp(86px, 6.8vw, 118px); }
+  @media (max-width: 1259px) { .auth__av { display: none; } }
+
+  .dhero__av .bubble { --bx: -70%; --by: -2%; }
+  /* where a head has something on its right, the guide moves to the empty corner instead */
+  @media (min-width: 900px) {
+    .xhero .page-stk, .bhero .page-stk { top: clamp(28px, 3.4vw, 60px); bottom: auto; --sw: clamp(130px, 12vw, 196px); }
+    .dhero__faces { position: relative; }
+    .dhero__av { right: var(--gutter); bottom: 6px; --sw: clamp(120px, 10.5vw, 172px); }
+    /* his line sits under the ledger's last row and ends at his shoulder, off his face (the faces row keeps room for
+       him and it, and the note goes under the faces: directory.css) */
+    .dhero__av .bubble { --bx: auto; --brx: 88%; --by: 22%; }
+  }
+  /* under 1024 the faces fill the row up to him: he points, and keeps quiet */
+  @media (min-width: 900px) and (max-width: 1023px) {
+    .dhero__av .bubble { display: none; }
+  }
+
+  /* a head followed by tapes keeps clear room at its foot, so the tapes never sit on its controls */
+  main > section:not(.hero):has(+ .tapes) { padding-bottom: clamp(40px, 4.6vw, 68px); }
+
+  /* ── Signature moves (wow.js CHOREO): each section arrives its own way, once ────────────────────────────────
+     Kept in the last layer, so a page's own styles for these elements cannot cancel the start of a move. A move only
+     ever sets its start state (while the element waits, :not(.is-in)) and its transition (while it plays,
+     :not(.mv-done)); when it is done the element is exactly as its page styles it. Three durations (.5s, 1s, 1.4s) on
+     the same easings as the rest of the layer; only transform, opacity and clip-path move. The start states exist
+     only under .mv, which the script sets, so nothing waits on the script. */
+}
+
+@layer utilities {
+  /* loops rest off screen (wow.js marks .is-off) and stop when the reader switches Motion off; in the last layer so a
+     page's own animation shorthand cannot restart them */
+  .tape.is-off .tape__run, .stk.is-off > img, html.motion-off .tape__run, html.motion-off .stk > img { animation-play-state: paused; }
+
+  /* scan: the document passes under the scanner, revealed top to bottom behind a sky-blue line */
+  html.anim .mv[data-move~="scan"]:not(.is-in) { clip-path: inset(0 0 100% 0); }
+  /* clip-path cannot blend into "none", so each clipping move names its open shape while it plays */
+  html.anim .mv[data-move~="scan"].is-in:not(.mv-done) { clip-path: inset(0 -48px -48px -48px); transition: clip-path 1.4s var(--ease-io) .1s; }
+  .mv-line { position: absolute; inset: 0; z-index: 6; border-bottom: 2px solid #7FCBFF; pointer-events: none; transform: translateY(-100%); opacity: 0; }
+  html.anim .mv.is-in > .mv-line { animation: mv-scan 1.4s var(--ease-io) .1s both; }
+  @keyframes mv-scan { 0% { transform: translateY(-100%); opacity: 1; } 86% { opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
+
+  /* deal: papers dealt onto the desk one after another, each settling from its own angle */
+  html.anim .mv[data-move~="deal"]:not(.is-in) > * { opacity: 0; translate: 0 56px; rotate: -3deg; }
+  html.anim .mv[data-move~="deal"]:not(.is-in) > :nth-child(3n+2) { rotate: 2.5deg; }
+  html.anim .mv[data-move~="deal"]:not(.is-in) > :nth-child(3n) { rotate: -1.5deg; }
+  html.anim .mv[data-move~="deal"].is-in:not(.mv-done) > * { transition: opacity .5s var(--ease-x) calc(var(--i, 0) * 75ms), translate 1s var(--ease-x) calc(var(--i, 0) * 75ms), rotate 1s var(--ease-pop) calc(var(--i, 0) * 75ms); }
+
+  /* ledger: each row written in from the left, as a pen would, one line after the next */
+  html.anim .mv[data-move~="ledger"]:not(.is-in) > :not(tr), html.anim .mv[data-move~="ledger"]:not(.is-in) > tr > * { clip-path: inset(-12% 100% -12% 0); }
+  html.anim .mv[data-move~="ledger"].is-in:not(.mv-done) > :not(tr), html.anim .mv[data-move~="ledger"].is-in:not(.mv-done) > tr > * { clip-path: inset(-12% -2% -12% 0); transition: clip-path 1s var(--ease-io) calc(var(--i, 0) * 70ms); }
+
+  /* print-rows and print: lines come out of the printer in steps, a receipt feeding down */
+  html.anim .mv[data-move~="print-rows"]:not(.is-in) > * { opacity: 0; translate: 0 -10px; }
+  html.anim .mv[data-move~="print-rows"].is-in:not(.mv-done) > * { transition: opacity .01s linear calc(var(--i, 0) * 120ms), translate .5s steps(3, jump-end) calc(var(--i, 0) * 120ms); }
+  html.anim .mv[data-move~="print"]:not(.is-in) { clip-path: inset(0 0 100% 0); translate: 0 -18px; }
+  html.anim .mv[data-move~="print"].is-in:not(.mv-done) { clip-path: inset(0 -8px -8px -8px); transition: clip-path 1.4s steps(var(--rows, 6), jump-end) .1s, translate 1.4s steps(var(--rows, 6), jump-end) .1s; }
+
+  /* fold and unfold: letters opening toward you, top edge first */
+  html.anim .mv[data-move~="fold"]:not(.is-in) > *, html.anim .mv[data-move~="unfold"]:not(.is-in) { opacity: 0; transform: perspective(1100px) rotateX(-58deg); transform-origin: 50% 0; }
+  html.anim .mv[data-move~="fold"].is-in:not(.mv-done) > *, html.anim .mv[data-move~="unfold"].is-in:not(.mv-done) { transform-origin: 50% 0; transition: opacity .5s var(--ease-x) calc(var(--i, 0) * 110ms), transform 1.4s var(--ease-x) calc(var(--i, 0) * 110ms); }
+
+  /* turn: the object turns to face you and settles on the desk */
+  html.anim .mv[data-move~="turn"]:not(.is-in) { opacity: 0; transform: perspective(1400px) translate3d(0, 80px, 0) rotateY(-26deg) rotateX(10deg); }
+  html.anim .mv[data-move~="turn"].is-in:not(.mv-done) { transition: opacity .5s var(--ease-x), transform 1.4s var(--ease-x); }
+
+  /* drop: things dropped onto the board from above, landing with a small bounce */
+  html.anim .mv[data-move~="drop"]:not(.is-in) > * { opacity: 0; translate: 0 -64px; scale: 1.08; }
+  /* strike: what a thing doesn't do is crossed out in pen, one line after another */
+  html.anim .mv[data-move~="strike"]:not(.is-in) > * > span::after { scale: 0 1; }
+  html.anim .mv[data-move~="strike"].is-in:not(.mv-done) > * > span::after { transition: scale .55s var(--ease-io) calc(.35s + var(--i, 0) * 260ms); }
+  html.anim .mv[data-move~="drop"].is-in:not(.mv-done) > * { transition: opacity .5s var(--ease-x) calc(var(--i, 0) * 70ms), translate 1s var(--ease-pop) calc(var(--i, 0) * 70ms), scale 1s var(--ease-pop) calc(var(--i, 0) * 70ms); }
+
+  /* stack: cards rise out of a deck, each sliding up from behind the last */
+  html.anim .mv[data-move~="stack"]:not(.is-in) > * { opacity: 0; translate: 0 90px; scale: .92; }
+  html.anim .mv[data-move~="stack"].is-in:not(.mv-done) > * { transition: opacity .5s var(--ease-x) calc(var(--i, 0) * 95ms), translate 1.4s var(--ease-x) calc(var(--i, 0) * 95ms), scale 1.4s var(--ease-x) calc(var(--i, 0) * 95ms); }
+
+  /* pillars: columns stand up one after another, out of the floor of the section */
+  html.anim .mv[data-move~="pillars"]:not(.is-in) > * { opacity: 0; translate: 0 34px; clip-path: inset(100% 0 0 0); }
+  html.anim .mv[data-move~="pillars"].is-in:not(.mv-done) > * { clip-path: inset(-8px -8px -8px -8px); transition: opacity .5s var(--ease-x) calc(var(--i, 0) * 140ms), translate 1s var(--ease-x) calc(var(--i, 0) * 140ms), clip-path 1s var(--ease-io) calc(var(--i, 0) * 140ms); }
+
+  /* flip: two cards turned over on the desk to show their faces, from opposite edges */
+  html.anim .mv[data-move~="flip"]:not(.is-in) > * { opacity: 0; transform: perspective(1200px) rotateY(72deg); transform-origin: 0 50%; }
+  html.anim .mv[data-move~="flip"]:not(.is-in) > :nth-child(even) { transform: perspective(1200px) rotateY(-72deg); transform-origin: 100% 50%; }
+  html.anim .mv[data-move~="flip"].is-in:not(.mv-done) > * { transform-origin: 0 50%; transition: opacity .5s var(--ease-x) calc(var(--i, 0) * 160ms), transform 1.4s var(--ease-x) calc(var(--i, 0) * 160ms); }
+  html.anim .mv[data-move~="flip"].is-in:not(.mv-done) > :nth-child(even) { transform-origin: 100% 50%; }
+
+  /* redact: the bars of a redacted file lift off, one line at a time, toward the right */
+  .mv[data-move~="redact"] > * { position: relative; }
+  .mv-bar { position: absolute; inset: 14% -3px; z-index: 2; border-radius: 2px; background: currentColor; transform-origin: 100% 50%; transform: scaleX(0); pointer-events: none; }
+  html.anim .mv[data-move~="redact"]:not(.is-in) > * > .mv-bar { transform: scaleX(1); }
+  html.anim .mv[data-move~="redact"].is-in:not(.mv-done) > * > .mv-bar { transition: transform 1s var(--ease-io) calc(240ms + var(--i, 0) * 150ms); }
+  .mv-done .mv-bar { display: none; }
+
+  /* drawer: handed across the desk from the right, settling flat */
+  html.anim .mv[data-move~="drawer"]:not(.is-in) { opacity: 0; translate: 90px 0; rotate: 2deg; }
+  html.anim .mv[data-move~="drawer"].is-in:not(.mv-done) { transition: opacity .5s var(--ease-x), translate 1.4s var(--ease-x), rotate 1.4s var(--ease-x); }
+
+  /* roll: digits roll into place like the wheels of a date stamp */
+  .roll-w { display: inline-flex; align-items: flex-end; line-height: 1; }
+  .dw { display: inline-block; height: 1em; overflow: clip; }
+  .dw__s { display: flex; flex-direction: column; translate: 0 calc(var(--v) * -1em); }
+  .dw__s > span, .dw__c { display: block; height: 1em; line-height: 1; }
+  html.anim .mv[data-move~="roll"]:not(.is-in) .dw__s { translate: 0 0; }
+  html.anim .mv[data-move~="roll"].is-in:not(.mv-done) .dw__s { transition: translate 1.4s var(--ease-x) calc(var(--j, 0) * 90ms); }
+}

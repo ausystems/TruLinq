@@ -13,6 +13,7 @@
     <div class="auth">
       <section class="auth__main panel panel--ice" aria-label="Account">
         <div class="auth__main-inner">
+          <span class="stk auth__av" data-sticker aria-hidden="true" style="--r:-5deg;--sd:500ms"><img src="/stickers/av-wave.webp" width="466" height="480" alt="" decoding="async"><span class="bubble" style="--brx:78%;--by:6%;--br:-4deg;--tail-x:84%">Good to see you.</span></span>
           <div class="segmented auth__modes" role="group" aria-label="Sign in or create an account" data-modes>
             <button type="button" data-mode="signin" aria-pressed="true" class="is-active">Sign in</button>
             <button type="button" data-mode="signup" aria-pressed="false">Create account</button>
@@ -34,19 +35,19 @@
               <button type="button" class="btn btn--ink btn--sm" data-reset-send><span>Send reset link</span></button>
             </div>
             <p class="form-error" data-error="signin" role="alert" hidden></p>
-            <button type="submit" class="btn btn--primary btn--block btn--lg"><span data-signin-label>Sign in</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></button>
+            <button type="submit" class="btn btn--primary btn--block btn--lg"><span data-signin-label>Sign in</span></button>
             <p class="auth__alt">New to Trulinq? <button type="button" class="auth__inline" data-switch="signup">Create an account</button></p>
           </form>
 
           <form class="auth__card card" data-form="signup" novalidate hidden aria-labelledby="signup-title">
             <div class="auth__head">
-              <h1 id="signup-title" class="display">Join the verified network</h1>
+              <h2 id="signup-title" class="display">Join the verified network</h2>
               <p class="auth__lead">Membership is invite only. Enter the invitation code a member gave you.</p>
             </div>
             <div class="field">
               <label class="field__label" for="su-code">Invitation code</label>
               <input class="input mono" id="su-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" aria-describedby="su-code-hint">
-              <p class="field__hint" id="su-code-hint" data-code-hint>6 to 12 letters and numbers. No code? Ask any verified member or <a href="/contact/?topic=invite">request one</a>.</p>
+              <p class="field__hint" id="su-code-hint" data-code-hint>6 to 12 letters and numbers. No code? Ask any verified member or <a href="/invite/">request one</a>.</p>
               <p class="field__err">Enter the full code a member gave you.</p>
             </div>
             <div class="field"><label class="field__label" for="su-name">Full name</label><input class="input" id="su-name" name="name" autocomplete="name" maxlength="80"><p class="field__err">Enter your name as it appears on your ID.</p></div>
@@ -60,7 +61,7 @@
             </div>
             <div class="field"><label class="check"><input type="checkbox" name="agree" data-agree><i></i><span>I agree to the <a href="/terms/">Terms</a> and the <a href="/privacy/">Privacy Policy</a>.</span></label><p class="field__err">Agree to the terms to create your account.</p></div>
             <p class="form-error" data-error="signup" role="alert" hidden></p>
-            <button type="submit" class="btn btn--primary btn--block btn--lg"><span>Create account</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></button>
+            <button type="submit" class="btn btn--primary btn--block btn--lg"><span>Create account</span></button>
             <p class="auth__assure">Creating an account is free, and we never sell your data.</p>
             <p class="auth__alt">Already a member? <button type="button" class="auth__inline" data-switch="signin">Sign in</button></p>
           </form>

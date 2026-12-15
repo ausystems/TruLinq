@@ -3,6 +3,7 @@
    clicks it), and it renders only while it moves. The caller tweens `press.t` (0 = resting, 1 = pressed onto the
    desk) and calls `play()` for the duration of the tween. */
 import { isTouch } from './main.js';
+import { handOverDone } from './wow.js';
 
 function sealTexture(T) {
   const size = 1024, c = document.createElement('canvas'); c.width = c.height = size;
@@ -32,6 +33,10 @@ function sealTexture(T) {
 
 export async function createStamp(canvas, host, o = {}) {
   const T = await import('./three-stamp.js');
+  /* arriving through the page hand-over, the WebGL start-up (a blocking task that also stalls the browser's own
+     frames) waits until the last sheet has stopped, so it never stutters the sheets or holds them on the screen; the
+     stamp then presses without its usual opening pause (arrivedByHandOver in wow.js) */
+  await handOverDone();
   const opt = {
     fov: 28, camPos: [0, .9, 9.4], look: [0, .45, 0],
     rest: { x: -.55, y: -.5, z: .12 }, restY: .55, dropY: 1.7,
@@ -118,5 +123,8 @@ export async function createStamp(canvas, host, o = {}) {
   const v = new T.Vector3();
   const project = (x = opt.position[0], y = 0, z = opt.position[2]) => { v.set(x, y, z).project(camera); return { x: (v.x * .5 + .5) * host.clientWidth, y: (-v.y * .5 + .5) * host.clientHeight }; };
 
-  return { T, renderer, scene, camera, group, shadow, press, lift, render, play, resize, project };
+  /* how high it rests and how far it drops, for a layout that changes them (the hero's card grows on wider screens) */
+  const setRest = (restY, dropY) => { opt.restY = restY; opt.dropY = dropY; render(); };
+
+  return { T, renderer, scene, camera, group, shadow, press, lift, render, play, resize, project, setRest };
 }

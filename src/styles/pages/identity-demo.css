@@ -1,0 +1,83 @@
+/* Identity check demo (/identity-demo/): the four checks on the reviewer's navy desk. Documents are paper in both
+   themes; each check lays its paper down, a light reads it, and what passed is ticked with the seal. */
+@layer pages {
+  .idhero__inner, .walk__inner, .idneed__inner { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: var(--sect-y) var(--gutter); }
+
+  /* ── Hero ── */
+  .idhero__inner { display: grid; gap: 22px; justify-items: start; padding-top: clamp(56px, 7vw, 120px); padding-bottom: clamp(56px, 6vw, 104px); }
+  .idhero h1 { font-size: var(--fs-1); max-width: 12ch; }
+  .idhero .lead { max-width: 44ch; }
+  .idhero .btn-row { margin-top: 6px; }
+
+  /* ── The walkthrough ── */
+  .walk__inner { display: grid; gap: clamp(32px, 4vw, 56px); }
+  .walk__head { display: grid; gap: 14px; max-width: 760px; }
+  .walk h2 { font-size: var(--fs-2); }
+  .walk__head p { max-width: 50ch; font-size: var(--fs-lead); color: var(--fg-soft); }
+  .walk__stage { display: grid; gap: clamp(24px, 3vw, 40px); }
+  .walk__tabs { display: flex; flex-wrap: wrap; gap: 4px clamp(20px, 3vw, 44px); }
+  .walk__tab { position: relative; padding: 6px 0 12px; font-size: clamp(1.0625rem, .95rem + .4vw, 1.375rem); font-weight: 600; letter-spacing: -.02em; color: var(--fg-mute); transition: color var(--t-hover); }
+  .walk__tab:hover { color: var(--fg-soft); }
+  .walk__tab[aria-selected="true"] { color: var(--fg); }
+  .walk__tab:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 4px; border-radius: 2px; }
+  .walk__track { height: 2px; margin-top: -2px; background: rgba(255, 255, 255, .16); }
+  .walk__track i { display: block; height: 100%; width: calc(var(--step, 1) * 25%); background: #4FB8FF; transition: width .7s var(--ease-io); }
+  .walk__panel { display: grid; gap: clamp(28px, 4vw, 64px); align-items: center; min-height: clamp(360px, 34vw, 480px); }
+  .walk__panel[hidden] { display: none; }
+  @media (min-width: 1024px) { .walk__panel { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+  .walk__copy { display: grid; gap: 16px; align-content: start; }
+  .walk h3 { font-size: var(--fs-3); font-weight: 600; letter-spacing: -.03em; }
+  .walk__copy p { max-width: 44ch; color: var(--fg-soft); }
+  .walk__checks { display: grid; margin-top: 8px; border-top: 1px solid rgba(255, 255, 255, .16); }
+  .walk__checks li { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); font-size: 1rem; }
+  .walk__art { position: relative; display: grid; place-items: center; min-height: clamp(280px, 28vw, 400px); overflow: hidden; }
+  .walk__doc { width: min(100%, 420px); rotate: -2deg; box-shadow: var(--sh-lifted); }
+  .walk__art .extract { rotate: 1.5deg; }
+  /* the reading light: a layer as tall as the desk whose top edge is the line, moved by transform (no layout shift) */
+  .walk__scan { position: absolute; inset: 0; box-shadow: inset 0 2px 0 #4FB8FF; opacity: 0; pointer-events: none; }
+  /* a check runs: the paper slides onto the desk, the light reads it top to bottom, then each line is ticked */
+  html.anim .walk__panel.is-run .walk__doc { animation: walk-doc .8s var(--ease-x) both; }
+  @keyframes walk-doc { from { opacity: 0; translate: 46px 18px; rotate: 6deg; } }
+  html.anim .walk__panel.is-run .walk__scan { animation: walk-scan 1.3s var(--ease-io) .55s both; }
+  @keyframes walk-scan { 0% { translate: 0 8%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { translate: 0 92%; opacity: 0; } }
+  html.anim .walk__panel.is-run .walk__checks .tick { animation: walk-tick .45s var(--ease-pop) both; }
+  html.anim .walk__panel.is-run .walk__checks li:nth-child(1) .tick { animation-delay: 1.5s; }
+  html.anim .walk__panel.is-run .walk__checks li:nth-child(2) .tick { animation-delay: 1.75s; }
+  html.anim .walk__panel.is-run .walk__checks li:nth-child(3) .tick { animation-delay: 2s; }
+  @keyframes walk-tick { from { opacity: 0; scale: .2; } }
+  html.anim .walk__panel:not(.is-run) .walk__checks .tick { opacity: 0; }
+
+  /* the website, drawn: a window with its address and the page behind it */
+  .site { --fg: #0A1633; display: grid; overflow: hidden; border-radius: var(--r-object); background: #FFFFFF; color: #0A1633; }
+  .site__bar { display: flex; align-items: center; padding: 10px 14px; background: #EEF2F8; border-bottom: 1px solid rgba(10, 22, 51, .08); }
+  .site__url { flex: 1; padding: 6px 10px; border-radius: 4px; background: #FFFFFF; font-family: var(--f-mono); font-size: .75rem; color: #48566F; }
+  .site__page { display: grid; gap: 16px; padding: 24px 22px 26px; }
+  .site__title { font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; }
+  .site__lines { display: grid; gap: 8px; }
+  .site__lines i { display: block; width: var(--w); height: 6px; border-radius: 3px; background: #DCE3EE; }
+  .site__contact { display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(10, 22, 51, .08); font-size: .8125rem; color: #48566F; }
+
+  /* the review: the member's card waits for the seal, and the reviewer's note is written once it lands */
+  .walk__card { position: relative; display: flex; align-items: center; gap: 16px; padding: 22px 24px; border-radius: var(--r-object); background: #FFFFFF; color: #0A1633; }
+  .walk__face { width: 64px; height: 64px; flex: none; border-radius: var(--r-portrait); background: #E8EDF5; }
+  .walk__card-body { display: grid; gap: 4px; }
+  .walk__card-body b { font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; }
+  .walk__card-body span { font-size: .875rem; color: #48566F; }
+  .walk__seal { --seal-size: clamp(76px, 7vw, 96px); position: absolute; right: -26px; top: -42px; }
+  .walk__note { position: absolute; right: 16%; bottom: 16%; font-family: var(--f-hand); font-size: var(--fs-hand); font-weight: 600; line-height: 1; color: #9FD2FF; rotate: -4deg; }
+  html.anim .walk__panel:not(.is-stamped) .walk__note { clip-path: inset(-30% 100% -30% -6%); }
+  html.anim .walk__panel.is-stamped .walk__note { clip-path: inset(-30% -14% -30% -6%); transition: clip-path .7s var(--e-pen) .25s; }
+
+  .walk__nav { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .16); }
+
+  /* ── What it takes, where it goes ── */
+  .idneed__inner { display: grid; gap: clamp(32px, 4vw, 56px); }
+  .idneed h2 { font-size: var(--fs-2); max-width: 14ch; }
+  .idneed__cols { display: grid; gap: clamp(32px, 4vw, 56px) var(--gutter); }
+  @media (min-width: 800px) { .idneed__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .idneed__col { display: grid; gap: 0; align-content: start; justify-items: start; }
+  .idneed h3 { width: 100%; padding-bottom: 14px; border-bottom: 1.5px solid var(--fg); font-size: var(--fs-4); font-weight: 600; letter-spacing: -.02em; }
+  .idneed__list { width: 100%; }
+  .idneed__list li { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 1.0625rem; }
+  .idneed__more { margin-top: 20px; }
+}

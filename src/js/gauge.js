@@ -21,7 +21,7 @@ export function gaugeHTML({ caption = '', href: link = '' } = {}) {
     </svg>
     <div class="score__readout">
       <span class="score__num" data-score-num><span class="sr-only" data-score-text>300</span>${odometerHTML()}</span>
-      <span class="score__grade"><b data-score-grade>D</b><span data-score-band>Building</span></span>
+      <span class="score__grade"><b data-score-grade>D</b><span data-score-band>Unestablished</span></span>
     </div>
     ${cap}
   </div>`;
@@ -47,8 +47,8 @@ export function factorNotes(m) {
   const [identity, profile, web] = m.factors;
   const verified = (m.status || 'verified') === 'verified' && m.verifiedOn;
   return [
-    identity ? `ID and business approved by a reviewer${verified ? ` on ${fmtDate(m.verifiedOn)}` : ''}` : m.status === 'pending' ? 'Application in review' : 'Identity and business not verified yet',
-    profile >= 20 ? 'Every profile detail the score counts is filled in' : profile > 0 ? 'Photo, bio, business details, website, offers and needs each add points' : 'No profile details yet',
+    (m.status || 'verified') === 'verified' ? `ID and business approved by a reviewer${m.verifiedOn ? ` on ${fmtDate(m.verifiedOn)}` : ''}` : m.status === 'pending' ? 'Application submitted, review in progress' : identity ? 'No verification application on file' : 'Not verified',
+    profile >= 20 ? 'All eight profile details filled in' : profile > 0 ? 'Name, business, role, industry, country, city, bio and photo each add points' : 'No profile details yet',
     web >= 15 ? 'Web presence confirmed' : web > 0 ? 'Website linked, not confirmed yet' : 'No website linked',
     m.joined ? `On Trulinq since ${fmtDate(m.joined)}` : 'Joined recently',
     verified ? `Stamp held since ${fmtDate(m.verifiedOn)}, never revoked` : 'No stamp held yet'
@@ -107,11 +107,24 @@ export function runGauge(root, factors, { trigger = root, delay = 0 } = {}) {
   const bars = scope.querySelectorAll('.factor__bar i');
   const wrap = root.closest('.gauge-wrap') || root;
   const finish = () => { state.p = (target - 300) / 550; apply(); bars.forEach((b) => (b.style.transform = 'none')); wrap.classList.add('is-done'); };
-  if (reduced) { finish(); return; }
+  /* a controller, so a page can move the reading later (the homepage's "try it" switches) */
+  let played = false;
+  const control = {
+    to(next) {
+      const p = (scoreOf(next) - 300) / 550;
+      if (reduced) { state.p = p; apply(); return; }
+      if (!played) { played = true; gsap.set(readout, { opacity: 1 }); }
+      gsap.to(state, { p, duration: 1.15, ease: 'expo.out', overwrite: true, onUpdate: () => apply(true), onComplete: () => reels.forEach((r) => (r.style.filter = '')) });
+      gsap.fromTo(pulse, { attr: { r: 9 }, opacity: .8 }, { attr: { r: 30 }, opacity: 0, duration: 1, ease: 'power2.out', delay: .9 });
+    }
+  };
+  if (reduced) { finish(); return control; }
   apply();
   /* nothing is read out before the reading starts: a score of 300 would be a false statement about the member */
   gsap.set(readout, { opacity: 0 });
   const run = () => {
+    if (played) return;
+    played = true;
     gsap.timeline({ delay })
       .to(readout, { opacity: 1, duration: .5, ease: 'power2.out' }, 0)
       .to(state, { p: (target - 300) / 550, duration: 2.6, ease: 'expo.out', onUpdate: () => apply(true) }, 0)
@@ -122,4 +135,5 @@ export function runGauge(root, factors, { trigger = root, delay = 0 } = {}) {
   };
   const el = typeof trigger === 'string' ? document.querySelector(trigger) || root : trigger;
   whenVisible(el, run, { rootMargin: '0px 0px -30% 0px' });
+  return control;
 }

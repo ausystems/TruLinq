@@ -6,6 +6,7 @@ import { audit } from '../lib/audit.ts';
 import { memberBySlug } from '../lib/members.ts';
 import { rateLimit } from '../lib/ratelimit.ts';
 import { endorsementSchema, feedQuerySchema, messageSchema, postSchema, slug as slugSchema } from '../lib/validate.ts';
+import { notify } from './social.ts';
 import { parse, requireVerified } from './_util.ts';
 
 interface PostRow { id: string; kind: string; body: string; reply_count: number; created_at: Date; slug: string; name: string; company: string; role: string; photo: string | null }
@@ -83,6 +84,7 @@ export async function createEndorsement(req: ApiRequest, ctx: Ctx, params: Recor
   if (target.id === member.id) throw new HttpError(400, 'self_endorsement', 'You cannot endorse yourself.');
   try {
     const row = (await ctx.db.query<{ id: string; created_at: Date }>('insert into endorsements (to_member_id, from_member_id, body) values ($1, $2, $3) returning id, created_at', [target.id, member.id, input.body])).rows[0]!;
+    await notify(ctx.db, target.id, 'endorsement', member.id);
     await audit(ctx.db, { action: 'endorsement.created', subjectType: 'member', subjectId: target.id, actorUserId: session.user_id, actorMemberId: member.id, data: { endorsement: row.id }, ipHash: ctx.ipHash });
     return json({ endorsement: { id: row.id, text: input.body, date: row.created_at.toISOString().slice(0, 10), from: { id: member.slug, name: member.name, role: member.role, company: member.company, photo: member.photo || null } } }, 201);
   } catch (e) {

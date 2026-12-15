@@ -12,10 +12,10 @@
   @media (min-width: 760px) { .channels__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .channel { position: relative; display: grid; gap: 8px; align-content: start; padding: clamp(22px, 2.4vw, 30px) 0 clamp(22px, 2.4vw, 30px); text-align: left; background: transparent; border-top: 1px solid var(--line-2); box-shadow: none; transition: box-shadow var(--t-state) var(--e-out); }
   .channel:hover { box-shadow: inset 0 1px 0 var(--fg); }
-  .channel::after { content: ""; position: absolute; right: 0; top: 26px; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line-3); transition: box-shadow var(--t-state) var(--e-out), background var(--t-state); }
-  .channel[aria-checked="true"] { box-shadow: inset 0 2px 0 #1464DC; }
+  .channel::after { content: ""; position: absolute; right: 0; top: 26px; width: 22px; height: 22px; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-3); transition: box-shadow var(--t-state) var(--e-out), background var(--t-state); }
+  .channel[aria-checked="true"] { box-shadow: inset 0 2px 0 var(--blue-ink); } /* the ink of whatever field it sits on (navy since 2026-12-09) */
   .channel[aria-checked="true"] .channel__title { color: var(--blue-ink); }
-  .channel[aria-checked="true"]::after { background: #1464DC; box-shadow: inset 0 0 0 6px #1464DC, inset 0 0 0 11px var(--paper); }
+  .channel[aria-checked="true"]::after { background: var(--blue-ink); box-shadow: inset 0 0 0 6px var(--blue-ink), inset 0 0 0 11px var(--paper); }
   .channel:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 3px; }
   .channel__title { padding-right: 36px; font-size: var(--fs-3); font-weight: 600; letter-spacing: -.024em; transition: color var(--t-hover); line-height: 1.15; }
   .channel__desc { color: var(--fg-soft); }
@@ -24,7 +24,13 @@
   /* ── The letter ───────────────────────────────────────────────── */
   .write { margin: 0; }
   .write__inner { max-width: 940px; margin: 0 auto; padding: clamp(40px, 6vw, 96px) clamp(20px, 4vw, 56px); }
-  .letter { max-width: 860px; margin-inline: auto; }
+  .letter { position: relative; max-width: 860px; margin-inline: auto; }
+  /* the postage stamp (drawn in components.css) sits in the corner of the letter */
+  .letter__stamp { position: absolute; right: 0; top: -66px; }
+  /* wide screens: in the margin beside the heading, like a stamp at the corner of an envelope */
+  @media (min-width: 1180px) { .letter__stamp { right: -132px; top: -18px; } }
+  /* narrower screens: the stamp stands in the corner of the letter itself, the heading and the address beside it */
+  @media (max-width: 1179px) { .letter__stamp { position: relative; float: right; top: auto; right: auto; margin: 2px 4px 12px 18px; } }
   .letter__form { display: grid; gap: 20px; }
   .letter__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
   .letter__head h2 { font-size: var(--fs-2); font-weight: 600; letter-spacing: -.034em; }
@@ -45,6 +51,8 @@
   /* ── Email ────────────────────────────────────────────────────── */
   .cemail__inner { display: grid; gap: clamp(24px, 3vw, 48px); align-items: start; }
   @media (min-width: 900px) { .cemail__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } }
+  .cemail__copy { position: relative; }
+  .cemail__guide { --sw: clamp(110px, 10vw, 150px); margin-bottom: 18px; }
   .cemail h2 { font-size: var(--fs-2); }
   .cemail__note { margin-top: 16px; max-width: 40ch; color: var(--fg-soft); }
   .cemail__ledger { padding: 6px 0 0; border-top: 1.5px solid var(--fg); font-size: 1rem; }

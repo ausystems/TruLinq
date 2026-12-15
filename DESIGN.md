@@ -109,11 +109,11 @@ premium product page: few elements per viewport, very large light type, generous
    `aria-hidden`), and it writes itself once when first seen (`initScribbles()`; `data-manual` notes are written by
    their page, like the hero note after the stamp lands). `.scribble--inline` sits in the flow, `.scribble--label` is
    the boxed label on the blue desk. The legal pages' "In short" labels use the same hand.
-3. **Tabs on the desk.** `.scatter` lays chips at small fixed angles; hovering straightens one. Used once, for the
+3. **Tabs on the desk.** `.scatter` lays chips at small fixed angles; choosing one straightens it. Used once, for the
    feature index under "trulinq features". Everywhere else chips sit straight (`.chip-row`).
-4. **The disc.** `.disc` is the round call to apply, with its legend on a ring and an arrow in the middle, pressed on
-   the edge of the members bezel. Its legend turns a little on hover. The film's play control is the same disc with a
-   play mark, pressed on the film's top edge.
+4. **The disc.** `.disc` is the round call to act, flat brand blue, its legend on a ring and one word at its heart
+   ("Apply", "Play", "Follow"), pressed on the edge of the members bezel, the film's top edge and the podcast card. Its
+   legend turns into place as it arrives; under the pointer only the colour deepens.
 5. **Portraits.** `portrait(member)` shows the member's own photo, or a monogram in one of four fixed tones. Photos are
    square crops made by `scripts/build-portraits.mjs` from a master in `assets/portraits/<slug>.jpg` into four WebP
    sizes in `public/portraits/`; the member's `photo` is then `/portraits/<slug>`.
@@ -146,11 +146,11 @@ premium product page: few elements per viewport, very large light type, generous
     font. `runIntro()` in `src/js/main.js` reads the CSS animation's own clock to resolve `pageRevealed` as the fade
     starts and `introDone` when it is gone. Everything that plays "the first time it is seen" waits for `introDone`.
     The glow breathes only for these three seconds.
-11. **The feature scenes.** Each card under "trulinq features" acts out its feature when hovered or focused (on touch
-    screens, once, as it scrolls into view): a new post drops onto the feed, an offer and a need are tied with a
+11. **The feature scenes.** Each feature under "trulinq features" acts out its scene when it is chosen in the feature
+    index (or focused), never under the pointer: a new post drops onto the feed, an offer and a need are tied with a
     "Mutual fit" knot, every room's voices are stamped, a vouch is rewritten and signed, a stamp is struck out and
     greys, the year of a stamp comes round again. At rest every card is complete; the scene is a bonus, never the
-    content. Entrance delays live in the hover rules so a card lets go at once.
+    content.
 12. **The ink wash.** Under the homepage hero, the brand's blue tints move like ink through wet paper: a slow mesh
     gradient in `src/js/wash.js` (one WebGL triangle, a softmax of gaussian points, bent by two long waves and turned
     around one spot), after the kind of mesh gradient that swirls, but quieter and in the tokens' own colours, read
@@ -185,10 +185,10 @@ premium product page: few elements per viewport, very large light type, generous
     members who already carry the stamp (faces and first names of `FEATURED.world`, and how many more, read from the
     members when the call comes near; the build's verified count until then), and three facts that answer the last
     doubts: the price, that the ID is never public, and the review time. The markup is `partials/cta-seal.html` and
-    `partials/cta-actions.html` inside a `section.panel.panel--blue.cta`; the style is `.cta` in `components.css`. Pages
-    that are themselves the sign-up (auth, verify, the dashboard) and the 404 do not have one; on the contact page it
-    steps aside when someone has come to request an invitation.
-16. **No mascot, no animal, no cartoon character**, anywhere.
+    `partials/cta-actions.html` (which includes `partials/cta-proof.html`) inside a `section.panel.panel--blue.cta`;
+    the style is `.cta` in `components.css`. Pages that are themselves the sign-up (auth, verify, the dashboard) and
+    the 404 do not have one; the invitation page ends on its own version (Already have a code?).
+16. **One guide, no animals.** The only character is the guide (see "The guide and his stickers" under Motion), a sticker-style person, never a member and never an animal.
 17. **The guides' objects.** Each guide has the thing it is about lying on the desk, drawn in HTML from the same
     vocabulary as the scenes (paper, redaction bars, ticks, silhouettes, the seal): a registry extract, a browser with
     its address read from the right, a profile under a lens, an invoice whose bank details changed, a company and the
@@ -198,14 +198,39 @@ premium product page: few elements per viewport, very large light type, generous
 
 ## Conversion
 
-Every page earns the next step honestly. One primary action, everywhere: Get verified (to `/verify/`), in the header,
-the hero, at the point a page has made its case, and in the closing call. Membership is invite only, so wherever Get
-verified is the main ask, Request an invitation (`/contact/?topic=invite`, which opens the contact page as an invitation
-request) is beside it. The facts that remove doubt sit next to the action they are about: the price (from the billing
-configuration), that the ID is never public, that a person reviews it and how long that takes, what to have ready.
-Proof is only ever real: the members themselves, their real counts, exact excerpts of their own words. Forms ask for
-the least they need (sign-up is code, name, email, password); passwords can be shown before they are sent. Never:
-fake urgency or scarcity, invented numbers or testimonials, popups, sticky bars, countdowns, dark patterns.
+Every page earns the next step honestly. One primary action, everywhere, under one label: Get verified (to
+`/verify/`), in the header, the hero, at the point a page has made its case, and in the closing call. Membership is
+invite only, so wherever Get verified is the main ask, Request an invitation (`/invite/`) is beside it, and the menu
+says it in words (No code yet? Request an invitation). The facts that remove doubt sit next to the action they are
+about: the price (from the billing configuration), that the ID is never public, that nothing is charged when you
+apply (card payments are not connected), that a person reviews it, what to have ready. Proof is only ever real: the
+members themselves, their real counts, exact excerpts of their own words. Forms ask for the least they need; passwords
+can be shown before they are sent. Never: fake urgency or scarcity, invented numbers or testimonials, popups, sticky
+bars, countdowns, dark patterns.
+
+Since 2026-12-09 the path to joining is its own design:
+
+- **Every section that makes a case ends on its own next step**, so nobody has to scroll to the bottom to act. Home:
+  the hero carries both buttons; One stamp, zero doubt closes on a ruled row (Both checks, one application); each of
+  the three steps says what to have ready (`.how__ready`); the score says that verification is 45 of its 100 points;
+  the app says who it is for; the quotes close on Yours could be next. Pricing: a line under each plan's button says
+  what it needs or costs to press it (`.plan__note`), the receipt and the comparison each end on Get verified. Trust:
+  the anatomy carries the button. Every guide ends on `guide__next` (built in `src/build/blog.js`): the seal, Rather
+  not run every check yourself?, Get verified and Browse the directory. The closing rows share one shape (a rule, a
+  line of text on the left, the two actions on the right, stacked on phones) and arrive on view.
+- **The invitation page** (`/invite/`, `src/js/pages/invite.js`): the request is a paper slip on a gold desk with the
+  postage stamp from the contact letter (`partials/post-stamp.html`), in the first view, with three steps and their
+  honest times beside it. It posts to the same `/contact` endpoint as the contact form. When email delivery is not
+  configured the page says the request was saved and offers to send the same text by email as well; it never claims
+  a reply is on its way. Below: the members who can share a code, and four questions next to a gold ticket whose stub
+  tears off as it arrives. `/contact/?topic=invite` redirects here before the first paint.
+- **The application** (`/verify/`): step one offers both ways in side by side (I have a code, I need a code). On
+  phones the form comes before the checklist, under a one-line progress bar. A visitor who is not signed in makes
+  the account on the last step, in place (email and password, the password never stored in the tab); the server
+  still decides everything (invitation code, password rules, who is verified).
+- **The review time is always hedged**: Most reviews finish within {{review.businessDays}} business days, or most or
+  usually inside a sentence. Never an absolute promise (not Reviewed in 2 business days), anywhere: tapes, discs,
+  proof lines, step lists.
 
 ## Search
 
@@ -261,18 +286,91 @@ session storage until it is submitted (never the ID document itself).
 
 ## Motion
 
-Motion is feedback, not decoration. Allowed: the loader on arrival, the ink wash under the homepage hero (the one continuous motion, and only there),
-the hero title writing itself, the stamp being issued (the 3D press in the
-hero and under "Earn the stamp"), the reviewer's notes writing themselves once, the score being read once when first seen, the how-it-works
-application moving through its three checks once, the feature scenes on hover, state changes (menu, dialogs, toggles,
-chips, filters, busy buttons, the disc turning on hover), the globe turning while dragged, the completeness ring, and the
-entrances of a Framer-built page (`initEntrances` in `src/js/main.js`): each section heading rises into view through a
-mask, the line under it follows a beat later, the film and the guides' pictures open with a wipe, and tiles come up
-one after another, each once, the first time it is seen, on one expo-out curve (`--e-expo`). What is on screen when a
-page opens is left alone. Not allowed: an identical fade on every element, parallax, scroll-linked movement, pinning,
-floating or looping elements, cursor-following effects. Every
-animation has a reduced-motion path (`reduced` in `src/js/main.js`, also forced by `?nomotion`). Pages crossfade with
-the View Transitions API where supported.
+Since 2026-12-02 the site moves like an Awwwards Site of the Day, inside the owner's rules: nothing is pinned, scrubbed
+or tied to the scroll position, nothing follows the pointer, the header scrolls away, and every moment plays once, on
+view, on one family of curves taken from recent winners (`--ease-x` .22/1/.36/1 for entrances and hovers, `--ease-pop`
+for stickers and buttons, `--ease-io` for wipes). Start states live in CSS under `html.anim` (set before the first
+paint) with safety timers, and scripts only add classes, so nothing flashes and nothing can stay hidden. With reduced
+motion (or `?nomotion`) `html.anim` is never set and everything is simply in place.
+
+The shared layer, `src/js/wow.js` and `src/styles/wow.css`, gives every page:
+- **Headlines** rise word by word behind masks, a line at a time (.78s, 90ms between lines), in one ink: no accent
+  word is ever set in another colour. The observer watches the headline, never the moving words.
+- **Numbers** marked `data-countup` count up as they arrive.
+- **Nothing moves on hover** (the owner's rule since the ATS build): buttons, links, rows and stickers change colour
+  or underline only; a press gives a little. Words, never icons: no arrows, ticks, burgers, crosses, suns or moons
+  ("Menu", "Close", "Light / Dark", "Yes / No", "Open / Close"). A confirmed line carries the seal in miniature (`.tick`).
+- **Signature moves** (`CHOREO` in `src/js/wow.js`): every section arrives its own way, once, and no move repeats on a
+  page: a document scanned behind a sky line (`scan`), papers dealt onto the desk (`deal`), a ledger written in from
+  the left (`ledger`), a receipt printing in steps (`print`, `print-rows`), letters unfolding (`fold`, `unfold`), a
+  phone turning to face you (`turn`), chips dropped onto the board (`drop`), cards rising from a deck (`stack`),
+  columns standing up (`pillars`), cards turned over (`flip`), redaction lifting (`redact`), a form handed across
+  (`drawer`) and digits rolling like a date stamp (`roll`). The globe spins round to Hilo as it arrives. Start states
+  apply only under `.mv`, which the script sets, in the last style layer; when a move is done (`.mv-done`) the element
+  is exactly as its page styles it. `refreshMoves()` serves lists a page draws after its data arrives.
+- **The Motion switch** (footer, and the menu on phones) stops every loop at once and is remembered on the device;
+  loops also rest off screen. With it off the next page opens like reduced motion.
+- **The hand-over** (since 2026-12-09): following an internal link slides the desk's three sheets up one after
+  another (ice, cream, navy, each tilted a little and settling flat). The navy sheet carries a card for where you are
+  going: the seal is pressed, the destination's name rises through a mask (a member's name, a room, a guide's title,
+  or the page's own name from `PLACES` in `src/js/wow.js`) with its address underneath in mono (`trulinq/pricing`),
+  and the guide pops up from the bottom edge holding the stamp. The browser moves on at 560ms. On arrival,
+  `partials/nav.html` writes the same card before the first paint, so the sheets lift away in the opposite order and
+  the page's own entrances start as the last one leaves. It never waits for data or images, a 3s safety lifts it
+  regardless, and it is skipped for links that open a new tab, download a file, stay on the same page or leave
+  the site, for clicks with a modifier key, and whenever motion is reduced or switched off. Nothing heavy may start
+  while the sheets cover the screen: WebGL start-up (a context and its shaders, which also stalls the browser's own
+  frames) waits for `handOverDone()` from `src/js/wow.js`, so the 3D stamps (`src/js/stamp3d.js`) and the homepage
+  ink (`heroWash` in `src/js/pages/home.js`) begin the moment the last sheet (ice) stops, 1.04s into the lift; on a
+  direct visit it resolves at once. The page has then been on screen a while, so its stamp presses without the usual
+  half-second pause (`arrivedByHandOver()`): the slip or card is set down as the sheets clear and the seal lands about
+  0.6s later. Measured on the Mac's own graphics chip (2026-12-09): on all 47 pages the sheets start lifting 0.18 to
+  0.23s after arrival, no long task starts while they move, and the hand-over plays at about 59 frames a second; the
+  only dropped frames are at the moment the browser swaps documents.
+- **Every block arrives** (`initFlow` in `src/js/main.js`, since 2026-12-09): after the signature moves, headline rises
+  and entrances have claimed their elements, every remaining block below the first view (paragraphs, lists, tables,
+  pictures, small headings, button rows, whole cards) rises 22px and fades in as it comes on screen, in reading
+  order, with siblings stepping 70ms apart (capped at three steps). It takes the outermost block that holds nothing
+  already animated, so nothing moves twice. Heroes, forms, table header rows, stickers, the walkthrough desk, the
+  stamp stage, the globe and the score simulator are left alone. Turning Motion off part way down a page shows every
+  waiting block at once.
+- **The head of an inner page arrives in order** (`initHead` in `src/js/main.js`, since 2026-12-09): when a page comes
+  in under cover (the loader, or the hand-over's sheets: `html.has-intro` or `html.wipe-in`), the line under its
+  headline, its buttons and whatever else the head holds rise one after another, 90ms apart, starting as the sheets
+  clear and the headline's words rise. The blocks are marked at the very start of `boot()`, before the page asks for
+  its data, while the cover is still down, so nothing is ever seen to hide. A page opened directly keeps its head
+  still. The homepage's hero keeps its own choreography; forms, stickers, stamps and anything with a signature move
+  are skipped. Blocks just below a head that show in the first view rise the same way (`initFlow` treats a covered
+  page as fresh).
+- **The menu** is a full-screen navy sheet whose links rise one after another, with the guide waving.
+- **The closing call** on every page: the seal comes down, its ink rings spread, the guide cheers, and the buttons
+  and the three facts rise in after it.
+- **The footer** signs off with the wordmark across the full width, rising letter by letter, the guide peeking over it
+  and the seal pressed on its corner.
+- **Tape banners** (from the Promote.fun board): a blue tape and a navy one crossing at a seam, running opposite ways,
+  pausing on hover, with true lines only, a slash between them, hidden from screen readers. Why a marquee here: it is
+  the evidence tape across a checked file, the one Promote.fun gesture the owner asked to borrow, used only at seams.
+
+The guide and his stickers: an original sticker-style character (curly hair, round gold glasses, the brand-blue hoodie,
+an ID lanyard) made with Figma AI on 2026-12-02 and cut out by `~/Skybound Clients/Trulinq/avatar-art/cutout.cjs` into
+`public/stickers/`. Each pose lands with an overshoot and then floats (the one kind of loop allowed besides the hero
+wash and the tapes); a tap gives it a wiggle; speech bubbles are decoration. He never covers text or controls
+(`stkclear.cjs` checks him and his bubbles against every line of text on every page from 320 to 2560px wide,
+`covered.py` checks controls); where a width leaves no free corner his bubble is hidden rather than moved onto words,
+and under 360px he says nothing at all. He is never presented as a member. A pose shows once per page: where a page already peeks
+over an edge (privacy, terms, 404) the footer's peeking guide stays away. Since 2026-12-09 he also turns up further down
+six pages, each time in a section's empty top-right corner on wide screens and under its heading on phones (`.sec-stk`):
+reading the score ruler with the magnifier ("Every point has a reason."), at the laptop in the Protection Studio ("It
+never leaves your device."), shrugging beside the terms in short ("The short version."), with the magnifier under the
+price comparison ("Every line, side by side."), over the Match people list ("Everyone here is checked.") and with the
+thumbs-up and ID beside a member's endorsements ("One per person, always public.").
+
+Page moments include the hero's checks ticking in before the 3D stamp presses and sends a ripple through the ink wash,
+hand-drawn underlines writing themselves under each industry, the film scanned in, "Zero doubt." filling from
+an outline while the documents are scanned and their redactions drawn on, the feature index (six names beside one stage
+that moves on by itself, with a pause button), the score's "Try it" switches, quotes reading themselves in, the
+directory's faces being dealt, the trust seal turning in, and the 404's digits dropping with the guide peeking over the
+zero.
 
 ## Responsive and accessibility
 
@@ -293,7 +391,11 @@ is also checked over ten minutes of the wash's motion. Logotype text (the seal's
 Check every page at 280 (a folded phone's cover), 320, 360, 390, 430, 540 (one screen of a dual-screen phone), 768,
 820, 884 (an unfolded phone), 1024 upright, 1114 (both screens), 1280, 1440, 1920, 2560, 3440 and 3840px wide, and
 phones on their side (667 by 375, 844 by 390): no horizontal overflow, no clipped text, no orphaned headings, no
-readable text under 11px, touch targets at least 36px (primary actions 44px). Phones get their own compositions, not a
+readable text under 11px. On touch screens every control offers at least 44px to hit: one block at the end of
+`src/styles/utilities.css` (`@media (pointer: coarse)`, the last layer, so it holds over page styles) grows small
+buttons, switches, chips and list links to 44px and gives lone text links their reach through padding that a negative
+margin takes back out of the layout; a mouse never sees it (`taps.cjs` in the QA kit measures the real hit area of
+every control on 37 pages). Phones get their own compositions, not a
 squeezed desktop: the hero headline re-breaks for the width, the small feature tiles pair up, margin notes that would
 crowd a small screen are left out, and the header becomes a menu dialog below 1024px (a navy cover around a paper
 sheet) with a focus trap, Escape to close and its own close button. Headings follow the document outline; every
@@ -337,3 +439,63 @@ Each page stylesheet wraps its rules in `@layer pages { … }` and gives every s
 (https://ausystems.github.io/TruLinq/) with `BASE_PATH=/TruLinq/`. Internal links go through `href()` in JavaScript and
 are written root-relative in HTML; the build rewrites them for the base path. QA in a hidden browser pane can drive
 GSAP with `window.__gsap.globalTimeline` and `ticker.tick()`.
+
+Section signatures added on 2026-12-03, so no section is only a heading and a list: Match ties an offer and a need
+with a thread and presses the seal on the knot, and marks its three lines with the same pieces drawn small (two slips and the seal, never numbers); Rooms and Feed say they are
+empty honestly, with the guide shrugging in the room and pointing at the spot the first post will take; Get verified
+lays a redacted passport on the reviewer's navy desk under the magnifier; Pricing prints what the price pays for as a
+paper receipt with a torn foot and the seal; Contact's letter carries a perforated postage stamp printed with the
+seal, and the guide points at the email addresses; the podcast's "why" ends on a full-width sound wave in sky and gold
+that rises left to right; the blog's "how we write these" has the guide stamping a page; the trust report and the
+pricing questions each get a guide pose of their own. Poses never repeat on a page.
+
+New pages carried over from trulinqid.com on 2026-12-04, each with its own signature: Protection Studio (/protect/)
+holds a contract to the light, a band passes down it once and leaves the owner's name woven across it, and the studio
+under it watermarks the reader's own file in the browser (no upload code on the page; the centre mark is the plain
+logo, never the Verified seal); the identity check demo (/identity-demo/) is four tabs on the reviewer's desk, each
+laying its paper down, reading it with a light and ticking what passed, ending with the seal pressed on the card; the
+score samples (/score-demo/) lay the six grades out as a ruler in proportion to their ranges (AAA in foil gold) with
+three placeholder profiles pinned on it, then draw the five factors to scale as pillars on one baseline; a live profile
+(/profile-sample/) reads Tyler Shirakawa's record as the page loads and explains each part beside it. Signed-in pages
+(Your network, Messages, Notifications) are flat lists with faces and the seal; with no database they say so and show
+nobody. The review desk (/admin/) presses the seal when an application is approved, the one place a stamp is issued.
+New move: strike (what a thing doesn’t do is crossed out, line after line, in the words’ own ink so they keep full contrast).
+
+The invitation page (/invite/, 2026-12-09) has its own two objects: the request slip (white day paper in both themes,
+the postage stamp on its corner, the guide waving from its top edge) and the gold invitation ticket beside the
+questions (eight code squares and a stub that tears away as it comes on screen).
+
+## Colour (since 2026-12-02)
+
+The owner asked for "a little bit, some colours" and found the pale backgrounds bland, so two warm notes from the
+passport office joined the blues, each with a job:
+- **Registry cream** (`--cream` #FBF4E6, `.panel--cream`): sections about documents and letters (the audience line,
+  how it works, the quotes, legal pages, guides, the pricing slip). At night it becomes a warm desk (#17140F).
+- **Foil gold** (`--gold` #F4B740, `.panel--gold` or `data-tone="gold"`): the evidence tape crossing the blue one, the
+  guide's speech bubbles (white paper on gold fields), and one bold field on a page at most (the homepage map, the
+  Match and Contact heads, the trust "in short", the podcast's follow card). Gold fields keep navy ink and day-paper
+  objects in both themes.
+Sections take turns in colour down every page (tint, cream, navy, gold, white, blue) so no two neighbours match, and
+the film stands across the change from the tint to passport navy, running on into "One stamp. Zero doubt.".
+
+## Checklist decisions (final-audit, 2026-12-02)
+
+- Type: Inter for display and text (the faces trulinqid.com uses), Caveat only for the reviewer's handwritten notes,
+  Geist Mono only for registry data; three weights in use (400, 500, 600).
+- Kept on purpose: the tape marquees (reason above); the app phone, labelled as a concept because the owner asked for
+  the app section; the intro loader, which copies trulinqid.com's own; the phone's metal frame shading, which is the
+  object's material, not a decorative gradient; the feature index and the phone screens moving on by themselves while
+  on screen, both pausable (pause button, Motion switch).
+- Not used, by the owner's rules: smooth scroll, scroll-linked depth and a header that hides on scroll (the Framer
+  defaults), because nothing on TruLinq is pinned, scrubbed or sticky.
+
+## Speed
+
+Measured on 2026-12-09 with `vitals.cjs` in the QA kit (a phone, the processor slowed four times, a slow 4G line, an
+empty cache): on the homepage the first and largest paint is the hero's lead at about 0.9s, no layout shift, about
+200ms of blocking work (the 3D stamp and the wash starting up); inner pages paint their lead at 0.7 to 0.8s with no
+blocking work worth counting; member, trust and Match pages finish their largest paint (a seal or a photo) by 1.8s.
+Two rules keep it there. Anything that appears late in the first view must not become the page's largest paint: an
+unpressed seal is painted at a thousandth of opacity from the start (at zero the browser counted the seal's press,
+rotated and enlarged, as the main content arriving 4.4s in). And the 3D stamp's library is its own file, loaded only
+by pages that press a stamp.

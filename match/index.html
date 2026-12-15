@@ -10,16 +10,15 @@
   <!--@include(partials/nav.html)-->
   <main id="main" class="page">
 
-    <section class="panel panel--ice xhero" aria-labelledby="match-title">
+    <section class="panel panel--gold xhero" aria-labelledby="match-title">
       <div class="xhero__inner">
-        <h1 id="match-title" class="display">Search and <span class="hl">match.</span></h1>
+        <h1 id="match-title" class="display">Search and match.</h1>
         <p class="lead">Find verified members by what they can offer and what they are looking for. Mutual fits rise to the top.</p>
         <div class="xsearch" role="search" aria-label="Search by offer and need">
           <label class="xsearch__field">
             <span class="xsearch__label">They offer</span>
             <input class="xsearch__input" type="search" placeholder="capital, distribution, logistics…" autocomplete="off" enterkeyhint="search" data-offer>
           </label>
-          <span class="xsearch__link" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 5.5h9.5M10 3l2.5 2.5L10 8M13 10.5H3.5M6 8l-2.5 2.5L6 13"/></svg></span>
           <label class="xsearch__field">
             <span class="xsearch__label">They’re looking for</span>
             <input class="xsearch__input" type="search" placeholder="suppliers, a co-founder, tenants…" autocomplete="off" enterkeyhint="search" data-looking>
@@ -29,16 +28,25 @@
           <div class="select xtools__select"><label class="sr-only" for="x-ind">Industry</label><select id="x-ind" class="input" data-industry><option value="All">All industries</option></select></div>
           <p class="xtools__count" data-count aria-live="polite">Loading members…</p>
         </div>
+        <span class="stk page-stk" data-sticker aria-hidden="true" style="--r:-3deg;--sd:500ms"><img src="/stickers/av-point.webp" width="499" height="467" alt="" decoding="async"><span class="bubble" style="--bx:-70%;--by:-4%;--br:-5deg;--tail-x:86%">Offers, meet needs.</span></span>
       </div>
     </section>
 
     <section class="panel panel--paper fits" id="fits" aria-labelledby="fits-title">
       <div class="fits__inner">
         <div class="fits__head">
-          <h2 id="fits-title" class="display">Mutual fits.</h2>
-          <p class="lead">Where what one member offers is what another is looking for. Both directions checked, both people verified.</p>
+          <div class="fits__copy">
+            <h2 id="fits-title" class="display">Mutual fits.</h2>
+            <p class="lead">Where what one member offers is what another is looking for. Both directions checked, both people verified.</p>
+          </div>
+          <!-- how a fit is tied: an offer and a need meet in the middle and the seal is pressed on the knot (drawn, not data) -->
+          <figure class="knot" aria-hidden="true" data-inview>
+            <div class="knot__slip knot__slip--offer"><span class="knot__tag">They offer</span><b>Distribution</b></div>
+            <div class="knot__mid"><span class="knot__thread"></span><span class="seal seal--md"></span><span class="knot__label">mutual fit</span></div>
+            <div class="knot__slip knot__slip--need"><span class="knot__tag">They’re looking for</span><b>Distribution</b></div>
+          </figure>
         </div>
-        <div class="fits__grid" data-fits></div>
+        <div class="fits__grid" data-fits><div class="empty"><h3>No mutual fits yet.</h3><p>A fit appears when one member offers what another is looking for, in both directions. Get verified, add both lines to your profile, and you’ll show up here the moment someone matches.</p><div class="btn-row"><a class="btn btn--primary btn--sm" href="/verify/"><span>Get verified</span></a><a class="link" href="/dashboard/#profile">Already verified? Update your profile</a></div></div></div>
         <div class="fits__oneway" data-oneway-wrap hidden>
           <h3 class="fits__sub">One-way fits</h3>
           <div class="fits__grid" data-oneway></div>
@@ -46,9 +54,10 @@
       </div>
     </section>
 
-    <section class="panel panel--mist people" id="people" aria-labelledby="people-title">
+    <section class="panel panel--cream people" id="people" aria-labelledby="people-title">
       <div class="people__inner">
         <h2 id="people-title" class="display">Everyone, by what they bring.</h2>
+        <span class="stk sec-stk people__guide" data-sticker aria-hidden="true" style="--r:5deg;--sd:300ms"><img src="/stickers/av-head.webp" width="297" height="321" alt="" loading="lazy" decoding="async"><span class="bubble" style="--brx:80%;--by:4%;--br:-5deg;--tail-x:82%">Everyone here is checked.</span></span>
         <div class="people__grid" data-people></div>
         <div class="empty people__empty" data-empty hidden>
           <h3>No one matches that yet.</h3>

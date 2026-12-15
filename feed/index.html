@@ -10,11 +10,12 @@
   <!--@include(partials/nav.html)-->
   <main id="main" class="page">
 
-    <section class="panel panel--ice fhero" aria-labelledby="feed-title">
+    <section class="panel panel--cream fhero" aria-labelledby="feed-title">
       <div class="fhero__inner">
-        <h1 id="feed-title" class="display">The feed, <span class="hl">newest first.</span></h1>
+        <h1 id="feed-title" class="display">The feed, newest first.</h1>
         <p class="lead">Chronological. Ad-free. No algorithm deciding what you see, just verified founders, newest first.</p>
         <p class="fhero__gate">Reading is open to everyone. Verified members can post.</p>
+        <span class="stk page-stk" data-sticker aria-hidden="true" style="--r:4deg;--sd:500ms"><img src="/stickers/av-laptop.webp" width="478" height="442" alt="" decoding="async"><span class="bubble" style="--bx:-62%;--by:-6%;--br:-5deg;--tail-x:84%">Newest first. No ads.</span></span>
       </div>
     </section>
 
@@ -55,6 +56,7 @@
           <p class="feed__count" data-count aria-live="polite">Loading posts…</p>
           <div class="feed__list" data-list></div>
           <div class="empty feed__empty" data-empty hidden>
+            <span class="stk feed__guide" data-sticker aria-hidden="true" style="--r:4deg;--sd:200ms"><img src="/stickers/av-point.webp" width="499" height="467" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:56%;--by:-10%;--br:-4deg;--tail-x:18%">The first win goes here.</span></span>
             <h2>Nothing posted yet.</h2>
             <p>The feed is chronological, so the first post from a verified member will sit right here, at the top.</p>
           </div>
@@ -68,7 +70,7 @@
           <div class="rail-card card">
             <h2>Newest stamps</h2>
             <div class="rail-card__people" data-new-stamps></div>
-            <a class="arrow-link" href="/directory/"><span>See the directory</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></i></a>
+            <a class="arrow-link" href="/directory/"><span>See the directory</span></a>
           </div>
           <div class="rail-card card">
             <h2>Rooms</h2>
@@ -76,8 +78,8 @@
           </div>
           <div class="rail-card card card--blue">
             <h2>Not verified yet?</h2>
-            <p>A person reviews your application within {{review.businessDays}} business days. Then you can post here.</p>
-            <a class="btn btn--white btn--sm" href="/verify/"><span>Get verified</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></a>
+            <p>A person reviews every application, most within {{review.businessDays}} business days. Then you can post here.</p>
+            <a class="btn btn--white btn--sm" href="/verify/"><span>Get verified</span></a>
           </div>
         </aside>
       </div>

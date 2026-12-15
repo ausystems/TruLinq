@@ -4,21 +4,26 @@
   <!--@include(partials/head.html)-->
   <title>Contact Trulinq · A person reads every message</title>
   <meta name="description" content="Contact Trulinq. A person reads every message, and most replies land within one business day. Verification help, fraud reports, privacy requests, enterprise.">
+  <script>
+    /* Request an invitation has its own page now; an old link to /contact/?topic=invite is sent on before anything paints */
+    if (/[?&]topic=invite(&|$)/.test(location.search)) location.replace(new URL('../invite/', location.href.split('?')[0]));
+  </script>
   <script type="module" src="/src/js/pages/contact.js"></script>
 </head>
 <body>
   <!--@include(partials/nav.html)-->
   <main id="main" class="page">
 
-    <section class="panel panel--ice chero" aria-labelledby="contact-title">
+    <section class="panel panel--gold chero" aria-labelledby="contact-title">
       <div class="chero__inner">
         <h1 id="contact-title" class="display">Contact us.</h1>
         <p class="lead">A person reads every message. Most replies land within one business day.</p>
         <p class="chero__meta">{{site.place}} · replies during Hawaiʻi business hours</p>
+        <span class="stk page-stk" data-sticker aria-hidden="true" style="--r:-4deg;--sd:500ms"><img src="/stickers/av-wave.webp" width="466" height="480" alt="" decoding="async"><span class="bubble" style="--bx:-66%;--by:2%;--br:-5deg;--tail-x:86%">A person replies.</span></span>
       </div>
     </section>
 
-    <section class="panel panel--paper channels" aria-labelledby="channels-title">
+    <section class="panel panel--navy channels" aria-labelledby="channels-title">
       <div class="channels__inner">
         <h2 id="channels-title" class="display">Pick a person, not a department.</h2>
         <div class="channels__grid" role="radiogroup" aria-labelledby="channels-title" data-channels>
@@ -34,6 +39,7 @@
       <div class="sheet write__sheet">
       <div class="write__inner">
         <div class="letter">
+          <!--@include(partials/post-stamp.html)-->
           <form class="letter__form" data-letter novalidate>
             <div class="letter__head">
               <h2 id="write-title">Write to us</h2>
@@ -53,7 +59,7 @@
             <p class="form-error" data-letter-error role="alert" hidden></p>
             <div class="letter__foot">
               <label class="check"><input type="checkbox" name="copy" checked><i></i><span>Email me a copy</span></label>
-              <button type="submit" class="btn btn--primary btn--lg"><span>Send message</span><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></button>
+              <button type="submit" class="btn btn--primary btn--lg"><span>Send message</span></button>
             </div>
           </form>
           <div class="letter__sealed" data-sealed hidden tabindex="-1">
@@ -67,9 +73,10 @@
       </div>
     </section>
 
-    <section class="panel panel--paper cemail" aria-labelledby="cemail-title">
+    <section class="panel panel--cream cemail" aria-labelledby="cemail-title">
       <div class="cemail__inner">
         <div class="cemail__copy">
+          <span class="stk cemail__guide" data-sticker aria-hidden="true" style="--r:3deg;--sd:300ms"><img src="/stickers/av-point.webp" width="499" height="467" alt="" loading="lazy" decoding="async"><span class="bubble" style="--bx:58%;--by:-6%;--br:-5deg;--tail-x:18%">Straight to a person.</span></span>
           <h2 id="cemail-title" class="display">Prefer email?</h2>
           <p class="cemail__note">Every address below lands with a person, not a bot. Members can also open the <a class="link" href="/dashboard/">dashboard</a> to see their application status.</p>
         </div>

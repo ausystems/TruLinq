@@ -1,7 +1,7 @@
 import '../../styles/main.css';
 import '../../styles/pages/member.css';
 import { boot, busy, toast, setInvalid, clearOnEdit } from '../main.js';
-import { idCard, portrait, seal, postHTML, esc, href, scoreOf, gradeOf, fmtDate, isVerified, statusOf } from '../ui.js';
+import { idCard, portrait, seal, postHTML, esc, href, scoreOf, gradeOf, isVerified, memberHeroParts, memberPhotoHTML, memberPhotoKey } from '../ui.js';
 import { gaugeHTML, factorsHTML, runGauge } from '../gauge.js';
 import { api, ApiError } from '../api.js';
 import { loadMember, loadMembers, loadSession } from '../data.js';
@@ -38,19 +38,16 @@ async function build() {
   $('[data-name]').textContent = m.name;
   $('[data-crumb]').textContent = m.name;
   $('[data-role]').textContent = role;
+  /* the lines under the name: the same markup scripts/gen-members.mjs wrote into the static page, now from the live
+     record, so the hero keeps its shape as they are redrawn */
+  const hero = memberHeroParts(m);
   const headline = $('[data-headline]');
-  if (m.headline && m.headline !== m.company && m.headline !== role) { headline.textContent = m.headline; headline.hidden = false; }
-  $('[data-photo]').innerHTML = portrait(m, { size: 360, decorative: false }) + (verified ? seal({ size: 'lg', label: 'Trulinq Verified' }) : '');
-
-  const place = [m.city, m.region].filter(Boolean).join(', ') || m.country;
-  $('[data-tags]').innerHTML = [m.industry, place].filter(Boolean).map((t) => `<li class="tag">${esc(t)}</li>`).join('') + `<li class="tag tag--ink">${g.grade} · ${score}</li>` + (verified ? '' : `<li class="tag tag--pending">${esc(statusOf(m).label)}</li>`);
-  $('[data-verified-line]').innerHTML = verified ? `${seal({ size: 'xs' })}<span>Verified by the Trulinq review team on <time datetime="${esc(m.verifiedOn)}">${fmtDate(m.verifiedOn)}</time></span>` : '';
-
-  const actions = [];
-  actions.push(`<button class="btn btn--primary" type="button" data-endorse><span>Write an endorsement</span></button>`);
-  const site = (m.website || '').replace(/^https?:\/\//, '').replace(/\/+$/, '');
-  if (site) actions.push(`<a class="btn btn--ghost" href="https://${esc(site)}" target="_blank" rel="noopener nofollow"><span>Visit ${esc(site.length > 34 ? site.replace(/\/.*$/, '') : site)}</span></a>`);
-  $('[data-actions]').innerHTML = actions.join('');
+  headline.textContent = hero.headline; headline.hidden = !hero.headline;
+  const photo = $('[data-photo]');
+  if (photo.dataset.key !== memberPhotoKey(m)) { photo.innerHTML = memberPhotoHTML(m); photo.dataset.key = memberPhotoKey(m); }
+  $('[data-tags]').innerHTML = hero.tags;
+  $('[data-verified-line]').innerHTML = hero.verifiedLine;
+  $('[data-actions]').innerHTML = hero.actions;
 
   /* the same markup scripts/gen-members.mjs writes into the static page, now from the live record */
   $('[data-bio]').innerHTML = memberAboutHTML(m);
@@ -73,6 +70,42 @@ async function build() {
   $('[data-next]').innerHTML = next && next.id !== m.id && next !== prev ? `<span class="mnext__label">Next member</span>${idCard(next)}` : '';
 
   endorsements();
+  relationship();
+}
+
+/* Connect, follow and message, for a signed-in viewer: what they are to this member comes from the server
+   (/members/:slug/relationship), and every button changes it there. Visitors keep the profile's own actions. */
+async function relationship() {
+  const s = await loadSession();
+  if (!s.user || !s.member || s.offline) return;
+  let rel;
+  try { rel = await api.get(`/members/${encodeURIComponent(m.id)}/relationship`); } catch { return; }
+  if (rel.self) return;
+  const box = document.createElement('span'); box.className = 'mhero__social'; box.dataset.social = '';
+  $('[data-actions]').prepend(box);
+  const paint = () => {
+    const c = rel.connection, out = [];
+    if (!c && rel.canConnect) out.push('<button class="btn btn--primary" type="button" data-rel="connect"><span>Connect</span></button>');
+    if (c && c.state === 'received') out.push('<button class="btn btn--primary" type="button" data-rel="accept"><span>Accept request</span></button>');
+    if (c && c.state === 'sent') out.push('<button class="btn btn--ghost" type="button" disabled><span>Request sent</span></button>');
+    if (c && c.state === 'connected') out.push('<span class="mhero__connected">Connected</span>');
+    if (rel.canMessage) out.push(`<a class="btn btn--ghost" href="${href(`/messages/?to=${encodeURIComponent(m.id)}`)}"><span>Message</span></a>`);
+    out.push(`<button class="btn btn--ghost" type="button" data-rel="${rel.following ? 'unfollow' : 'follow'}" aria-pressed="${rel.following}"><span>${rel.following ? 'Following' : 'Follow'}</span></button>`);
+    box.innerHTML = out.join('');
+  };
+  paint();
+  box.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-rel]'); if (!b) return;
+    busy(b, true);
+    try {
+      const what = b.dataset.rel, slug = encodeURIComponent(m.id);
+      if (what === 'connect') { const r = await api.post(`/members/${slug}/connect`, {}); rel.connection = r.connection; toast(r.connection.state === 'connected' ? `You and ${m.first || m.name} are connected.` : 'Request sent.'); }
+      if (what === 'accept') { await api.post(`/me/connections/${encodeURIComponent(rel.connection.id)}/respond`, { action: 'accept' }); rel.connection = { ...rel.connection, state: 'connected' }; toast(`You and ${m.first || m.name} are connected.`); }
+      if (what === 'follow') { await api.post(`/members/${slug}/follow`, {}); rel.following = true; }
+      if (what === 'unfollow') { await api.del(`/members/${slug}/follow`); rel.following = false; }
+      paint();
+    } catch (err) { busy(b, false); toast(err instanceof ApiError ? err.message : 'That didn’t go through. Try again.'); }
+  });
 }
 
 /* One endorsement per person, always public: written by verified members, recorded by the server. */

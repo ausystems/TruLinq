@@ -1,31 +1,33 @@
 import '../../styles/main.css';
 import '../../styles/pages/home.css';
 import { boot, gsap, stamp, reduced, isTouch, whenVisible, whileVisible, pageRevealed, theme } from '../main.js';
-import { idCard, portrait, seal, esc, href, fmtDate, relTime, scoreOf, gradeOf, roleLine, placeLine } from '../ui.js';
+import { idCard, portrait, seal, esc, href, fmtDate, relTime, scoreOf, gradeOf, roleLine, placeLine, metaLine, scoreRow, isVerified, FACTORS } from '../ui.js';
 import { loadMembers, loadStats, loadRooms } from '../data.js';
 import { FEATURED, QUOTES } from '../../data/editorial.js';
 import { gaugeHTML, factorsHTML, runGauge } from '../gauge.js';
 import { createStamp } from '../stamp3d.js';
 import { createWash, rgb } from '../wash.js';
 import { LAND } from '../../data/land.js';
+import { STAT_WORDS, statWord, activityStat } from '../../data/stats.js';
+import { motionOff, refreshMoves, handOverDone, arrivedByHandOver } from '../wow.js';
 
 let members = [], byId = {};
 /* the reviewer's note beside the hero card: written once the stamp has landed */
 const HERO_NOTE = `<p class="scribble hero__note" aria-hidden="true" data-manual><span class="scribble__text">checked by a person</span><svg class="scribble__pen" style="--pen-w:3.25rem" viewBox="0 0 80 48"><path pathLength="1" d="M8 44c14-4 30-16 44-36"/><path pathLength="1" d="M40 12l13-5 3 13"/></svg></p>`;
 const job = (m) => [m.role, m.company].filter(Boolean).join(', ') || m.headline || '';
 
-const STAT_LABELS = {
-  people: ['person on Trulinq', 'people on Trulinq'],
-  verified: ['verified profile', 'verified profiles'],
-  posts: ['post shared', 'posts shared'],
-  revoked: ['stamp revoked', 'stamps revoked']
-};
+/* the counts under the hero, refreshed from the live numbers; the third follows the feed (src/data/stats.js) */
 function paintStats(st) {
-  Object.entries(STAT_LABELS).forEach(([k, [one, many]]) => {
+  const act = document.querySelector('[data-stat-activity]');
+  if (act && st.posts != null && st.cities != null) {
+    const k = activityStat(st);
+    act.dataset.stat = k; act.nextElementSibling.dataset.statLabel = k;
+  }
+  Object.keys(STAT_WORDS).forEach((k) => {
     const b = document.querySelector(`[data-stat="${k}"]`), l = document.querySelector(`[data-stat-label="${k}"]`);
     if (!b || st[k] == null) return;
     b.textContent = st[k];
-    if (l) l.textContent = st[k] === 1 ? one : many;
+    if (l) l.textContent = statWord(k, st[k]);
   });
 }
 
@@ -37,17 +39,33 @@ async function build() {
 
   const lead = byId[FEATURED.hero] || members[0];
   if (lead) {
-    document.querySelector('[data-hero-card]').innerHTML = idCard(lead, { link: false, stamp: 'manual', sealSize: 'md' }) + HERO_NOTE;
+    document.querySelector('[data-hero-card]').innerHTML = idCard(lead, { link: false, stamp: 'manual', sealSize: 'md', photoSize: 112, eager: true }) + HERO_NOTE;
     document.querySelector('[data-hero-caption]').innerHTML = `<a class="link" href="${href(`/members/${lead.id}/`)}">${esc(lead.name)}</a>${job(lead) ? ` · ${esc(job(lead))}` : ''}${lead.verifiedOn ? ` · Verified ${fmtDate(lead.verifiedOn)}` : ''}`;
   }
 
-  document.querySelector('[data-world-cards]').innerHTML = FEATURED.world.map((id) => byId[id]).filter(Boolean).map((m) => idCard(m)).join('');
+  /* the wall: the members whose photos are published, printed large, Tyler first (src/data/editorial.js) */
+  const faces = FEATURED.world.map((id) => byId[id]).filter(Boolean);
+  document.querySelector('[data-wall]').innerHTML = faces.map((m) => `<li class="wall__item">
+      <a class="wall__link" href="${href(`/members/${m.id}/`)}" aria-label="${esc(m.name)}${roleLine(m) ? `, ${esc(roleLine(m))}` : ''}${isVerified(m) ? ', Trulinq Verified' : ''}">
+        <span class="wall__print"><span class="wall__photo">${portrait(m, { size: 300 })}<span class="wall__dev" aria-hidden="true"></span></span>${isVerified(m) ? seal({ size: 'md', manual: true }) : ''}</span>
+        <span class="wall__name">${esc(m.name)}</span>
+        <span class="wall__role">${esc(roleLine(m)) || '&nbsp;'}</span>
+        <span class="wall__meta">${esc(metaLine(m)) || '&nbsp;'}</span>
+        ${scoreRow(m.score ?? scoreOf(m.factors))}
+      </a>
+    </li>`).join('');
+  const more = members.filter(isVerified).length - faces.filter(isVerified).length;
+  const count = document.querySelector('[data-wall-count]');
+  count.textContent = more > 0 ? `and ${more} more verified ${more === 1 ? 'member' : 'members'}, each one reviewed by a person` : '';
+  count.hidden = more <= 0;
 
   const scored = byId[FEATURED.score] || members[0];
   if (scored) {
     document.querySelector('[data-gauge-mount]').innerHTML = gaugeHTML({ caption: [scored.name, scored.company].filter(Boolean).join(' · '), href: href(`/members/${scored.id}/`) });
     document.querySelector('[data-factors-mount]').innerHTML = factorsHTML(scored);
-    runGauge(document.querySelector('[data-gauge-root]'), scored.factors, { trigger: document.querySelector('[data-gauge-mount]') });
+    refreshMoves(document.querySelector('[data-factors-mount]'));
+    const gauge = runGauge(document.querySelector('[data-gauge-root]'), scored.factors, { trigger: document.querySelector('[data-gauge-mount]') });
+    simulator(scored, gauge);
   }
 
   const quotes = QUOTES.map((q) => ({ ...q, m: byId[q.member] })).filter((q) => q.m);
@@ -56,6 +74,7 @@ async function build() {
       <figcaption><a href="${href(`/members/${m.id}/`)}">${portrait(m, { size: 40, cls: 'avatar' })}<span><b>${esc(m.name)}</b>${esc(job(m))}</span></a>${seal({ size: 'sm' })}</figcaption>
     </figure>`).join('');
   if (!quotes.length) document.querySelector('.quotes').hidden = true;
+  readIn();
 
   const views = document.querySelector('[data-phone-views]');
   if (views) views.innerHTML = appViews(rooms);
@@ -69,15 +88,13 @@ async function build() {
    trust score, members to discover with their real scores, the real rooms, and the visitor's own stamp. Nothing on
    it is invented: no photos, no counts, no messages nobody sent. */
 const SCORE_RING = 2 * Math.PI * 52;
-const TICK_ICON = '<svg viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>';
-const CHEVRON = '<svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>';
 function appViews(rooms) {
   const home = byId[FEATURED.app.home] || members[0];
   const found = FEATURED.app.discover.map((id) => byId[id]).filter(Boolean);
   if (!home) return '';
   const score = scoreOf(home.factors), { grade } = gradeOf(score);
   const off = SCORE_RING * (1 - (score - 300) / 550);
-  const row = (i, title, sub, d) => `<div class="pv__row" data-in style="--d:${d}"><span class="pv__tick">${TICK_ICON}</span><span><b>${esc(title)}</b>${esc(sub)}</span>${CHEVRON}</div>`;
+  const row = (i, title, sub, d) => `<div class="pv__row" data-in style="--d:${d}"><span class="pv__tick">${seal({ size: 'xs' })}</span><span><b>${esc(title)}</b>${esc(sub)}</span></div>`;
   const chips = ['All', 'Verified', ...new Set(found.map((m) => m.industry).filter(Boolean))].slice(0, 4);
   return `<div class="phone__view pv--home is-active" data-view="home">
       <div class="pv__who" data-in style="--d:0">
@@ -95,7 +112,7 @@ function appViews(rooms) {
       ${row(3, 'Verified since', fmtDate(home.verifiedOn), 5)}
     </div>
     <div class="phone__view pv--discover" data-view="discover">
-      <div class="pv__search" data-in style="--d:0"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search verified members</div>
+      <div class="pv__search" data-in style="--d:0">Search verified members</div>
       <div class="pv__chips" data-in style="--d:1">${chips.map((c) => `<span${c === 'Verified' ? ' class="is-on"' : ''}>${esc(c)}</span>`).join('')}</div>
       ${found.map((m, i) => `<div class="pv__member" data-in style="--d:${i + 2}"><span class="pv__face pv__face--sm">${portrait(m, { size: 96 })}<span class="pv__stamp" style="--d:${i + 2}">${seal({ size: 'xs' })}</span></span><span><b>${esc(m.name)}</b>${esc(roleLine(m))}</span><em>${scoreOf(m.factors)}</em></div>`).join('')}
     </div>
@@ -135,11 +152,13 @@ function app() {
   };
   const run = (on) => { clearInterval(timer); if (on && auto) timer = setInterval(() => show((at + 1) % views.length), 4200); };
   tabs.forEach((t) => t.addEventListener('click', () => { auto = false; run(false); show(views.findIndex((v) => v.dataset.view === t.dataset.tab)); }));
-  let live = false;
+  let live = false, onScreen = false;
   whileVisible(stage, (seen) => {
+    onScreen = seen;
     if (seen && !live) { live = true; stage.classList.add('is-live'); show(0); }
-    run(seen);
+    run(seen && !motionOff());
   });
+  window.addEventListener('motionchange', () => run(onScreen && !motionOff()));
 }
 
 /* ── Hero: the ink wash under it ───────────────────────────────
@@ -149,6 +168,8 @@ function app() {
    foot. Stacked, the card sits under the copy, so the tints move with it. Everything drifts on loops of fifteen seconds
    to over a minute; it holds still for reduced motion and off screen, and steps aside for forced colours and more
    contrast. */
+/* the hero's ink wash, kept so the stamp's impact can send a ripple through it */
+let heroInk = null;
 function heroWash() {
   const hero = document.querySelector('.hero'), canvas = hero && hero.querySelector('[data-hero-wash]');
   if (!canvas) return;
@@ -200,7 +221,7 @@ function heroWash() {
   const wide = matchMedia('(min-width: 1024px)');
   const pick = () => layouts()[wide.matches ? 'WIDE' : 'STACKED'];
   let wash;
-  try { wash = createWash(canvas, { layout: pick(), warp: .06, waves: 2.4, speed: 1.6 }); }
+  try { wash = createWash(canvas, { layout: pick(), warp: .06, waves: 2.4, speed: 1.6 }); heroInk = { wash, canvas }; }
   catch (e) { console.info('[trulinq] ink wash unavailable', e); canvas.remove(); return; }
   window.__wash = wash; // lets automated checks draw any moment
   /* Small blue text keeps AA contrast (4.5:1) whatever drifts under it: the link beside the button, the line under the
@@ -231,13 +252,16 @@ function heroWash() {
   document.fonts.ready.then(measure);
   canvas.addEventListener('washlost', () => canvas.classList.remove('is-on'));
   canvas.addEventListener('washrestored', () => canvas.classList.add('is-on'));
-  if (!reduced) whileVisible(hero, (seen) => wash.play(seen));
+  /* it moves only while on screen and while the reader's Motion switch is on */
+  let heroSeen = false;
+  if (!reduced) whileVisible(hero, (seen) => { heroSeen = seen; wash.play(seen && !motionOff()); });
+  window.addEventListener('motionchange', () => wash.play(heroSeen && !motionOff()));
 }
 
 /* ── Hero: the stamp presses the seal onto a real member's card ── */
 async function hero() {
   /* the title writes itself as the page arrives */
-  pageRevealed.then(() => { const split = document.querySelector('.hero__split'); if (split) split.classList.add('is-go'); });
+  pageRevealed.then(() => { const split = document.querySelector('.hero__split'); if (split) split.classList.add('is-go'); document.querySelector('.hero').classList.add('is-go'); });
   const stage = document.querySelector('[data-hero-stage]');
   const desk = stage.querySelector('.hero__desk');
   const cardWrap = stage.querySelector('[data-hero-card]');
@@ -256,7 +280,7 @@ async function hero() {
   try {
     S = await createStamp(canvas, desk, {
       mode: 'straight', fov: 30, camPos: [0, 3.6, 9.4], look: [0, .8, 0], scale: .56,
-      rest: { x: -.32, y: -.7, z: .08 }, restY: .95, dropY: 1, shadowY: -.02, shadowOpacity: .05, position: [-.1, 0, .4]
+      rest: { x: -.32, y: -.7, z: .08 }, restY: 1.35, dropY: 1.4, shadowY: -.02, shadowOpacity: .05, position: [-.1, 0, .4]
     });
   } catch (e) {
     /* no WebGL: the card is shown on its own, already stamped */
@@ -269,6 +293,17 @@ async function hero() {
     return;
   }
 
+  /* It rests high enough that its foot clears the card's name. The card's photo grew on 2026-12-10 (84 to 112px beside
+     the copy, 112px stacked on a tablet, 76 to 84px on phones), and a taller photo raises the card's top edge toward
+     the stamp, so its height follows the photo. On phones it rests lower, keeping its handle clear of the first check
+     above it. The press always ends on the desk (rest minus drop is -.05, as before). */
+  const phone = matchMedia('(max-width: 600px)');
+  const rest = () => {
+    /* beside the copy the photo is 84 to 112px wide (home.css), and the card's top edge rises with it */
+    const ph = card.querySelector('.idcard__photo').offsetWidth || 112;
+    const y = phone.matches ? 1.12 : stacked.matches ? 1.55 : 1 + Math.max(0, Math.min(1, (ph - 84) / 28)) * .35;
+    S.setRest(y, y + .05);
+  };
   const BASE_X = -.1, LAND = [BASE_X, -.06, .4];
   /* put the card's seal exactly under the stamp's landing spot (desk pixels) */
   const place = () => {
@@ -281,6 +316,7 @@ async function hero() {
      its landing spot slide over with it, so the seal still lands exactly under the press. */
   const shift = (du) => { LAND[0] = BASE_X + du; S.group.position.x = BASE_X + du; S.shadow.position.x = BASE_X + du; };
   const frame = () => {
+    rest();
     S.resize();
     S.camera.lookAt(0, stacked.matches ? .38 : .8, 0);
     S.camera.updateMatrixWorld();
@@ -298,6 +334,7 @@ async function hero() {
 
   /* the impact: the seal lands, the card takes the hit */
   const thud = () => {
+    if (heroInk) { const c = heroInk.canvas.getBoundingClientRect(), r = sealEl.getBoundingClientRect(); heroInk.wash.ripple(r.left + r.width / 2 - c.left, r.top + r.height / 2 - c.top); }
     if (!sealEl.classList.contains('is-stamped')) stamp(sealEl, { rotate: -7 });
     else gsap.fromTo(sealEl, { scale: .88 }, { scale: 1, duration: .8, ease: 'elastic.out(1, .45)' });
     gsap.timeline().to(card, { y: 8, duration: .1, ease: 'power2.out' }).to(card, { y: 0, duration: .8, ease: 'elastic.out(1, .45)' });
@@ -316,7 +353,7 @@ async function hero() {
   /* the card is set down, the stamp presses once; beside the copy that happens on arrival, stacked under it the
      press waits until the desk is on screen */
   gsap.fromTo(cardWrap, { opacity: 0 }, { opacity: 1, duration: .5, ease: 'power2.out' });
-  whenVisible(stage, () => press(.55), { rootMargin: '0px 0px -20% 0px' });
+  whenVisible(stage, () => press(arrivedByHandOver() ? .2 : .55), { rootMargin: '0px 0px -20% 0px' });
 
   /* press it again: a mouse on press, a finger on tap (so a scroll that starts here never fires it) */
   stage.classList.add('is-pressable');
@@ -468,21 +505,52 @@ function how() {
   }, { rootMargin: '0px 0px -25% 0px' });
 }
 
-/* ── Globe: members who list a city, grouped where they work close together ── */
+/* ── The wall: each print develops out of the navy it was photographed on, then takes its seal ──
+   All four portraits share one navy backdrop, so a navy layer lifting off a print leaves the person arriving out of
+   their own background, like a photograph coming up in the tray. One after another, Tyler first; each print is
+   stamped as it settles. Plays once, the first time the wall is seen; with reduced motion, ?nomotion or Motion off
+   the prints are simply there, stamped. */
+function wall() {
+  const root = document.querySelector('.wall');
+  if (!root) return;
+  const items = [...root.querySelectorAll('.wall__item')];
+  const seals = items.map((it) => it.querySelector('.seal[data-manual]'));
+  const note = root.querySelector('.wall__note');
+  const finish = () => {
+    root.classList.add('is-developed');
+    seals.forEach((s) => s && s.classList.add('is-stamped'));
+    if (note) note.classList.add('is-written');
+  };
+  if (reduced) { finish(); return; }
+  window.addEventListener('motionchange', (e) => { if (e.detail && e.detail.off) finish(); });
+  whenVisible(root.querySelector('.wall__list'), () => {
+    root.classList.add('is-developing');
+    items.forEach((it, i) => {
+      it.style.setProperty('--wi', i);
+      if (seals[i]) stamp(seals[i], { delay: 1.05 + i * .24, rotate: [-8, 6, -5, 8][i % 4] });
+    });
+    if (note) setTimeout(() => note.classList.add('is-written'), 1700);
+  }, { rootMargin: '0px 0px -24% 0px' });
+}
+
+/* ── Globe: members who list a city, grouped where they work close together ──
+   Cities within about 7 degrees share one pin (Toronto and New York did not, and their faces lay on top of each
+   other, 2026-12-10); its label names both. */
 const RAD = Math.PI / 180;
 const inHawaii = (m) => m.lat > 18.5 && m.lat < 22.6 && m.lng > -160.6 && m.lng < -154.4;
 function groupsOf(list) {
   const groups = [];
   for (const m of list) {
     const key = inHawaii(m) ? 'hawaii' : '';
-    let g = key ? groups.find((x) => x.key === key) : groups.find((x) => !x.key && Math.hypot(x.members[0].lat - m.lat, x.members[0].lng - m.lng) < 2);
+    let g = key ? groups.find((x) => x.key === key) : groups.find((x) => !x.key && Math.hypot(x.members[0].lat - m.lat, x.members[0].lng - m.lng) < 7);
     if (!g) { g = { key, members: [] }; groups.push(g); }
     g.members.push(m);
   }
   for (const g of groups) {
     g.lat = g.members.reduce((a, m) => a + m.lat, 0) / g.members.length;
     g.lng = g.members.reduce((a, m) => a + m.lng, 0) / g.members.length;
-    g.label = g.key === 'hawaii' ? 'Hawaiʻi' : g.members[0].city;
+    const cities = [...new Set(g.members.map((m) => m.city).filter(Boolean))];
+    g.label = g.key === 'hawaii' ? 'Hawaiʻi' : cities.length > 1 ? cities.slice(0, 2).join(' & ') : g.members[0].city;
     g.hq = g.members.some((m) => m.id === FEATURED.hero);
   }
   return groups.sort((a, b) => b.hq - a.hq || b.members.length - a.members.length);
@@ -621,6 +689,22 @@ function globe() {
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(W * dpr);
     draw();
   };
+  /* it arrives turned away, then spins round to where the members are, once, as the section comes into view */
+  const restLng = view.lng;
+  let spun = reduced;
+  if (!reduced) {
+    view.lng = restLng + 150;
+    whenVisible(sphere, () => {
+      const t0 = performance.now();
+      const step = (now) => {
+        if (spun) return;
+        const k = Math.min(1, Math.max(0, (now - t0) / 2100)), e = 1 - Math.pow(1 - k, 4); // held at 0, as in countUp
+        view.lng = restLng + 150 * (1 - e); draw();
+        if (k < 1) requestAnimationFrame(step); else spun = true;
+      };
+      requestAnimationFrame(step);
+    }, { rootMargin: '0px 0px -18% 0px' });
+  }
   resize(); new ResizeObserver(resize).observe(sphere);
   window.addEventListener('themechange', draw);
 
@@ -633,20 +717,184 @@ function globe() {
     if (dragging || Math.abs(velocity) > .01) raf = requestAnimationFrame(tick);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
-  canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; velocity = 0; canvas.classList.add('is-dragging'); canvas.setPointerCapture?.(e.pointerId); kick(); });
+  canvas.addEventListener('pointerdown', (e) => { spun = true; dragging = true; lastX = e.clientX; velocity = 0; canvas.classList.add('is-dragging'); canvas.setPointerCapture?.(e.pointerId); kick(); });
   canvas.addEventListener('pointermove', (e) => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; const deg = (dx / R) / RAD; view.lng -= deg; velocity = reduced ? 0 : deg * .9; });
   const up = () => { if (!dragging) return; dragging = false; canvas.classList.remove('is-dragging'); kick(); };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('lostpointercapture', up);
 }
 
-/* the wash and the film need no data, so they start with the page */
-heroWash();
+/* ── "Try it": the score's own arithmetic, played with ───────────────────────────────────────────────────────────
+   After the real reading, each factor can be switched on or off and the gauge moves to the score that mix would
+   give (300 plus 5.5 a point, the formula every profile uses). It starts on, and returns to, the member's real
+   record; anything else is labelled an example. The guide is star-struck at the top grade. */
+function simulator(m, gauge) {
+  const mount = document.querySelector('[data-factors-mount]');
+  const list = mount && mount.querySelector('[data-factors]');
+  if (!list || !gauge) return;
+  const real = [...m.factors], now = [...m.factors];
+  const first = esc((m.name || '').split(' ')[0]);
+  const box = document.createElement('div');
+  box.className = 'sim';
+  box.innerHTML = `<p class="sim__title" id="sim-title"><b>Try it.</b> Switch a factor on or off and watch the score move.</p>
+    <div class="sim__chips" role="group" aria-labelledby="sim-title">${FACTORS.map((f, i) => `<button type="button" class="sim__chip" aria-pressed="${now[i] > 0}" data-f="${i}"><span>${esc(f.label)}</span><b>+${f.max}</b></button>`).join('')}</div>
+    <p class="sim__note"><span data-sim-say>${first}’s real record.</span> <button type="button" class="link sim__reset" data-sim-reset hidden>Back to ${first}’s record</button></p>
+    <p class="sr-only" aria-live="polite" data-sim-live></p>`;
+  mount.appendChild(box);
+  const section = mount.closest('.score'), dial = document.querySelector('[data-gauge-mount]');
+  if (dial) dial.insertAdjacentHTML('beforeend', `<span class="stk sim__av" aria-hidden="true"><img src="${import.meta.env.BASE_URL}stickers/av-starstruck.webp" width="308" height="348" alt="" loading="lazy" decoding="async"><span class="bubble" style="--br:5deg">Top grade.</span></span>`);
+  const chips = [...box.querySelectorAll('[data-f]')], say = box.querySelector('[data-sim-say]'), reset = box.querySelector('[data-sim-reset]');
+  const live = box.querySelector('[data-sim-live]'), caption = document.querySelector('.score__caption');
+  const rows = [...list.querySelectorAll('.factor')];
+  const paint = () => {
+    const isReal = now.every((v, i) => v === real[i]);
+    rows.forEach((row, i) => {
+      const f = FACTORS[i];
+      row.querySelector('.factor__row b').innerHTML = `${now[i]}<small>/${f.max}</small>`;
+      const bar = row.querySelector('.factor__bar i'); if (bar) { bar.style.setProperty('--pct', (now[i] / f.max) * 100); bar.style.transform = 'none'; }
+    });
+    chips.forEach((c, i) => c.setAttribute('aria-pressed', String(now[i] > 0)));
+    list.classList.toggle('is-example', !isReal);
+    if (caption) caption.hidden = !isReal;
+    say.textContent = isReal ? `${(m.name || '').split(' ')[0]}’s real record.` : 'An example. A real score is set by the record.';
+    reset.hidden = isReal;
+    const score = scoreOf(now), g = gradeOf(score);
+    section.classList.toggle('is-aa', /^AA/.test(g.grade)); // the top two grades
+    live.textContent = `${isReal ? 'Real record' : 'Example'}: ${score}, grade ${g.grade}.`;
+    gauge.to(now);
+  };
+  chips.forEach((c, i) => c.addEventListener('click', () => { now[i] = now[i] > 0 ? 0 : FACTORS[i].max; paint(); }));
+  reset.addEventListener('click', () => { real.forEach((v, i) => (now[i] = v)); paint(); chips[0].focus(); });
+  section.classList.toggle('is-aa', /^AA/.test(gradeOf(scoreOf(now)).grade));
+}
+
+/* ── Quotes read themselves: each word inks in after the one before, once ─────────────────────────────────────── */
+function readIn() {
+  document.querySelectorAll('.quote blockquote p').forEach((p) => {
+    if (p.dataset.read) return;
+    p.dataset.read = '1';
+    let k = 0;
+    p.innerHTML = p.textContent.split(/(\s+)/).map((w) => (/^\s+$/.test(w) || !w ? w : `<span class="qw" style="--q:${k++}">${esc(w)}</span>`)).join('');
+    if (reduced) { p.classList.add('is-read'); return; }
+    whenVisible(p, () => p.classList.add('is-read'), { rootMargin: '0px 0px -14% 0px' });
+  });
+}
+
+/* ── The feature index: six names, one stage ──────────────────────────────────────────────────────────────────────
+   The tile grid becomes a list of the six features beside a large stage where the chosen one's scene plays. It moves
+   on by itself every few seconds while the section is on screen, with a line under the name filling as it waits; a
+   hover, keyboard focus or the pause button stops it, and with reduced motion it never moves by itself. Tabs work
+   with the arrow keys. Each feature still links to its page. */
+function features() {
+  const bento = document.querySelector('.feats .bento');
+  if (!bento) return;
+  const cards = [...bento.querySelectorAll('.bento__card')];
+  const idx = document.createElement('div'); idx.className = 'findex';
+  const list = document.createElement('div'); list.className = 'findex__list'; list.setAttribute('role', 'tablist'); list.setAttribute('aria-label', 'Trulinq features');
+  const stage = document.createElement('div'); stage.className = 'findex__stage';
+  const DUR = 5600;
+  const tabs = [], panels = [];
+  cards.forEach((c, i) => {
+    const key = (c.id || `f${i}`).replace('feat-', '');
+    const name = c.querySelector('h3').textContent.trim(), text = c.querySelector('.bento__text p').textContent.trim();
+    const tab = document.createElement('button');
+    Object.assign(tab, { type: 'button', id: `fxt-${key}`, className: 'findex__tab' });
+    tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', `fx-${key}`); tab.setAttribute('aria-selected', 'false'); tab.tabIndex = -1;
+    tab.innerHTML = `<span class="findex__name">${esc(name)}</span><span class="findex__bar" aria-hidden="true"><i></i></span>`;
+    const panel = document.createElement('div');
+    /* the card's own classes carry its tone and its scene; not its entrance state (the index has its own) */
+    panel.className = ['findex__panel', ...[...c.classList].filter((k) => !['card', 'is-live', 'rv-wait'].includes(k))].join(' ');
+    panel.id = `fx-${key}`; panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', tab.id);
+    const ui = c.querySelector('.bento__ui');
+    panel.appendChild(ui);
+    panel.insertAdjacentHTML('beforeend', `<div class="findex__foot"><p>${esc(text)}</p><a class="arrow-link" href="${c.getAttribute('href')}"><span>Open ${esc(name.replace(/^The /, '').toLowerCase())}</span></a></div>`);
+    tabs.push(tab); panels.push(panel); list.appendChild(tab); stage.appendChild(panel);
+  });
+  stage.insertAdjacentHTML('beforeend', `<button type="button" class="findex__pause" data-fx-pause aria-pressed="false"><span>Pause</span></button>`);
+  idx.append(list, stage);
+  bento.replaceWith(idx);
+  const pauseBtn = stage.querySelector('[data-fx-pause]');
+  let cur = -1, timer = 0, paused = reduced, held = false, seen = false, looked = false;
+  /* the chosen scene plays from rest; the one leaving keeps its finished state while it fades and goes back to rest
+     once it is out of sight, so no scene is ever seen playing backwards */
+  const play = () => { const p = panels[cur]; p.classList.remove('is-live'); void p.offsetWidth; p.classList.add('is-live'); };
+  const select = (i, { focus = false } = {}) => {
+    i = (i + tabs.length) % tabs.length;
+    const prev = cur;
+    tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; panels[k].classList.toggle('is-on', on); });
+    if (prev >= 0 && prev !== i) setTimeout(() => { if (cur !== prev) panels[prev].classList.remove('is-live'); }, 560);
+    cur = i;
+    if (looked) play();
+    if (focus) tabs[i].focus();
+    schedule();
+  };
+  const running = () => !paused && !held && seen && looked;
+  const schedule = () => {
+    clearTimeout(timer);
+    idx.classList.toggle('is-running', running());
+    const bar = tabs[cur] && tabs[cur].querySelector('.findex__bar i');
+    if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+    if (running()) timer = setTimeout(() => select(cur + 1), DUR);
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i));
+    t.addEventListener('keydown', (e) => {
+      const go = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (go) { e.preventDefault(); select(i + go, { focus: true }); }
+      else if (e.key === 'Home') { e.preventDefault(); select(0, { focus: true }); }
+      else if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1, { focus: true }); }
+    });
+  });
+  const setPaused = (p) => { paused = p; pauseBtn.setAttribute('aria-pressed', String(p)); pauseBtn.querySelector('span').textContent = p ? 'Play' : 'Pause'; idx.classList.toggle('is-paused', p); schedule(); };
+  pauseBtn.addEventListener('click', () => setPaused(!paused));
+  if (reduced) { pauseBtn.hidden = true; }
+  window.addEventListener('motionchange', (e) => setPaused(e.detail.off));
+  idx.addEventListener('pointerenter', () => { held = true; schedule(); });
+  idx.addEventListener('pointerleave', () => { held = false; schedule(); });
+  idx.addEventListener('focusin', () => { held = true; schedule(); });
+  idx.addEventListener('focusout', (e) => { if (!idx.contains(e.relatedTarget)) { held = false; schedule(); } });
+  whileVisible(idx, (v) => { seen = v; schedule(); });
+  /* the chips above the index choose a feature instead of jumping to a card */
+  document.querySelectorAll('.feats__index a[href^="#feat-"]').forEach((a) => a.addEventListener('click', (e) => {
+    const k = panels.findIndex((p) => p.id === `fx-${a.getAttribute('href').slice(6)}`);
+    if (k < 0) return;
+    e.preventDefault(); select(k); idx.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); tabs[k].focus({ preventScroll: true });
+  }));
+  select(0);
+  /* nothing plays before the reader gets there: the first scene, and the index moving on by itself, wait until the
+     stage is well in view, so the first thing seen there is a scene acting out its feature */
+  const firstLook = () => { if (looked) return; looked = true; play(); schedule(); };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); firstLook(); } }, { threshold: .45 });
+    io.observe(stage);
+  } else firstLook();
+}
+
+/* The audience line: every industry is underlined in ink by hand, the strokes written one after another as the line
+   arrives, then a handshake lands at its end. With reduced motion the strokes are simply there. */
+function who() {
+  const line = document.querySelector('[data-who]');
+  if (!line) return;
+  const strokes = ['M2 6 C 22 2.5, 46 8.5, 70 4.6 S 92 4, 98 6.2', 'M2 5 C 26 8, 50 2.6, 72 5.8 S 94 6.4, 98 4.6', 'M2 6.4 C 20 4, 44 6.8, 66 4.2 S 90 6.6, 98 5'];
+  line.querySelectorAll('a').forEach((a, i) => {
+    a.style.setProperty('--u', i);
+    a.insertAdjacentHTML('beforeend', `<svg class="who__ul" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="${strokes[i % 3]}"/></svg>`);
+  });
+  whenVisible(line, () => line.classList.add('is-in'), { rootMargin: '0px 0px -18% 0px' });
+}
+
+/* the wash and the film need no data, so they start with the page. Arriving through the page hand-over, the ink's
+   WebGL start-up waits until the sheets have lifted away, so it never holds them on the screen, and the ink then
+   seeps in over its usual fade; on a direct visit it starts at once. */
+who();
+handOverDone().then(heroWash);
 film();
 boot(build, () => {
   hero();
+  wall();
   how();
   app();
-  /* touch screens have no hover: each feature card plays its scene once, as it comes into view */
-  if (isTouch) document.querySelectorAll('.bento__card').forEach((card) => whenVisible(card, () => card.classList.add('is-live'), { rootMargin: '0px 0px -30% 0px' }));
+  features();
+  /* the documents' redactions are drawn on in reading order */
+  document.querySelectorAll('.doubt .redact').forEach((r, i) => r.style.setProperty('--ri', i % 7));
   whenVisible(document.querySelector('[data-globe]'), globe, { rootMargin: '400px 0px' });
 });

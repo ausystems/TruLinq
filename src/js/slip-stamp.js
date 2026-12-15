@@ -5,6 +5,7 @@
    podcast). */
 import { gsap, reduced, isTouch, whenVisible, stamp } from './main.js';
 import { createStamp } from './stamp3d.js';
+import { arrivedByHandOver } from './wow.js';
 
 export async function slipStamp(stage, { desk, canvas, slip, seal, lookY = [.7, .55], narrowAt = 1023 } = {}) {
   const narrow = matchMedia(`(max-width: ${narrowAt}px)`);
@@ -66,6 +67,6 @@ export async function slipStamp(stage, { desk, canvas, slip, seal, lookY = [.7, 
       .add(thud)
       .to(S.press, { t: 0, duration: 1.1, ease: 'elastic.out(1, .45)' }, '+=.08');
   };
-  whenVisible(stage, () => press(.5), { rootMargin: '0px 0px -20% 0px' });
+  whenVisible(stage, () => press(arrivedByHandOver() ? .2 : .5), { rootMargin: '0px 0px -20% 0px' });
   stage.addEventListener(isTouch ? 'click' : 'pointerdown', (e) => { if (!e.button && !pressing && seal.classList.contains('is-stamped')) press(0); });
 }
